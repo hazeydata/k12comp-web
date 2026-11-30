@@ -109,6 +109,8 @@ class Stub:
         r = self.table.get((method, url))
         if r is None:
             r = self.table.get(("*", url))
+        if r is None and url.endswith("/robots.txt"):
+            r = L.Response(404, {})  # fixtures that predate robots.txt: allow all
         if isinstance(r, L.NetError):
             raise r
         return r
@@ -461,7 +463,7 @@ class LiveModes(unittest.TestCase):
         self.assertEqual(rc, 0, out)
         self.assertIn("live: OK", out)
         with open(log, encoding="utf-8") as fh:
-            self.assertEqual(len(fh.read().splitlines()), 4)
+            self.assertEqual(len(fh.read().splitlines()), 5)  # v1.1: 4 documents plus the one robots.txt of example.org
         with open(rep, encoding="utf-8") as fh:
             self.assertIn("PASS 4, WARN 0, FAIL 0", fh.read())
 
@@ -538,6 +540,283 @@ class LiveModes(unittest.TestCase):
 
     def test_write_baseline_refuses_on_403(self):
         self.refuses({**self.ok, ("HEAD", CSV): L.Response(403, {}), ("GET", CSV): L.Response(403, {})})
+
+
+# --- v1.1 (K12-LINK-MONITOR-001): robots.txt, --json, --recheck-after ----------------------------------------------------------------
+def robots_response(body="", status=200, ctype="text/plain"):
+    return L.Response(status, {"Content-Type": ctype}, body=body.encode())
+
+
+def robots_check(table, urls):
+    """(checker, stub, [(class, reasons)]) for urls checked in order with robots.txt on and no baseline rows."""
+    clock = FakeClock()
+    stub = Stub(table, clock)
+    ch = L.Checker(stub, clock, robots=True)
+    return ch, stub, [L.classify(ch.check(u)) for u in urls]
+
+
+def pdf_ok(*urls):
+    return {("HEAD", u): L.Response(200, hdrs()) for u in urls}
+
+
+class Robots(unittest.TestCase):
+    def one(self, robots, url="https://h.example/docs/f.pdf"):
+        ch, stub, verdicts = robots_check({("GET", "https://h.example/robots.txt"): robots, **pdf_ok(url)}, [url])
+        return verdicts[0], [(m, u) for m, u, _, _ in stub.calls], ch
+
+    def test_four_hosts_and_a_cross_host_redirect(self):
+        a1, a2, b, c, d = ("https://a.example/1.pdf", "https://a.example/2.pdf", "https://b.example/1.pdf", "https://c.example/1.pdf",
+                           "https://d.example/1.pdf")
+        e = "https://e.example/x.pdf"
+        table = {**pdf_ok(a1, a2, b, c, e), ("HEAD", d): L.Response(301, {"Location": e})}
+        ch, stub, verdicts = robots_check(table, [a1, a2, b, c, d])
+        robots = lambda h: ("GET", f"https://{h}.example/robots.txt")  # noqa: E731
+        self.assertEqual([(m, u) for m, u, _, _ in stub.calls],
+                         [robots("a"), ("HEAD", a1), ("HEAD", a2), robots("b"), ("HEAD", b), robots("c"), ("HEAD", c),
+                          robots("d"), ("HEAD", d), robots("e"), ("HEAD", e)])
+        self.assertEqual([v[0] for v in verdicts], ["PASS"] * 5)
+        self.assertEqual(len(ch.requests), 11)  # robots.txt GETs are counted requests
+        self.assertEqual({h["User-Agent"] for _, _, h, _ in stub.calls}, {L.UA})
+        self.assertTrue(L.UA.startswith("k12comp-linkcheck/1.1 "))
+        starts = [r[0] for r in ch.requests]
+        self.assertTrue(all(round(y - x, 6) >= L.GAP_S for x, y in zip(starts, starts[1:])))
+        self.assertTrue(all(t == 20 for _, _, _, t in stub.calls))
+
+    def test_robots_requests_are_in_the_log(self):
+        clock = FakeClock()
+        log = io.StringIO()
+        ch = L.Checker(Stub(pdf_ok(U), clock), clock, log, robots=True)
+        ch.check(U)
+        lines = log.getvalue().splitlines()
+        self.assertEqual(len(lines), 2)
+        self.assertRegex(lines[0], r"\tGET\thttps://h\.example/robots\.txt\t404\t0$")
+        self.assertRegex(lines[1], r"\tHEAD\thttps://h\.example/f\.pdf\t200\t0$")
+
+    def test_2xx_disallowing_the_path_skips_without_a_document_request(self):
+        (c, why), calls, _ = self.one(robots_response("User-agent: *\nDisallow: /docs/\n"))
+        self.assertEqual((c, why), ("SKIP-ROBOTS", ["disallowed by robots.txt"]))
+        self.assertEqual(calls, [("GET", "https://h.example/robots.txt")])
+
+    def test_product_token_beats_star(self):
+        (c, _), _, _ = self.one(robots_response("User-agent: *\nDisallow: /\n\nUser-agent: k12comp-linkcheck\nAllow: /\n"))
+        self.assertEqual(c, "PASS")
+        (c, _), _, _ = self.one(robots_response("User-agent: k12comp-linkcheck\nDisallow: /\n"))
+        self.assertEqual(c, "SKIP-ROBOTS")
+
+    def test_disallow_matches_the_path_and_query_as_published(self):
+        url = "https://h.example/DisplayFile.aspx?itemId=1"
+        ch, stub, verdicts = robots_check({("GET", "https://h.example/robots.txt"): robots_response("User-agent: *\nDisallow: /DisplayFile.aspx?itemId=1\n"),
+                                           **pdf_ok(url, "https://h.example/DisplayFile.aspx?itemId=2")}, [url, "https://h.example/DisplayFile.aspx?itemId=2"])
+        self.assertEqual([v[0] for v in verdicts], ["SKIP-ROBOTS", "PASS"])
+
+    def test_2xx_allowing_the_path_checks_normally(self):
+        (c, why), calls, _ = self.one(robots_response("User-agent: *\nDisallow: /private/\n"))
+        self.assertEqual((c, why), ("PASS", []))
+        self.assertEqual(calls, [("GET", "https://h.example/robots.txt"), ("HEAD", "https://h.example/docs/f.pdf")])
+
+    def test_empty_and_html_bodies_allow_all(self):
+        for r in (robots_response(""), robots_response("<!doctype html><html><body>Disallow: /</body></html>", ctype="text/html"),
+                  robots_response("<html>User-agent: *\nDisallow: /\n</html>")):
+            (c, _), _, _ = self.one(r)
+            self.assertEqual(c, "PASS")
+
+    def test_4xx_allows_all(self):
+        for status in (401, 403, 404, 410):
+            (c, _), calls, _ = self.one(L.Response(status, {}))
+            self.assertEqual(c, "PASS", status)
+            self.assertEqual(len(calls), 2)
+
+    def test_5xx_skips_every_url_on_the_host(self):
+        u1, u2 = "https://h.example/1.pdf", "https://h.example/2.pdf"
+        ch, stub, verdicts = robots_check({("GET", "https://h.example/robots.txt"): L.Response(503, {}), **pdf_ok(u1, u2)}, [u1, u2])
+        self.assertEqual(verdicts, [("SKIP-ROBOTS", ["robots.txt unavailable"])] * 2)
+        self.assertEqual([c[0] for c in stub.calls], ["GET"])  # one robots.txt request, no document request
+
+    def test_timeout_and_redirect_loop_skip(self):
+        (c, why), calls, _ = self.one(L.NetError("timeout", "timed out"))
+        self.assertEqual((c, why, len(calls)), ("SKIP-ROBOTS", ["robots.txt unavailable"], 1))
+        (c, why), calls, _ = self.one(L.Response(302, {"Location": "/robots.txt"}))
+        self.assertEqual((c, why), ("SKIP-ROBOTS", ["robots.txt unavailable"]))
+        self.assertEqual(len(calls), 1 + L.ROBOTS_HOPS)  # the first request and at most 5 hops, no document request
+        self.assertTrue(all(u.endswith("/robots.txt") for _, u in calls))
+
+    def test_robots_redirect_within_five_hops_is_followed(self):
+        table = {("GET", "https://h.example/robots.txt"): L.Response(301, {"Location": "https://www.h.example/robots.txt"}),
+                 ("GET", "https://www.h.example/robots.txt"): robots_response("User-agent: *\nDisallow: /docs/\n"),
+                 **pdf_ok(U)}
+        _, _, verdicts = robots_check(table, ["https://h.example/docs/f.pdf"])
+        self.assertEqual(verdicts[0][0], "SKIP-ROBOTS")
+
+    def test_dns_tls_conn_failure_on_robots_fails_the_hosts_urls(self):
+        for kind, name in (("dns", "DNS failure"), ("tls", "TLS failure"), ("conn", "connection failure")):
+            u1, u2 = "https://h.example/1.pdf", "https://h.example/2.pdf"
+            ch, stub, verdicts = robots_check({("GET", "https://h.example/robots.txt"): L.NetError(kind, "boom"), **pdf_ok(u1, u2)}, [u1, u2])
+            self.assertEqual([v[0] for v in verdicts], ["FAIL", "FAIL"], kind)
+            self.assertIn(name, verdicts[0][1][0])
+            self.assertEqual([c[0] for c in stub.calls], ["GET"], kind)
+
+    def test_crawl_delay_5_spaces_that_hosts_request_starts(self):
+        u1, u2 = "https://h.example/1.pdf", "https://h.example/2.pdf"
+        other = "https://o.example/1.pdf"
+        ch, stub, verdicts = robots_check({("GET", "https://h.example/robots.txt"): robots_response("User-agent: *\nCrawl-delay: 5\n"),
+                                           **pdf_ok(u1, u2, other)}, [u1, u2, other])
+        self.assertEqual([v[0] for v in verdicts], ["PASS"] * 3)
+        host = [r[0] for r in ch.requests if "h.example" in r[3]]
+        self.assertEqual(len(host), 3)
+        self.assertTrue(all(round(y - x, 6) >= 5 for x, y in zip(host, host[1:])), host)
+        starts = [r[0] for r in ch.requests]
+        self.assertTrue(all(round(y - x, 6) >= L.GAP_S for x, y in zip(starts, starts[1:])))
+
+    def test_crawl_delay_60_skips_the_host(self):
+        (c, why), calls, _ = self.one(robots_response("User-agent: *\nCrawl-delay: 60\n"))
+        self.assertEqual(c, "SKIP-ROBOTS")
+        self.assertIn("crawl-delay", why[0])
+        self.assertEqual(len(calls), 1)
+
+    def test_robots_is_not_cached_across_runs(self):
+        for _ in range(2):
+            _, calls, _ = self.one(robots_response(""))
+            self.assertEqual(calls[0], ("GET", "https://h.example/robots.txt"))
+
+    def test_http_to_https_upgrade_on_the_same_host_is_a_pass(self):
+        http, https = "http://h.example/f.pdf", "https://h.example/f.pdf"
+        ch, stub, verdicts = robots_check({("HEAD", http): L.Response(301, {"Location": https}), **pdf_ok(https)}, [http])
+        self.assertEqual(verdicts[0][0], "PASS")
+        self.assertEqual(len([c for c in stub.calls if c[1].endswith("/robots.txt")]), 1)
+
+    def test_a_redirect_target_host_that_disallows_is_skipped(self):
+        other = "https://o.example/f.pdf"
+        table = {("HEAD", U): L.Response(302, {"Location": other}), ("GET", "https://o.example/robots.txt"): robots_response("User-agent: *\nDisallow: /\n"),
+                 **pdf_ok(other)}
+        _, stub, verdicts = robots_check(table, [U])
+        self.assertEqual(verdicts[0][0], "SKIP-ROBOTS")
+        self.assertNotIn(("HEAD", other), [(m, u) for m, u, _, _ in stub.calls])
+
+
+class SeqStub(Stub):
+    """Stub whose table entries may be given as a list in `seq`: each request takes the next item (the last one repeats)."""
+
+    def __init__(self, table, seq, clock):
+        super().__init__(table, clock)
+        self.seq, self.times = seq, []
+
+    def request(self, method, url, headers, timeout):
+        self.times.append(self.clock.t)
+        s = self.seq.get((method, url))
+        if s:
+            self.table[(method, url)] = s.pop(0) if len(s) > 1 else s[0]
+        return super().request(method, url, headers, timeout)
+
+
+class JsonAndRecheck(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = os.path.join(self.tmp.name, "site")
+        fixture(self.root)
+        self.ok = {("HEAD", u.split("#")[0]): L.Response(200, hdrs(ctype="application/pdf", length="10", lm="", etag=""))
+                   for u in (PDF, CSV, WITH_SPACE, QUERY)}
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def run_main(self, table, *extra, seq=None):
+        clock = FakeClock()
+        stub = SeqStub(dict(table), seq or {}, clock)
+        rc, out = run(["--root", self.root, "--live", *extra], transport=stub, clock=clock)
+        return rc, out, stub
+
+    def load(self, name):
+        with open(os.path.join(self.tmp.name, name), encoding="utf-8") as fh:
+            return fh.read()
+
+    @staticmethod
+    def untimed(doc):
+        for u in doc["urls"]:
+            u["checked_at_utc"] = None
+        return doc
+
+    def test_json_parses_and_is_stable(self):
+        docs = []
+        for i in (1, 2):
+            rc, out, _ = self.run_main(self.ok, "--json", os.path.join(self.tmp.name, f"r{i}.json"))
+            self.assertEqual(rc, 0, out)
+            text = self.load(f"r{i}.json")
+            self.assertTrue(text.endswith("}\n"))
+            doc = json.loads(text)
+            self.assertEqual(text, json.dumps(doc, indent=2, sort_keys=True) + "\n")
+            docs.append(doc)
+        self.assertEqual(self.untimed(docs[0]), self.untimed(docs[1]))
+        d = docs[0]
+        self.assertEqual(sorted(d), ["offline_problems", "summary", "urls"])
+        self.assertEqual(d["summary"], {"pass": 4, "warn": 0, "skip_robots": 0, "fail": 0})
+        self.assertEqual(d["offline_problems"], [])
+        self.assertEqual([u["url"] for u in d["urls"]], sorted(u["url"] for u in d["urls"]))
+        for u in d["urls"]:
+            self.assertEqual(sorted(u), ["chain", "checked_at_utc", "class", "final_url", "reasons", "status", "url"])
+            self.assertEqual((u["class"], u["status"], u["reasons"]), ("PASS", "200", []))
+
+    def test_json_records_skip_robots_fail_and_offline_problems(self):
+        table = {**self.ok, ("GET", "https://example.org/robots.txt"): robots_response("User-agent: *\nDisallow: /docs/\n"),
+                 ("HEAD", CSV): L.Response(404, {}), ("GET", CSV): L.Response(404, {})}
+        write(self.root, "api/v1/nj/2.json", json.dumps({"sources": [{"url": "https://new.example/y.csv"}]}))
+        table[("*", "https://new.example/y.csv")] = L.Response(200, hdrs())
+        path = os.path.join(self.tmp.name, "r.json")
+        rc, out, _ = self.run_main(table, "--json", path)
+        self.assertEqual(rc, 1, out)
+        d = json.loads(self.load("r.json"))
+        by = {u["url"]: u for u in d["urls"]}
+        self.assertEqual(by[PDF]["class"], "SKIP-ROBOTS")
+        self.assertEqual(by[PDF]["reasons"], ["disallowed by robots.txt"])
+        self.assertEqual(by[CSV]["class"], "FAIL")
+        self.assertEqual(d["summary"]["skip_robots"], 1)
+        self.assertEqual(d["summary"]["fail"], 1)
+        self.assertTrue(any("no baseline row: https://new.example/y.csv" in p for p in d["offline_problems"]))
+
+    def test_skip_robots_alone_exits_0(self):
+        table = {**self.ok, ("GET", "https://example.org/robots.txt"): robots_response("User-agent: *\nDisallow: /\n")}
+        rc, out, stub = self.run_main(table)
+        self.assertEqual(rc, 0, out)
+        self.assertIn("SKIP-ROBOTS", out)
+        self.assertEqual([c[0] for c in stub.calls], ["GET"])
+
+    def fail_table(self):
+        return {**self.ok, ("HEAD", CSV): L.Response(404, {}), ("GET", CSV): L.Response(404, {})}
+
+    def recheck_run(self, head_seq):
+        log, js = os.path.join(self.tmp.name, "req.log"), os.path.join(self.tmp.name, "r.json")
+        table = self.fail_table()
+        rc, out, stub = self.run_main(table, "--recheck-after", "60", "--log", log, "--json", js, seq={("HEAD", CSV): head_seq})
+        heads = [i for i, c in enumerate(stub.calls) if (c[0], c[1]) == ("HEAD", CSV)]
+        self.assertEqual(len(heads), 2)  # both attempts requested
+        self.assertGreaterEqual(stub.times[heads[1]] - stub.times[heads[1] - 1], 60)  # 60 s after the last main-pass request start
+        with open(log, encoding="utf-8") as fh:
+            self.assertEqual(sum(1 for ln in fh if f"\tHEAD\t{CSV}\t" in ln), 2)  # both attempts in the log
+        self.assertEqual(len([c for c in stub.calls if c[1].endswith("/robots.txt")]), 1)  # robots.txt not re-fetched
+        self.assertEqual(len([c for c in stub.calls if c[1] == PDF]), 1)  # only the FAIL was re-requested
+        return rc, {u["url"]: u["class"] for u in json.loads(self.load("r.json"))["urls"]}
+
+    def test_recheck_fail_then_pass(self):
+        rc, classes = self.recheck_run([L.Response(404, {}), L.Response(200, hdrs(length="10", lm="", etag=""))])
+        self.assertEqual((rc, classes[CSV]), (0, "PASS"))
+
+    def test_recheck_fail_then_fail(self):
+        rc, classes = self.recheck_run([L.Response(404, {})])
+        self.assertEqual((rc, classes[CSV]), (1, "FAIL"))
+
+    def test_recheck_timeout_then_pass(self):
+        rc, out, stub = self.run_main(self.ok, "--recheck-after", "60", seq={("HEAD", CSV): [L.NetError("timeout", "t"),
+                                                                                          L.Response(200, hdrs(length="10", lm="", etag=""))]})
+        self.assertEqual(rc, 0, out)
+        self.assertNotIn("timeout", out)
+        self.assertEqual(len([c for c in stub.calls if (c[0], c[1]) == ("HEAD", CSV)]), 2)
+
+    def test_no_recheck_without_the_flag_and_none_for_robots_skips(self):
+        rc, out, stub = self.run_main(self.fail_table())
+        self.assertEqual(rc, 1)
+        self.assertEqual(len([c for c in stub.calls if c[1] == CSV]), 2)  # HEAD and ranged GET once each
+        rc, out, stub = self.run_main({**self.ok, ("GET", "https://example.org/robots.txt"): L.NetError("dns", "x")}, "--recheck-after", "60")
+        self.assertEqual(rc, 1)
+        self.assertEqual([c[0] for c in stub.calls], ["GET"])  # DNS on robots.txt: FAIL, and not requested again
 
 
 # --- chart3 mobile "districts" label (OQ-7) -----------------------------------------------------------------------------------------

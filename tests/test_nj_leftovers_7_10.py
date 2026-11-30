@@ -54,6 +54,7 @@ OTHER_ADDED = {"tools/nj_chart_label_edge.py", "tests/chart_header_helpers.py", 
                "tools/nj_link_baseline.py", "tests/test_k12_nj_link_baseline.py", "tests/k12_upkeep_helpers.py",
                "docs/nj-link-baseline.md", "docs/nj-link-baseline.tsv",
                "tests/test_k12_hist_panels_mobile.py",  # K12-INDEXING-001
+               "tools/link_monitor.py", "tests/test_k12_link_monitor.py", "docs/link-monitor.md",  # K12-LINK-MONITOR-001
                # K12-DISTRICT-SUMMARIES-001
                "docs/nj-district-summaries.md", "tools/nj_district_summaries.py",
                "tools/nj_district_summaries_copy.json", "tests/test_k12_district_summaries.py",
@@ -278,7 +279,8 @@ class Leftover10ApiIndex(unittest.TestCase):
         self.assertTrue(X.history_css_change_is_this_tickets_block_only())
         self.assertEqual({p for p in modified if p.startswith("nj/") and p != "nj/index.html"},
                          GUIDE_PAGES | FTE_PAGES | {"nj/history/index.html"} | {p for p in indexing if X.DISTRICT.fullmatch(p)})  # K12-NJ-DEADLINK-001; K12-INDEXING-001
-        self.assertEqual({p for p in added if not p.startswith(unpublished)}, SITE_ADDED | hubs)
+        self.assertEqual({p for p in added if not p.startswith(unpublished)},
+                         SITE_ADDED | hubs | {".github/workflows/k12-link-monitor.yml"})  # K12-LINK-MONITOR-001
         self.assertEqual({p for p in modified if p.startswith(unpublished)}, OTHER_MODIFIED)
         self.assertEqual({p for p in added if p.startswith(unpublished)}, OTHER_ADDED)
 

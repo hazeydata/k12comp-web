@@ -529,6 +529,7 @@ class Committed(unittest.TestCase):
     def test_no_data_chart_api_or_config_file_changes(self):
         out = subprocess.run(["git", "-C", ROOT, "diff", "--name-only", BASE, "--", "charts", "api", "data", "robots.txt", ".github",
                               "_config.yml", "llms.txt"], capture_output=True, check=True, text=True).stdout
+        out = "".join(ln + "\n" for ln in out.splitlines() if ln != ".github/workflows/k12-link-monitor.yml")  # K12-LINK-MONITOR-001
         self.assertEqual(out, "")
         # K12-DISTRICT-SUMMARIES-001: style.css gains exactly the one summary rule (pinned in tests/test_k12_district_summaries.py), nothing else
         css = subprocess.run(["git", "-C", ROOT, "diff", "-U0", BASE, "--", "style.css"], capture_output=True, check=True, text=True).stdout
