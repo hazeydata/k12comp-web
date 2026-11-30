@@ -14,8 +14,9 @@ The request log is uploaded as a 7-day artifact. Permissions are `contents: writ
 
 ## Classes
 
-PASS, WARN, FAIL and SKIP-ROBOTS, as in `docs/nj-link-baseline.md`. A FAIL is rechecked once 60 s after the main pass and the second result
-is final. For the streaks:
+PASS, WARN, FAIL and SKIP-ROBOTS, as in `docs/nj-link-baseline.md`. After the main pass, each FAIL or timeout is rechecked once, at least
+60 s later, and the second result is final. A FAIL that came from a robots.txt DNS, TLS or connection failure is not rechecked, and
+neither is a SKIP-ROBOTS URL. For the streaks:
 
 - **FAIL** counts toward `fail_streak`.
 - **Unverified** is WARN (401, 403, 429, timeout, source changed), or SKIP-ROBOTS. It counts toward `unverified_streak`.
@@ -89,11 +90,19 @@ git show FETCH_HEAD:state.json
 
 The report is STALE when `last_run_utc` in `state.json` is more than 8 days old, and `status` `monitor-error` means the last run crashed.
 
+GitHub automatically disables scheduled workflows in a public repository after 60 days without repository activity. When that happens,
+this workflow no longer runs on Mondays, `last_run_utc` stops advancing, and the daily run reports STALE once that timestamp is more
+than 8 days old. Re-enable it from the Actions tab (k12-link-monitor, Enable workflow) or with `gh workflow enable k12-link-monitor.yml`.
+Scheduled runs then resume at the next Monday 09:41 UTC; a manual `workflow_dispatch` can be used immediately. This is separate from
+pausing the workflow on purpose (below).
+
 ## Cost: $0
 
 The repo is public, so Actions minutes are free. The run uses only the default `GITHUB_TOKEN` of the job (no repository secret, no personal
-access token) with the two permissions above. The token is read from the environment, never printed or logged, and never put in a URL (git
-gets it through an HTTP header set in the environment).
+access token) with the two permissions above. Checkout sets `persist-credentials: false`. The token is passed to the orchestrator as
+`GITHUB_TOKEN` in the step environment (`github.token`, not a repository secret), read from that environment, never printed or logged,
+and never put in a URL. The `link-monitor-state` push authenticates with that same token through an HTTP header the orchestrator sets
+in the environment, not with credentials from checkout.
 
 ## Pausing it
 

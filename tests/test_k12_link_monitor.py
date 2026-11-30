@@ -470,6 +470,7 @@ class Workflow(unittest.TestCase):
         self.assertIn("EVENT_NAME: ${{ github.event_name }}", self.text)
         self.assertIn("COUNT_INPUT: ${{ inputs.count }}", self.text)
         self.assertIn("actions/checkout@v4", self.text)
+        self.assertIn("persist-credentials: false", self.text)
 
     def test_the_request_log_is_a_seven_day_artifact_even_after_a_crash(self):
         i = self.text.index("actions/upload-artifact@v4")

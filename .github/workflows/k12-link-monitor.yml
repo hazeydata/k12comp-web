@@ -20,6 +20,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - name: Check the links and sync issues and state
         env:
           GITHUB_TOKEN: ${{ github.token }}
