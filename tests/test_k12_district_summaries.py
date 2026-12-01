@@ -558,7 +558,8 @@ class Committed(unittest.TestCase):
         ch = subprocess.run(["git", "-C", ROOT, "diff", "--name-only", BASE], capture_output=True, check=True, text=True).stdout.split()
         ch += subprocess.run(["git", "-C", ROOT, "ls-files", "--others", "--exclude-standard"], capture_output=True, check=True, text=True).stdout.split()
         bad = [f for f in ch if not (f.startswith(("tools/", "tests/", "docs/")) or DISTRICT.fullmatch(f) or f == "sitemap.xml"
-                                                               or f == "style.css")]  # K12-DISTRICT-SUMMARIES-001: Ann's by-eye CSS rule, pinned below
+                                                               or f == "style.css"
+                                                               or f == ".github/workflows/k12-link-monitor.yml")]  # K12-LINK-MONITOR-001
         self.assertEqual(bad, [])
         for f in ch:
             self.assertFalse(f.startswith(("api/", "data/", "charts/")), f)

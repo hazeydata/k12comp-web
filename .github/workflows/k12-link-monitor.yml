@@ -1,0 +1,41 @@
+name: k12-link-monitor
+on:
+  schedule:
+    - cron: "41 9 * * 1"
+  workflow_dispatch:
+    inputs:
+      count:
+        description: "Count this manual run toward the streaks (only when the last counted run is 6 or more days old)"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: k12-link-monitor
+  cancel-in-progress: false
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check the links and sync issues and state
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+          COUNT_INPUT: ${{ inputs.count }}
+        run: |
+          WEB_SHA="$(git rev-parse HEAD)"
+          python3 tools/link_monitor.py --web-sha "$WEB_SHA" --event "$EVENT_NAME" --count "$COUNT_INPUT" \
+            --json link-monitor.json --log link-monitor-requests.log --report link-monitor-report.md
+      - name: Upload the request log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: link-monitor-requests
+          path: link-monitor-requests.log
+          retention-days: 7
+          if-no-files-found: ignore
