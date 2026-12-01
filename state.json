@@ -1,0 +1,199 @@
+{
+  "drift_issue": null,
+  "last_counted_run_utc": null,
+  "last_run_utc": "2026-12-01T20:21:33Z",
+  "status": "ok",
+  "summary": {
+    "fail": 1,
+    "offline_problems": 0,
+    "pass": 17,
+    "skip_robots": 0,
+    "warn": 0
+  },
+  "urls": {
+    "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/4500/Eps/7025b86b-a5ce-4996-9ba2-429cad8337e7/ETEA-Certified-Contract-July-2023-June-2028.pdf": {
+      "class": "PASS",
+      "fail_streak": 0,
+      "final_url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/4500/Eps/7025b86b-a5ce-4996-9ba2-429cad8337e7/ETEA-Certified-Contract-July-2023-June-2028.pdf",
+      "first_fail_utc": null,
+      "issue": null,
+      "reasons": [],
+      "status": "200",
+      "unverified_streak": 0
+    },
+    "https://resources.finalsite.net/images/v1782327992/cherryhillk12njus/spt6sqoxyx3hlyigiivp/CHEATEACHER2026-2027SALARYGUIDES.pdf": {
+      "class": "PASS",
+      "fail_streak": 0,
+      "final_url": "https://resources.finalsite.net/images/v1782327992/cherryhillk12njus/spt6sqoxyx3hlyigiivp/CHEATEACHER2026-2027SALARYGUIDES.pdf",
+      "first_fail_utc": null,
+      "issue": null,
+      "reasons": [],
+      "status": "200",
+      "unverified_streak": 0
+    },
+    "https://www.nj.gov/education/budget/ufb/1920/download/employees20.csv": {
+      "class": "PASS",
+      "fail_streak": 0,
+      "final_url": "https://www.nj.gov/education/budget/ufb/1920/download/employees20.csv",
+      "first_fail_utc": null,
+      "issue": null,
+      "reasons": [],
+      "status": "200",
+      "unverified_streak": 0
+    },
+    "https://www.nj.gov/education/budget/ufb/2021/download/employees21.csv": {
+      "class": "PASS",
+      "fail_streak": 0,
+      "final_url": "https://www.nj.gov/education/budget/ufb/2021/download/employees21.csv",
+      "first_fail_utc": null,
+      "issue": null,
+      "reasons": [],
+      "status": "200",
+      "unverified_streak": 0
+    },
+    "https://www.nj.gov/education/budget/ufb/2122/download/employees22.csv": {
+      "class": "PASS",
+      "fail_streak": 0,
+      "final_url": "https://www.nj.gov/education/budget/ufb/2122/download/employees22.csv",
+      "first_fail_utc": null,
+      "issue": null,
+      "reasons": [],
+      "status": "200",
+      "unverified_streak": 0
+    },
+    "https://www.nj.gov/education/budget/ufb/2223/download/employees23.csv": {
+      "class": "PASS",
+      "fail_streak": 0,
+      "final_url": "https://www.nj.gov/education/budget/ufb/2223/download/employees23.csv",
+      "first_fail_utc": null,
+      "issue": null,
+      "reasons": [],
+      "status": "200",
+      "unverified_streak": 0
+    },
+    "https://www.nj.gov/education/budget/ufb/2324/download/employees24.csv": {
+      "class": "PASS",
+      "fail_streak": 0,
+      "final_url": "https://www.nj.gov/education/budget/ufb/2324/download/employees24.csv",
+      "first_fail_utc": null,
+      "issue": null,
+      "reasons": [],
+      "status": "200",
+      "unverified_streak": 0
+    },
+    "https://www.nj.gov/education/budget/ufb/2425/download/employees25_minus_1.csv": {
+      "class": "PASS",
+      "fail_streak": 0,
+      "final_url": "https://www.nj.gov/education/budget/ufb/2425/download/employees25_minus_1.csv",
+      "first_fail_utc": null,
+      "issue": null,
+      "reasons": [],
+      "status": "200",
+      "unverified_streak": 0
+    },
+    "https://www.nj.gov/education/budget/ufb/2526/download/employees26.csv": {
+      "class": "PASS",
+      "fail_streak": 0,
+      "final_url": "https://www.nj.gov/education/budget/ufb/2526/download/employees26.csv",
+      "first_fail_utc": null,
+      "issue": null,
+      "reasons": [],
+      "status": "200",
+      "unverified_streak": 0
+    },
+    "https://www.nj.gov/education/budget/ufb/2627/download/employees27.csv": {
+      "class": "PASS",
+      "fail_streak": 0,
+      "final_url": "https://www.nj.gov/education/budget/ufb/2627/download/employees27.csv",
+      "first_fail_utc": null,
+      "issue": null,
+      "reasons": [],
+      "status": "200",
+      "unverified_streak": 0
+    },
+    "https://www.nj.gov/education/doedata/cs/cs20/cert_staff_state_1920.zip": {
+      "class": "PASS",
+      "fail_streak": 0,
+      "final_url": "https://www.nj.gov/education/doedata/cs/cs20/cert_staff_state_1920.zip",
+      "first_fail_utc": null,
+      "issue": null,
+      "reasons": [],
+      "status": "200",
+      "unverified_streak": 0
+    },
+    "https://www.nj.gov/education/doedata/cs/cs21/Certificated%20Staff%202021.zip": {
+      "class": "PASS",
+      "fail_streak": 0,
+      "final_url": "https://www.nj.gov/education/doedata/cs/cs21/Certificated%20Staff%202021.zip",
+      "first_fail_utc": null,
+      "issue": null,
+      "reasons": [],
+      "status": "200",
+      "unverified_streak": 0
+    },
+    "https://www.nj.gov/education/doedata/cs/cs22/Certificated%20Staff%202122.zip": {
+      "class": "PASS",
+      "fail_streak": 0,
+      "final_url": "https://www.nj.gov/education/doedata/cs/cs22/Certificated%20Staff%202122.zip",
+      "first_fail_utc": null,
+      "issue": null,
+      "reasons": [],
+      "status": "200",
+      "unverified_streak": 0
+    },
+    "https://www.nj.gov/education/doedata/cs/cs23/Certificated%20Staff%202023.zip": {
+      "class": "PASS",
+      "fail_streak": 0,
+      "final_url": "https://www.nj.gov/education/doedata/cs/cs23/Certificated%20Staff%202023.zip",
+      "first_fail_utc": null,
+      "issue": null,
+      "reasons": [],
+      "status": "200",
+      "unverified_streak": 0
+    },
+    "https://www.nj.gov/education/doedata/cs/cs24/CertificatedStaff_2024.zip": {
+      "class": "PASS",
+      "fail_streak": 0,
+      "final_url": "https://www.nj.gov/education/doedata/cs/cs24/CertificatedStaff_2024.zip",
+      "first_fail_utc": null,
+      "issue": null,
+      "reasons": [],
+      "status": "200",
+      "unverified_streak": 0
+    },
+    "https://www.nj.gov/education/doedata/cs/cs25/Certificated%20Staff%202025.xlsx": {
+      "class": "PASS",
+      "fail_streak": 0,
+      "final_url": "https://www.nj.gov/education/doedata/cs/cs25/Certificated%20Staff%202025.xlsx",
+      "first_fail_utc": null,
+      "issue": null,
+      "reasons": [],
+      "status": "200",
+      "unverified_streak": 0
+    },
+    "https://www.nj.gov/education/doedata/cs/cs26/Certificated%20Staff%202026.zip": {
+      "class": "PASS",
+      "fail_streak": 0,
+      "final_url": "https://www.nj.gov/education/doedata/cs/cs26/Certificated%20Staff%202026.zip",
+      "first_fail_utc": null,
+      "issue": null,
+      "reasons": [],
+      "status": "200",
+      "unverified_streak": 0
+    },
+    "https://www.west-windsor-plainsboro.k12.nj.us/common/pages/DisplayFile.aspx?itemId=60107411": {
+      "class": "FAIL",
+      "fail_streak": 0,
+      "final_url": "https://www.west-windsor-plainsboro.k12.nj.us/common/pages/DisplayFile.aspx?itemId=60107411",
+      "first_fail_utc": null,
+      "issue": null,
+      "reasons": [
+        "TLS failure: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.west-windsor-plainsboro.k12.nj.us'. (_ssl.c:1081)"
+      ],
+      "status": "",
+      "unverified_streak": 0
+    }
+  },
+  "version": 1,
+  "web_sha": "df7ebd070a07fe9fb8a653646392957c6e28f65b"
+}
