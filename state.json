@@ -1,12 +1,12 @@
 {
   "drift_issue": null,
   "last_counted_run_utc": null,
-  "last_run_utc": "2026-12-01T20:21:33Z",
+  "last_run_utc": "2026-12-04T14:27:52Z",
   "status": "ok",
   "summary": {
-    "fail": 1,
+    "fail": 0,
     "offline_problems": 0,
-    "pass": 17,
+    "pass": 18,
     "skip_robots": 0,
     "warn": 0
   },
@@ -15,6 +15,16 @@
       "class": "PASS",
       "fail_streak": 0,
       "final_url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/4500/Eps/7025b86b-a5ce-4996-9ba2-429cad8337e7/ETEA-Certified-Contract-July-2023-June-2028.pdf",
+      "first_fail_utc": null,
+      "issue": null,
+      "reasons": [],
+      "status": "200",
+      "unverified_streak": 0
+    },
+    "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/6138/Wwps/f4577ad4-47f6-4cda-9f3a-8f09ca077dbe/2023-2027-WW-P-Education-Association-Contract.pdf": {
+      "class": "PASS",
+      "fail_streak": 0,
+      "final_url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/6138/Wwps/f4577ad4-47f6-4cda-9f3a-8f09ca077dbe/2023-2027-WW-P-Education-Association-Contract.pdf",
       "first_fail_utc": null,
       "issue": null,
       "reasons": [],
@@ -180,20 +190,8 @@
       "reasons": [],
       "status": "200",
       "unverified_streak": 0
-    },
-    "https://www.west-windsor-plainsboro.k12.nj.us/common/pages/DisplayFile.aspx?itemId=60107411": {
-      "class": "FAIL",
-      "fail_streak": 0,
-      "final_url": "https://www.west-windsor-plainsboro.k12.nj.us/common/pages/DisplayFile.aspx?itemId=60107411",
-      "first_fail_utc": null,
-      "issue": null,
-      "reasons": [
-        "TLS failure: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.west-windsor-plainsboro.k12.nj.us'. (_ssl.c:1081)"
-      ],
-      "status": "",
-      "unverified_streak": 0
     }
   },
   "version": 1,
-  "web_sha": "df7ebd070a07fe9fb8a653646392957c6e28f65b"
+  "web_sha": "91e6dc350ed82dd1334f7995983a33bb2d75af04"
 }
