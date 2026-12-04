@@ -25,6 +25,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import nj_indexing as I  # noqa: E402
 import nj_district_summaries as DSTOOL  # noqa: E402
 import k12_district_summaries_helpers as DS  # noqa: E402
+import k12_deadlink_helpers as deadlink  # noqa: E402
 
 BASE = "7e99b60ee83a606550ce9e353fef8fcb06047996"  # web main before this ticket
 SITE = "https://k12comp.com"
@@ -449,6 +450,7 @@ class Committed(unittest.TestCase):
         for rel, p in self.pages.items():
             if DISTRICT.match(rel):
                 b = self.base_pages[rel]
+                p = deadlink.undo_wwp(p)  # K12-UPKEEP-002: URL-only on 3417700, pinned in test_k12_upkeep_002
                 self.assertNotIn("BreadcrumbList", b)
                 self.assertEqual([x for x in ld_blocks(p) if '"BreadcrumbList"' not in x], ld_blocks(b), rel)
                 self.assertEqual(len(ld_blocks(p)), len(ld_blocks(b)) + 1, rel)
@@ -509,6 +511,7 @@ class Committed(unittest.TestCase):
         for rel, p in self.pages.items():
             if not DISTRICT.match(rel):
                 continue
+            p = deadlink.undo_wwp(p)  # K12-UPKEEP-002: URL-only on 3417700, pinned in test_k12_upkeep_002
             m = main_of(p)
             m = re.sub(r'<section class="peers" aria-labelledby="peers">.*?</section>', "", m)
             m = DS.strip(m)  # K12-DISTRICT-SUMMARIES-001's paragraph (tests/test_k12_district_summaries.py checks it)
@@ -529,7 +532,8 @@ class Committed(unittest.TestCase):
     def test_no_data_chart_api_or_config_file_changes(self):
         out = subprocess.run(["git", "-C", ROOT, "diff", "--name-only", BASE, "--", "charts", "api", "data", "robots.txt", ".github",
                               "_config.yml", "llms.txt"], capture_output=True, check=True, text=True).stdout
-        out = "".join(ln + "\n" for ln in out.splitlines() if ln != ".github/workflows/k12-link-monitor.yml")  # K12-LINK-MONITOR-001
+        out = "".join(ln + "\n" for ln in out.splitlines() if ln != ".github/workflows/k12-link-monitor.yml"  # K12-LINK-MONITOR-001
+                      and ln not in deadlink.WWP_FILES)  # K12-UPKEEP-002: URL-only, pinned in test_k12_upkeep_002
         self.assertEqual(out, "")
         # K12-DISTRICT-SUMMARIES-001: style.css gains exactly the one summary rule (pinned in tests/test_k12_district_summaries.py), nothing else
         css = subprocess.run(["git", "-C", ROOT, "diff", "-U0", BASE, "--", "style.css"], capture_output=True, check=True, text=True).stdout
@@ -577,7 +581,19 @@ class ScratchTree(unittest.TestCase):
             once = {k: v for k, v in sha_tree(b).items() if k in sha_tree(self.d)}  # minus the api/ and data/ files only the summaries step read
             self.assertEqual(run_tool(b, "--write")[0], 0)
             self.assertEqual({k: v for k, v in sha_tree(b).items() if k in once}, once)
-            self.assertEqual(once, sha_tree(self.d))
+            committed = sha_tree(self.d)
+            # K12-UPKEEP-002: the committed WW-P files differ from this rebuild by the URL only (pinned in test_k12_upkeep_002)
+            def patch(d, root):
+                d = dict(d)
+                for rel in deadlink.WWP_FILES:
+                    if rel not in d:
+                        continue
+                    path = os.path.join(root, *rel.split("/"))
+                    if os.path.exists(path):
+                        with open(path, "rb") as fh:
+                            d[rel] = hashlib.sha256(deadlink.undo_wwp(fh.read())).hexdigest()
+                return d
+            self.assertEqual(patch(once, b), patch(committed, self.d))
 
     def mutate(self, rel, old, new):
         p = rd(self.d, rel)

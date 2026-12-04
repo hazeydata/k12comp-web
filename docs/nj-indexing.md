@@ -54,6 +54,7 @@ and `sitemap.xml`: the `/nj/` table (names, LEAIDs, counties, row markup), the p
   "New Jersey superintendent salaries, 586 districts" (the count is the table's row count). The County cells in the table are not linked (OQ-10).
 - **`sitemap.xml`**: every indexable HTML page = no robots `noindex` and exactly one canonical pointing at the page itself, except `api/`
   (OQ-9: `/api/v1/nj/` stays out). Same format as before; sorted by file path with `/nj/history/` last (where the build appends it).
+  `/api/v1/nj/` stays out because the 587 JSON files carry the same facts as the 586 district pages, so listing them adds near-duplicate, non-HTML URLs on a site whose real problem is that Google has not indexed the 610 HTML pages already listed; that would spread crawl attention onto data files. The HTML index is a thin list of file names that no search query asks for; its audience (developers, agents) finds it through `llms.txt` and the per-district JSON links, which need no sitemap. Revisit if GSC starts listing `/api/` URLs or the API gets real traffic.
   **lastmod (OQ-6):** hubs `RELEASE_DATE`; pages the tool rewrites (districts, `/`, `/nj/`) max(the page's "Updated" date, `RELEASE_DATE`);
   every other page keeps its current lastmod (an indexable page with none stops the tool). `RELEASE_DATE = "2026-11-24"` is a constant in the
   tool (bumped from 2026-11-16 for K12-DISTRICT-SUMMARIES-001); bump it in the release that next changes these pages. 611 URLs today (590 + 21). `robots.txt` is unchanged and

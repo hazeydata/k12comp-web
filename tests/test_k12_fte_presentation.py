@@ -132,8 +132,8 @@ class Recount(unittest.TestCase):
     @needs_git
     def test_json_and_data_are_byte_identical_to_main(self):
         out = subprocess.run(["git", "-C", ROOT, "diff", "--name-only", BASE, "--", "api", "data", "nj/history"], capture_output=True, check=True, text=True)
-        self.assertEqual(out.stdout.split(), sorted(deadlink.FILES))  # K12-NJ-DEADLINK-001: URL-only change, checked in test_k12_nj_deadlink
-        for rel in deadlink.FILES:
+        self.assertEqual(out.stdout.split(), list(deadlink.API_HISTORY_FILES))  # K12-NJ-DEADLINK-001 + K12-UPKEEP-002: URL-only, pinned in those tests
+        for rel in deadlink.API_HISTORY_FILES:
             self.assertEqual(deadlink.undo(rt(rel)), at_base(rel), rel)
 
 

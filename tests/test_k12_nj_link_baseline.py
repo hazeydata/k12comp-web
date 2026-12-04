@@ -164,8 +164,7 @@ class OfflineRepo(unittest.TestCase):
     def test_the_eighteen_hosts(self):
         hosts = sorted(L.host_of(u) for u in self.scan["urls"])
         self.assertEqual(hosts.count("www.nj.gov"), 15)
-        self.assertEqual(set(hosts) - {"www.nj.gov"}, {"files-backend.assets.thrillshare.com", "resources.finalsite.net",
-                                                      "www.west-windsor-plainsboro.k12.nj.us"})
+        self.assertEqual(set(hosts) - {"www.nj.gov"}, {"files-backend.assets.thrillshare.com", "resources.finalsite.net"})
 
     def test_no_live_check_in_ci(self):
         for d, _, names in os.walk(os.path.join(ROOT, ".github")):

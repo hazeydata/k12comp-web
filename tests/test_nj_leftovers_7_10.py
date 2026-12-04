@@ -51,6 +51,7 @@ OTHER_ADDED = {"tools/nj_chart_label_edge.py", "tests/chart_header_helpers.py", 
                "tools/nj_fte_marks.py", "tests/test_k12_fte_presentation.py",  # K12-FTE-PRESENTATION-001
                "tests/test_k12_nj_county_wrap.py",  # K12-NJ-COUNTY-WRAP-001
                "tests/test_k12_nj_deadlink.py", "tests/k12_deadlink_helpers.py",  # K12-NJ-DEADLINK-001
+               "tests/test_k12_upkeep_002.py",  # K12-UPKEEP-002
                "tools/nj_link_baseline.py", "tests/test_k12_nj_link_baseline.py", "tests/k12_upkeep_helpers.py",
                "docs/nj-link-baseline.md", "docs/nj-link-baseline.tsv",
                "tests/test_k12_hist_panels_mobile.py",  # K12-INDEXING-001
@@ -231,7 +232,7 @@ class Leftover10ApiIndex(unittest.TestCase):
         self.assertEqual([os.path.basename(p) for p in api], district_files())
         changed = subprocess.run(["git", "-C", ROOT, "diff", "--name-only", HISTORY_BASE, "--", *api, "CNAME", "robots.txt"],
                                  capture_output=True, check=True, text=True).stdout.split()
-        self.assertEqual(changed, ["api/v1/nj/3404500.json"])  # K12-NJ-DEADLINK-001: the Edison source URL only (test_k12_nj_deadlink)
+        self.assertEqual(changed, ["api/v1/nj/3404500.json", "api/v1/nj/3417700.json"])  # K12-NJ-DEADLINK-001, K12-UPKEEP-002: source URLs only (test_k12_nj_deadlink, test_k12_upkeep_002)
 
     def test_nj_page_edit_is_scoped_idempotent_and_refuses_anything_else(self):
         old, new = A.JSONLD_OLD.encode(), A.JSONLD_NEW.encode()
@@ -275,7 +276,7 @@ class Leftover10ApiIndex(unittest.TestCase):
         self.assertEqual(len(hubs), 21)
         self.assertEqual(sorted(p for p in modified if not p.startswith(unpublished) and not SITE_MODIFIED.fullmatch(p) and p not in GUIDE_PAGES
                                  and p not in FTE_PAGES and p not in FTE_CHARTS and p not in indexing and p != X.SITEMAP),
-                         ["api/v1/nj/3404500.json", "history.css", "nj/history/index.html"])  # K12-NJ-DEADLINK-001: URL only; K12-INDEXING-001: history.css gains Ann's .hist-panels block only (pinned just below)
+                         ["api/v1/nj/3404500.json", "api/v1/nj/3417700.json", "history.css", "nj/history/index.html"])  # K12-NJ-DEADLINK-001 + K12-UPKEEP-002: URL only; K12-INDEXING-001: history.css gains Ann's .hist-panels block only (pinned just below)
         self.assertTrue(X.history_css_change_is_this_tickets_block_only())
         self.assertEqual({p for p in modified if p.startswith("nj/") and p != "nj/index.html"},
                          GUIDE_PAGES | FTE_PAGES | {"nj/history/index.html"} | {p for p in indexing if X.DISTRICT.fullmatch(p)})  # K12-NJ-DEADLINK-001; K12-INDEXING-001

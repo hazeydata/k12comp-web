@@ -564,7 +564,7 @@ class P6Statewide(unittest.TestCase):
         t = H.text_of(self.p)
         for m in csv.DictReader(io.StringIO(H.pinned("sources/nj_cs_manifest.csv"))):
             self.assertIn(f"Source: New Jersey Department of Education · {m['school_year']} · retrieved 2026-11-06 (America/Toronto) · {m['url']}", t)
-        self.assertIn("Source: district contract · 2023-24, 2024-25, 2025-26 · retrieved 2026-10-20 (America/Toronto) · https://www.west-windsor-plainsboro.k12.nj.us/common/pages/DisplayFile.aspx?itemId=60107411", t)
+        self.assertIn("Source: district contract · 2023-24, 2024-25, 2025-26 · retrieved 2026-10-20 (America/Toronto) · https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/6138/Wwps/f4577ad4-47f6-4cda-9f3a-8f09ca077dbe/2023-2027-WW-P-Education-Association-Contract.pdf", t)
         self.assertIn(C.AS_IS, t)
         self.assertEqual(self.p.count('href="/nj/clifton-city-3403300/#src-2212af5d5ac7"'), 1)
 
@@ -583,7 +583,7 @@ class P6Statewide(unittest.TestCase):
         self.assertNotIn('name="robots"', self.p)
         hosts = set(re.findall(r'(?:src|href)="https?://([^/"]+)', self.p))
         self.assertTrue(hosts <= {"k12comp.goatcounter.com", "gc.zgo.at", "hazeydata.ai", "k12comp.com", "www.nj.gov", "files-backend.assets.thrillshare.com",
-                                  "www.west-windsor-plainsboro.k12.nj.us", "creativecommons.org"}, hosts)
+                                  "creativecommons.org"}, hosts)
         self.assertNotRegex(self.p, r"<script[^>]+src=\"https?://(?!gc\.zgo\.at)")
 
 

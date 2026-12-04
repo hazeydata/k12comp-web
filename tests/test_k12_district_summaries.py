@@ -27,6 +27,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import nj_district_summaries as S  # noqa: E402
 import k12_district_summaries_helpers as Y  # noqa: E402
 import k12_indexing_helpers as X  # noqa: E402
+import k12_deadlink_helpers as deadlink  # noqa: E402
 
 BASE = "bd37e392b94cd7f692e6a61886053cd9d4ed119d"  # web main before this ticket
 TOOL = os.path.join(ROOT, "tools", "nj_district_summaries.py")
@@ -549,6 +550,7 @@ class Committed(unittest.TestCase):
             base = subprocess.run(["git", "-C", ROOT, "show", f"{BASE}:{rel}"], capture_output=True, check=True).stdout
             with open(os.path.join(ROOT, *rel.split("/")), "rb") as f:
                 now = f.read()
+            now = deadlink.undo_wwp(now)  # K12-UPKEEP-002: URL-only on 3417700, pinned in test_k12_upkeep_002
             self.assertNotEqual(now, base)
             self.assertEqual(Y.strip(now), base, rel)  # title, description, JSON-LD, charts markup and every <main> byte outside the paragraph
             n += 1
@@ -559,9 +561,12 @@ class Committed(unittest.TestCase):
         ch += subprocess.run(["git", "-C", ROOT, "ls-files", "--others", "--exclude-standard"], capture_output=True, check=True, text=True).stdout.split()
         bad = [f for f in ch if not (f.startswith(("tools/", "tests/", "docs/")) or DISTRICT.fullmatch(f) or f == "sitemap.xml"
                                                                or f == "style.css"
-                                                               or f == ".github/workflows/k12-link-monitor.yml")]  # K12-LINK-MONITOR-001
+                                                               or f == ".github/workflows/k12-link-monitor.yml"  # K12-LINK-MONITOR-001
+                                                               or f in deadlink.WWP_FILES)]  # K12-UPKEEP-002: URL-only, pinned in test_k12_upkeep_002
         self.assertEqual(bad, [])
         for f in ch:
+            if f in deadlink.WWP_FILES:
+                continue
             self.assertFalse(f.startswith(("api/", "data/", "charts/")), f)
 
     # K12-DISTRICT-SUMMARIES-001: Ann's by-eye fixes (d9f6a5bd = the reviewed head)

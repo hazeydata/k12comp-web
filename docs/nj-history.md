@@ -363,3 +363,14 @@ page (breadcrumb "New Jersey / <County> / <District>" + BreadcrumbList, the 8-pe
 duplicate titles, and regenerates `sitemap.xml` (611 URLs) after the build's fresh-sitemap check. Its `--check` joins the gate list next to the
 other `--check` modes. `tests/test_nj_history_committed.py` applies it in `expected_final`. With the hubs, `tools/nj_link_baseline.py` scans
 609 tracked /nj/ pages (588 + 21). Rules, slugs, lastmod and scope: `docs/nj-indexing.md`.
+
+## K12-UPKEEP-002: dead WW-P contract link (2026-12-03)
+
+The old West Windsor-Plainsboro teachers' contract link (a `DisplayFile.aspx` link with an item id, on the district's old host) is dead. The district moved its site: the old host now has a TLS hostname mismatch, and the old path is a 404 on the new site. It is replaced everywhere by the district's current copy of the same document:
+`https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/6138/Wwps/f4577ad4-47f6-4cda-9f3a-8f09ca077dbe/2023-2027-WW-P-Education-Association-Contract.pdf`.
+A GET of the new file returns 200 `application/pdf`, 737170 bytes, and its sha256 matches the hash the site already publishes (`eb103b29...fab1`). It is byte-identical, so every stored hash is unchanged. Only the URL changed; no salary, date or wording moved.
+
+- `tools/nj_history/data.py` `SOURCE_URL_OVERRIDES` maps the old URL to the new one (the old URL is split in the source so it does not appear as text). `apply_source_url_overrides` now also rewrites link text that is the old URL's last path segment with its query stripped (`DisplayFile.aspx`, 4 links on the district page) to the new file name, `2023-2027-WW-P-Education-Association-Contract.pdf`; the Edison short-link rewrite is unchanged.
+- Changed files: the district page, `/nj/history/`, `api/v1/nj/3417700.json` (258 `source_url`/`url` fields) and the one line in `docs/nj-history-copy.md`.
+- `tests/test_k12_upkeep_002.py` fails if the old host or item id returns in any tracked file (needles built from parts, with a mutation case), pins the new URL and the unchanged sha256 in the API file and on the district page, proves the override maps the pre-fix page onto the committed one, and checks that `sitemap.xml` has no `/api/` or `.json` URL. `tests/k12_deadlink_helpers.py` `undo()` and `FILES` cover these files for the older base comparisons.
+- `docs/nj-link-baseline.tsv` is rewritten in this PR with `--write-baseline`: 18 rows, the new URL, status 200, `application/pdf`, 737170 bytes.

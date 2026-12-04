@@ -240,13 +240,20 @@ def is_perc_url(u):
 SOURCE_URL_OVERRIDES = {
     "https://5il" ".co/2u0cp": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/4500/Eps/"
                             "7025b86b-a5ce-4996-9ba2-429cad8337e7/ETEA-Certified-Contract-July-2023-June-2028.pdf",
+    # K12-UPKEEP-002: the West Windsor-Plainsboro contract link moved with the district's site; same document, same sha256.
+    "https://www.west-" "windsor-plainsboro.k12.nj.us/common/pages/DisplayFile.aspx?item" "Id=60107411":
+        "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/6138/Wwps/f4577ad4-47f6-4cda-9f3a-8f09ca077dbe/"
+        "2023-2027-WW-P-Education-Association-Contract.pdf",
 }
 
 
 def apply_source_url_overrides(page):
-    """K12-NJ-DEADLINK-001: the old URL in a district page (links, JSON-LD) becomes the new one; so does the short link text (the URL's last path segment)."""
+    """K12-NJ-DEADLINK-001: the old URL in a district page (links, JSON-LD) becomes the new one; so does the short link text (the URL's last path segment, with or without its query)."""
     for old, new in SOURCE_URL_OVERRIDES.items():
-        page = page.replace(f"{old}\">{old.rsplit('/', 1)[1]}</a>", f"{new}\">{new.rsplit('/', 1)[1]}</a>").replace(old, new)
+        tail = old.rsplit('/', 1)[1]
+        for text in {tail, tail.split("?")[0]}:
+            page = page.replace(f"{old}\">{text}</a>", f"{new}\">{new.rsplit('/', 1)[1]}</a>")
+        page = page.replace(old, new)
     return page
 
 
