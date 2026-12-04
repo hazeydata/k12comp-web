@@ -10,7 +10,7 @@ from nj_history import copy as C
 
 MD = H.rt(os.path.join(H.ROOT, "docs", "nj-history-copy.md"))
 LAYOUT = H.rt(os.path.join(H.ROOT, "docs", "nj-history-layout-notes.md"))
-MD_SHA256 = "bb20b40955546c553b88a33f3d5872dfda02b1688ccf2ae0b02c1305ec31e662"
+MD_SHA256 = "46af14d4bc0b8a0501cbd063add4af7c5dee333a1266c4e3b2a496293a88d909"
 DATAVIZ_OWNED = {"PANEL_CHART_NOTE", "PANEL_TABLE_NOTE", "SCALE_NOTE", "STATUS_PUBLISHED"}  # approved dataviz strings; pinned in test_nj_history_dataviz.py
 NOT_COPY = {"S_PATH"}
 

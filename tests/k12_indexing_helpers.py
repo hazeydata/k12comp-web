@@ -12,6 +12,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import nj_indexing as I  # noqa: E402
 import k12_district_summaries_helpers as DS  # noqa: E402
+import k12_deadlink_helpers as deadlink  # noqa: E402
 
 BASE = "7e99b60ee83a606550ce9e353fef8fcb06047996"  # web main before K12-INDEXING-001
 DISTRICT = re.compile(r"nj/[a-z0-9-]+-\d{7}/index\.html")
@@ -42,7 +43,7 @@ def is_this_tickets_page_change(rel):
     if not (rel in ("index.html", "nj/index.html") or DISTRICT.fullmatch(rel)):
         return False
     with open(os.path.join(ROOT, *rel.split("/")), "rb") as f:
-        return undo(rel, f.read()) == at_base(rel)
+        return undo(rel, deadlink.undo_wwp(f.read())) == at_base(rel)
 
 
 # K12-INDEXING-001 (Ann's 304px fix): the one block added to history.css after the existing max-width:640px block

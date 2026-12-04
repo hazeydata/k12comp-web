@@ -116,7 +116,7 @@ These districts have published teacher salary guides within 2019-20 to 2025-26. 
   - Data years: 2024-25, 2025-26. Retrieved 2026-10-20 (America/Toronto). Link each guide table to the existing source anchor on its district page; there is no public document URL.
 - OPRA response from Vineland City, received 2026-10-22, sha256 36dd948aa4e46420fec2f143bf64443da4a1e0c5805d610c568c21cf3efc967c
   - Data years: 2025-26. Retrieved 2026-10-22 (America/Toronto). Link each guide table to the existing source anchor on its district page; there is no public document URL.
-- Source: district contract · 2023-24, 2024-25, 2025-26 · retrieved 2026-10-20 (America/Toronto) · https://www.west-windsor-plainsboro.k12.nj.us/common/pages/DisplayFile.aspx?itemId=60107411
+- Source: district contract · 2023-24, 2024-25, 2025-26 · retrieved 2026-10-20 (America/Toronto) · https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/6138/Wwps/f4577ad4-47f6-4cda-9f3a-8f09ca077dbe/2023-2027-WW-P-Education-Association-Contract.pdf
 
 ### Source rule for a later verified contract
 NJ PERC · {school_year} · retrieved {retrieval_date_in_America_Toronto} · {verified_PERC_document_https_URL}
