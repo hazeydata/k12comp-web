@@ -1,0 +1,14 @@
+/* K12-IL-SITE-001: the IL-only stylesheet (dataviz AC 16 edits 1-4). Written by tools/il_site/build.py from tools/il_site/render.py; do not edit by hand. Linked from /il/ and every /il/<slug>-<leaid>/ page after /style.css, which is never changed. See docs/il-site-layout-notes.md. */
+table.il-sup th,table.il-sup td,table.il-tss th,table.il-tss td,table.il-codes th,table.il-codes td,table.il-districts th,table.il-districts td{overflow-wrap:normal;word-break:normal}
+table.il-sup,table.il-tss{width:max-content}
+table.il-sup tbody th,table.il-sup td.num,table.il-tss thead th,table.il-tss td.num,table.il-codes td.mono,table.il-codes td:nth-of-type(3){white-space:nowrap}
+table.il-sup td,table.il-tss td,table.il-sup thead th{width:8em}
+table.il-sup td[data-col="source"]{width:18em}
+table.il-tss tbody th{width:12em;min-width:12em}
+.table-wrap.il-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.il-sup tr>th:first-child,table.il-tss tr>th:first-child{position:sticky;left:0;z-index:1;background:var(--white);box-shadow:inset -1px 0 0 var(--line)}
+table.il-sup thead th,table.il-tss thead th{z-index:2}
+table.il-sup thead tr>th:first-child,table.il-tss thead tr>th:first-child{z-index:3;background:var(--surface)}
+table.il-sup tbody tr:hover>th:first-child,table.il-tss tbody tr:hover>th:first-child{background:var(--surface)}
+.il-cue{display:none}
+@media (max-width:640px){.table-wrap.il-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:16px}.il-cue{display:block;margin:0 0 8px;font-size:14px;font-weight:500;color:var(--muted)}table.il-tss tbody th{width:9em;min-width:9em;font-size:14px}table.il-sup th,table.il-sup td,table.il-tss th,table.il-tss td{padding:12px}table.il-districts,table.il-districts tbody,table.il-districts tr,table.il-districts th,table.il-districts td{display:block;width:auto}table.il-districts thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}table.il-districts caption{display:block;padding:0 0 16px}table.il-districts tr{border:1px solid var(--line);border-radius:16px;margin:0 0 12px;padding:16px}table.il-districts th,table.il-districts td{border:0;padding:0;text-align:left}table.il-districts td+td{padding-top:8px}table.il-districts th a{font-size:18px}table.il-districts td::before{color:var(--muted);font-family:var(--mono);font-size:12px;text-transform:uppercase;display:block}table.il-districts td:nth-of-type(1)::before{content:"NCES LEAID"}table.il-districts td:nth-of-type(2)::before{content:"Superintendent pay (EIS)"}table.il-districts td:nth-of-type(3)::before{content:"Teacher Salary Study"}}

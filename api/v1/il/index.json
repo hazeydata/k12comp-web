@@ -1,0 +1,5825 @@
+{
+ "count": 969,
+ "description": "Index of the Illinois district JSON files under /api/v1/il/. One entry per district; each url is that district's file.",
+ "files": [
+  {
+   "district": "River Ridge CUSD 210",
+   "nces_leaid": "1700001",
+   "page": "/il/river-ridge-cusd-210-1700001/",
+   "url": "/api/v1/il/1700001.json"
+  },
+  {
+   "district": "Casey-Westfield CUSD 4C",
+   "nces_leaid": "1700002",
+   "page": "/il/casey-westfield-cusd-4c-1700002/",
+   "url": "/api/v1/il/1700002.json"
+  },
+  {
+   "district": "Blue Ridge CUSD 18",
+   "nces_leaid": "1700003",
+   "page": "/il/blue-ridge-cusd-18-1700003/",
+   "url": "/api/v1/il/1700003.json"
+  },
+  {
+   "district": "Norris City-Omaha-Enfield CUSD 3",
+   "nces_leaid": "1700004",
+   "page": "/il/norris-city-omaha-enfield-cusd-3-1700004/",
+   "url": "/api/v1/il/1700004.json"
+  },
+  {
+   "district": "Prairie Central CUSD 8",
+   "nces_leaid": "1700005",
+   "page": "/il/prairie-central-cusd-8-1700005/",
+   "url": "/api/v1/il/1700005.json"
+  },
+  {
+   "district": "IDJJ Sch Dist 428",
+   "nces_leaid": "1700006",
+   "page": "/il/idjj-sch-dist-428-1700006/",
+   "url": "/api/v1/il/1700006.json"
+  },
+  {
+   "district": "Eastland CUSD 308",
+   "nces_leaid": "1700007",
+   "page": "/il/eastland-cusd-308-1700007/",
+   "url": "/api/v1/il/1700007.json"
+  },
+  {
+   "district": "Pinckneyville SD 50",
+   "nces_leaid": "1700009",
+   "page": "/il/pinckneyville-sd-50-1700009/",
+   "url": "/api/v1/il/1700009.json"
+  },
+  {
+   "district": "Beach Park CCSD 3",
+   "nces_leaid": "1700010",
+   "page": "/il/beach-park-ccsd-3-1700010/",
+   "url": "/api/v1/il/1700010.json"
+  },
+  {
+   "district": "Goreville CUD 1",
+   "nces_leaid": "1700014",
+   "page": "/il/goreville-cud-1-1700014/",
+   "url": "/api/v1/il/1700014.json"
+  },
+  {
+   "district": "Joppa-Maple Grove UD 38",
+   "nces_leaid": "1700015",
+   "page": "/il/joppa-maple-grove-ud-38-1700015/",
+   "url": "/api/v1/il/1700015.json"
+  },
+  {
+   "district": "Okaw Area Vocational Center",
+   "nces_leaid": "1700017",
+   "page": "/il/okaw-area-vocational-center-1700017/",
+   "url": "/api/v1/il/1700017.json"
+  },
+  {
+   "district": "Eastern IL Area of Spec Educ",
+   "nces_leaid": "1700023",
+   "page": "/il/eastern-il-area-of-spec-educ-1700023/",
+   "url": "/api/v1/il/1700023.json"
+  },
+  {
+   "district": "A E R O Spec Educ Coop",
+   "nces_leaid": "1700024",
+   "page": "/il/a-e-r-o-spec-educ-coop-1700024/",
+   "url": "/api/v1/il/1700024.json"
+  },
+  {
+   "district": "Speed SEJA #802",
+   "nces_leaid": "1700029",
+   "page": "/il/speed-seja-802-1700029/",
+   "url": "/api/v1/il/1700029.json"
+  },
+  {
+   "district": "Proviso Area Exceptional Child",
+   "nces_leaid": "1700030",
+   "page": "/il/proviso-area-exceptional-child-1700030/",
+   "url": "/api/v1/il/1700030.json"
+  },
+  {
+   "district": "TrueNorth Educl Cooprtv 804",
+   "nces_leaid": "1700031",
+   "page": "/il/truenorth-educl-cooprtv-804-1700031/",
+   "url": "/api/v1/il/1700031.json"
+  },
+  {
+   "district": "NW Suburban Spec Educ Org",
+   "nces_leaid": "1700032",
+   "page": "/il/nw-suburban-spec-educ-org-1700032/",
+   "url": "/api/v1/il/1700032.json"
+  },
+  {
+   "district": "Bloomington Area Career Center",
+   "nces_leaid": "1700036",
+   "page": "/il/bloomington-area-career-center-1700036/",
+   "url": "/api/v1/il/1700036.json"
+  },
+  {
+   "district": "Technology Center of DuPage",
+   "nces_leaid": "1700037",
+   "page": "/il/technology-center-of-dupage-1700037/",
+   "url": "/api/v1/il/1700037.json"
+  },
+  {
+   "district": "Philip J Rock Center and School",
+   "nces_leaid": "1700039",
+   "page": "/il/philip-j-rock-center-and-school-1700039/",
+   "url": "/api/v1/il/1700039.json"
+  },
+  {
+   "district": "Gibson City-Melvin-Sibley CUSD 5",
+   "nces_leaid": "1700041",
+   "page": "/il/gibson-city-melvin-sibley-cusd-5-1700041/",
+   "url": "/api/v1/il/1700041.json"
+  },
+  {
+   "district": "Farmington Central CUSD 265",
+   "nces_leaid": "1700044",
+   "page": "/il/farmington-central-cusd-265-1700044/",
+   "url": "/api/v1/il/1700044.json"
+  },
+  {
+   "district": "Gallatin CUSD 7",
+   "nces_leaid": "1700045",
+   "page": "/il/gallatin-cusd-7-1700045/",
+   "url": "/api/v1/il/1700045.json"
+  },
+  {
+   "district": "Franklin-Jefferson Co Sp Ed Dist",
+   "nces_leaid": "1700048",
+   "page": "/il/franklin-jefferson-co-sp-ed-dist-1700048/",
+   "url": "/api/v1/il/1700048.json"
+  },
+  {
+   "district": "Iroquois Special Education",
+   "nces_leaid": "1700051",
+   "page": "/il/iroquois-special-education-1700051/",
+   "url": "/api/v1/il/1700051.json"
+  },
+  {
+   "district": "Tri-County Sp Ed Jnt Agreement",
+   "nces_leaid": "1700052",
+   "page": "/il/tri-county-sp-ed-jnt-agreement-1700052/",
+   "url": "/api/v1/il/1700052.json"
+  },
+  {
+   "district": "Fox Valley Career Center",
+   "nces_leaid": "1700053",
+   "page": "/il/fox-valley-career-center-1700053/",
+   "url": "/api/v1/il/1700053.json"
+  },
+  {
+   "district": "Mid-Valley Special Ed Coop",
+   "nces_leaid": "1700054",
+   "page": "/il/mid-valley-special-ed-coop-1700054/",
+   "url": "/api/v1/il/1700054.json"
+  },
+  {
+   "district": "Kankakee Area Spec Educ Coop",
+   "nces_leaid": "1700056",
+   "page": "/il/kankakee-area-spec-educ-coop-1700056/",
+   "url": "/api/v1/il/1700056.json"
+  },
+  {
+   "district": "Spec Educ Dist Lake County/Sedol",
+   "nces_leaid": "1700059",
+   "page": "/il/spec-educ-dist-lake-county-sedol-1700059/",
+   "url": "/api/v1/il/1700059.json"
+  },
+  {
+   "district": "Saunemin CCSD 438",
+   "nces_leaid": "1700065",
+   "page": "/il/saunemin-ccsd-438-1700065/",
+   "url": "/api/v1/il/1700065.json"
+  },
+  {
+   "district": "Macon-Piatt Spec Educ Jnt Agr",
+   "nces_leaid": "1700069",
+   "page": "/il/macon-piatt-spec-educ-jnt-agr-1700069/",
+   "url": "/api/v1/il/1700069.json"
+  },
+  {
+   "district": "Collinsville Area Career Ctr",
+   "nces_leaid": "1700072",
+   "page": "/il/collinsville-area-career-ctr-1700072/",
+   "url": "/api/v1/il/1700072.json"
+  },
+  {
+   "district": "Kaskaskia Spec Educ District",
+   "nces_leaid": "1700074",
+   "page": "/il/kaskaskia-spec-educ-district-1700074/",
+   "url": "/api/v1/il/1700074.json"
+  },
+  {
+   "district": "Marengo-Union E Cons D 165",
+   "nces_leaid": "1700077",
+   "page": "/il/marengo-union-e-cons-d-165-1700077/",
+   "url": "/api/v1/il/1700077.json"
+  },
+  {
+   "district": "Four Rivers Spec Educ Dist",
+   "nces_leaid": "1700080",
+   "page": "/il/four-rivers-spec-educ-dist-1700080/",
+   "url": "/api/v1/il/1700080.json"
+  },
+  {
+   "district": "Ogle Co Education Cooperative",
+   "nces_leaid": "1700081",
+   "page": "/il/ogle-co-education-cooperative-1700081/",
+   "url": "/api/v1/il/1700081.json"
+  },
+  {
+   "district": "United Twp Area Career Ctr",
+   "nces_leaid": "1700083",
+   "page": "/il/united-twp-area-career-ctr-1700083/",
+   "url": "/api/v1/il/1700083.json"
+  },
+  {
+   "district": "Black Hawk Area Sp Ed District",
+   "nces_leaid": "1700084",
+   "page": "/il/black-hawk-area-sp-ed-district-1700084/",
+   "url": "/api/v1/il/1700084.json"
+  },
+  {
+   "district": "Tazewell-Mason Cntys Sp Ed Assoc",
+   "nces_leaid": "1700091",
+   "page": "/il/tazewell-mason-cntys-sp-ed-assoc-1700091/",
+   "url": "/api/v1/il/1700091.json"
+  },
+  {
+   "district": "Georgetown-Ridge Farm CUD 4",
+   "nces_leaid": "1700092",
+   "page": "/il/georgetown-ridge-farm-cud-4-1700092/",
+   "url": "/api/v1/il/1700092.json"
+  },
+  {
+   "district": "Lincoln-Way Area Spec Ed JA Dist",
+   "nces_leaid": "1700097",
+   "page": "/il/lincoln-way-area-spec-ed-ja-dist-1700097/",
+   "url": "/api/v1/il/1700097.json"
+  },
+  {
+   "district": "Brussels CUSD 42",
+   "nces_leaid": "1700102",
+   "page": "/il/brussels-cusd-42-1700102/",
+   "url": "/api/v1/il/1700102.json"
+  },
+  {
+   "district": "New Holland-Middletown ED 88",
+   "nces_leaid": "1700103",
+   "page": "/il/new-holland-middletown-ed-88-1700103/",
+   "url": "/api/v1/il/1700103.json"
+  },
+  {
+   "district": "A-C Central CUSD 262",
+   "nces_leaid": "1700105",
+   "page": "/il/a-c-central-cusd-262-1700105/",
+   "url": "/api/v1/il/1700105.json"
+  },
+  {
+   "district": "Heritage CUSD 8",
+   "nces_leaid": "1700106",
+   "page": "/il/heritage-cusd-8-1700106/",
+   "url": "/api/v1/il/1700106.json"
+  },
+  {
+   "district": "Ridgeview CUSD 19",
+   "nces_leaid": "1700109",
+   "page": "/il/ridgeview-cusd-19-1700109/",
+   "url": "/api/v1/il/1700109.json"
+  },
+  {
+   "district": "North Chicago SD 187",
+   "nces_leaid": "1700110",
+   "page": "/il/north-chicago-sd-187-1700110/",
+   "url": "/api/v1/il/1700110.json"
+  },
+  {
+   "district": "Streator ESD 44",
+   "nces_leaid": "1700112",
+   "page": "/il/streator-esd-44-1700112/",
+   "url": "/api/v1/il/1700112.json"
+  },
+  {
+   "district": "Illini Central CUSD 189",
+   "nces_leaid": "1700113",
+   "page": "/il/illini-central-cusd-189-1700113/",
+   "url": "/api/v1/il/1700113.json"
+  },
+  {
+   "district": "South Central CUD 401",
+   "nces_leaid": "1700114",
+   "page": "/il/south-central-cud-401-1700114/",
+   "url": "/api/v1/il/1700114.json"
+  },
+  {
+   "district": "Henry-Senachwine CUSD 5",
+   "nces_leaid": "1700115",
+   "page": "/il/henry-senachwine-cusd-5-1700115/",
+   "url": "/api/v1/il/1700115.json"
+  },
+  {
+   "district": "Sangamon Area Spec Ed Dist",
+   "nces_leaid": "1700116",
+   "page": "/il/sangamon-area-spec-ed-dist-1700116/",
+   "url": "/api/v1/il/1700116.json"
+  },
+  {
+   "district": "Williamson Co Spec Educ District",
+   "nces_leaid": "1700118",
+   "page": "/il/williamson-co-spec-educ-district-1700118/",
+   "url": "/api/v1/il/1700118.json"
+  },
+  {
+   "district": "North Shore SD 112",
+   "nces_leaid": "1700119",
+   "page": "/il/north-shore-sd-112-1700119/",
+   "url": "/api/v1/il/1700119.json"
+  },
+  {
+   "district": "Lostant CUSD 425",
+   "nces_leaid": "1700120",
+   "page": "/il/lostant-cusd-425-1700120/",
+   "url": "/api/v1/il/1700120.json"
+  },
+  {
+   "district": "Shiloh CUSD 1",
+   "nces_leaid": "1700122",
+   "page": "/il/shiloh-cusd-1-1700122/",
+   "url": "/api/v1/il/1700122.json"
+  },
+  {
+   "district": "Meridian CUSD 15",
+   "nces_leaid": "1700123",
+   "page": "/il/meridian-cusd-15-1700123/",
+   "url": "/api/v1/il/1700123.json"
+  },
+  {
+   "district": "Bureau Valley CUSD 340",
+   "nces_leaid": "1700125",
+   "page": "/il/bureau-valley-cusd-340-1700125/",
+   "url": "/api/v1/il/1700125.json"
+  },
+  {
+   "district": "Midland CUSD 7",
+   "nces_leaid": "1700126",
+   "page": "/il/midland-cusd-7-1700126/",
+   "url": "/api/v1/il/1700126.json"
+  },
+  {
+   "district": "North DuPage Sp Ed Cooperative",
+   "nces_leaid": "1700152",
+   "page": "/il/north-dupage-sp-ed-cooperative-1700152/",
+   "url": "/api/v1/il/1700152.json"
+  },
+  {
+   "district": "Lewistown CUSD 97",
+   "nces_leaid": "1700153",
+   "page": "/il/lewistown-cusd-97-1700153/",
+   "url": "/api/v1/il/1700153.json"
+  },
+  {
+   "district": "Cowden-Herrick CUSD 3A",
+   "nces_leaid": "1700176",
+   "page": "/il/cowden-herrick-cusd-3a-1700176/",
+   "url": "/api/v1/il/1700176.json"
+  },
+  {
+   "district": "Mid-State Spec Educ Jnt Agr",
+   "nces_leaid": "1700201",
+   "page": "/il/mid-state-spec-educ-jnt-agr-1700201/",
+   "url": "/api/v1/il/1700201.json"
+  },
+  {
+   "district": "Christopher USD 99",
+   "nces_leaid": "1700217",
+   "page": "/il/christopher-usd-99-1700217/",
+   "url": "/api/v1/il/1700217.json"
+  },
+  {
+   "district": "Prairie Crossing Charter School",
+   "nces_leaid": "1700218",
+   "page": "/il/prairie-crossing-charter-school-1700218/",
+   "url": "/api/v1/il/1700218.json"
+  },
+  {
+   "district": "Nippersink SD 2",
+   "nces_leaid": "1700222",
+   "page": "/il/nippersink-sd-2-1700222/",
+   "url": "/api/v1/il/1700222.json"
+  },
+  {
+   "district": "Okaw Valley CUSD 302",
+   "nces_leaid": "1700223",
+   "page": "/il/okaw-valley-cusd-302-1700223/",
+   "url": "/api/v1/il/1700223.json"
+  },
+  {
+   "district": "Spec Educ Assoc of Peoria County",
+   "nces_leaid": "1700225",
+   "page": "/il/spec-educ-assoc-of-peoria-county-1700225/",
+   "url": "/api/v1/il/1700225.json"
+  },
+  {
+   "district": "Bi-County Special Educ Coop",
+   "nces_leaid": "1700227",
+   "page": "/il/bi-county-special-educ-coop-1700227/",
+   "url": "/api/v1/il/1700227.json"
+  },
+  {
+   "district": "LaSalle Putnam Alliance",
+   "nces_leaid": "1700228",
+   "page": "/il/lasalle-putnam-alliance-1700228/",
+   "url": "/api/v1/il/1700228.json"
+  },
+  {
+   "district": "Livingston Co Spec Services Unit",
+   "nces_leaid": "1700229",
+   "page": "/il/livingston-co-spec-services-unit-1700229/",
+   "url": "/api/v1/il/1700229.json"
+  },
+  {
+   "district": "Five County Reg Voc Center",
+   "nces_leaid": "1700232",
+   "page": "/il/five-county-reg-voc-center-1700232/",
+   "url": "/api/v1/il/1700232.json"
+  },
+  {
+   "district": "Five County Reg Voc System",
+   "nces_leaid": "1700233",
+   "page": "/il/five-county-reg-voc-system-1700233/",
+   "url": "/api/v1/il/1700233.json"
+  },
+  {
+   "district": "Jo Daviess Carroll CTE Academy",
+   "nces_leaid": "1700237",
+   "page": "/il/jo-daviess-carroll-cte-academy-1700237/",
+   "url": "/api/v1/il/1700237.json"
+  },
+  {
+   "district": "Career & Tech Educ Consortium",
+   "nces_leaid": "1700238",
+   "page": "/il/career-tech-educ-consortium-1700238/",
+   "url": "/api/v1/il/1700238.json"
+  },
+  {
+   "district": "Eastern IL EFE System",
+   "nces_leaid": "1700242",
+   "page": "/il/eastern-il-efe-system-1700242/",
+   "url": "/api/v1/il/1700242.json"
+  },
+  {
+   "district": "Twin Rivers Career & Tech Ed Sys",
+   "nces_leaid": "1700243",
+   "page": "/il/twin-rivers-career-tech-ed-sys-1700243/",
+   "url": "/api/v1/il/1700243.json"
+  },
+  {
+   "district": "Evanston Dists 65/202 Jnt Agr",
+   "nces_leaid": "1700246",
+   "page": "/il/evanston-dists-65-202-jnt-agr-1700246/",
+   "url": "/api/v1/il/1700246.json"
+  },
+  {
+   "district": "Niles Twp District for Spec Educ",
+   "nces_leaid": "1700255",
+   "page": "/il/niles-twp-district-for-spec-educ-1700255/",
+   "url": "/api/v1/il/1700255.json"
+  },
+  {
+   "district": "Kishwaukee Educ Consortium",
+   "nces_leaid": "1700258",
+   "page": "/il/kishwaukee-educ-consortium-1700258/",
+   "url": "/api/v1/il/1700258.json"
+  },
+  {
+   "district": "Grundy Area Vocational Center",
+   "nces_leaid": "1700260",
+   "page": "/il/grundy-area-vocational-center-1700260/",
+   "url": "/api/v1/il/1700260.json"
+  },
+  {
+   "district": "McLean/Dewitt Reg Voc System",
+   "nces_leaid": "1700263",
+   "page": "/il/mclean-dewitt-reg-voc-system-1700263/",
+   "url": "/api/v1/il/1700263.json"
+  },
+  {
+   "district": "DuPage Area Occup Educ Sys",
+   "nces_leaid": "1700264",
+   "page": "/il/dupage-area-occup-educ-sys-1700264/",
+   "url": "/api/v1/il/1700264.json"
+  },
+  {
+   "district": "West Central IL Spec Educ Coop",
+   "nces_leaid": "1700272",
+   "page": "/il/west-central-il-spec-educ-coop-1700272/",
+   "url": "/api/v1/il/1700272.json"
+  },
+  {
+   "district": "Kankakee Area Career Center",
+   "nces_leaid": "1700275",
+   "page": "/il/kankakee-area-career-center-1700275/",
+   "url": "/api/v1/il/1700275.json"
+  },
+  {
+   "district": "Lake Co High Schools Tech Campus",
+   "nces_leaid": "1700280",
+   "page": "/il/lake-co-high-schools-tech-campus-1700280/",
+   "url": "/api/v1/il/1700280.json"
+  },
+  {
+   "district": "Career Center of Southern IL",
+   "nces_leaid": "1700291",
+   "page": "/il/career-center-of-southern-il-1700291/",
+   "url": "/api/v1/il/1700291.json"
+  },
+  {
+   "district": "Okaw Regional Voc System",
+   "nces_leaid": "1700292",
+   "page": "/il/okaw-regional-voc-system-1700292/",
+   "url": "/api/v1/il/1700292.json"
+  },
+  {
+   "district": "Peoria Educ Reg for Empl Traing",
+   "nces_leaid": "1700294",
+   "page": "/il/peoria-educ-reg-for-empl-traing-1700294/",
+   "url": "/api/v1/il/1700294.json"
+  },
+  {
+   "district": "Whiteside Area Career",
+   "nces_leaid": "1700305",
+   "page": "/il/whiteside-area-career-1700305/",
+   "url": "/api/v1/il/1700305.json"
+  },
+  {
+   "district": "Whiteside Regional Voc System",
+   "nces_leaid": "1700306",
+   "page": "/il/whiteside-regional-voc-system-1700306/",
+   "url": "/api/v1/il/1700306.json"
+  },
+  {
+   "district": "Wilco Area Career Center",
+   "nces_leaid": "1700307",
+   "page": "/il/wilco-area-career-center-1700307/",
+   "url": "/api/v1/il/1700307.json"
+  },
+  {
+   "district": "West Carroll CUSD 314",
+   "nces_leaid": "1700310",
+   "page": "/il/west-carroll-cusd-314-1700310/",
+   "url": "/api/v1/il/1700310.json"
+  },
+  {
+   "district": "South Eastern Sp Ed Program",
+   "nces_leaid": "1700311",
+   "page": "/il/south-eastern-sp-ed-program-1700311/",
+   "url": "/api/v1/il/1700311.json"
+  },
+  {
+   "district": "Eisenhower Cooperative",
+   "nces_leaid": "1700312",
+   "page": "/il/eisenhower-cooperative-1700312/",
+   "url": "/api/v1/il/1700312.json"
+  },
+  {
+   "district": "West Prairie CUSD 103",
+   "nces_leaid": "1700314",
+   "page": "/il/west-prairie-cusd-103-1700314/",
+   "url": "/api/v1/il/1700314.json"
+  },
+  {
+   "district": "West Central CUSD 235",
+   "nces_leaid": "1700319",
+   "page": "/il/west-central-cusd-235-1700319/",
+   "url": "/api/v1/il/1700319.json"
+  },
+  {
+   "district": "Monmouth-Roseville CUSD 238",
+   "nces_leaid": "1700320",
+   "page": "/il/monmouth-roseville-cusd-238-1700320/",
+   "url": "/api/v1/il/1700320.json"
+  },
+  {
+   "district": "United CUSD 304",
+   "nces_leaid": "1700321",
+   "page": "/il/united-cusd-304-1700321/",
+   "url": "/api/v1/il/1700321.json"
+  },
+  {
+   "district": "Henry-Stark County Spec Ed Dist",
+   "nces_leaid": "1700322",
+   "page": "/il/henry-stark-county-spec-ed-dist-1700322/",
+   "url": "/api/v1/il/1700322.json"
+  },
+  {
+   "district": "Crescent Iroquois CUSD 249",
+   "nces_leaid": "1700323",
+   "page": "/il/crescent-iroquois-cusd-249-1700323/",
+   "url": "/api/v1/il/1700323.json"
+  },
+  {
+   "district": "Sangamon Valley CUSD 9",
+   "nces_leaid": "1700324",
+   "page": "/il/sangamon-valley-cusd-9-1700324/",
+   "url": "/api/v1/il/1700324.json"
+  },
+  {
+   "district": "Region III Spec Ed Coop",
+   "nces_leaid": "1700325",
+   "page": "/il/region-iii-spec-ed-coop-1700325/",
+   "url": "/api/v1/il/1700325.json"
+  },
+  {
+   "district": "El Paso-Gridley CUSD 11",
+   "nces_leaid": "1700326",
+   "page": "/il/el-paso-gridley-cusd-11-1700326/",
+   "url": "/api/v1/il/1700326.json"
+  },
+  {
+   "district": "Capital Area Career Center",
+   "nces_leaid": "1700328",
+   "page": "/il/capital-area-career-center-1700328/",
+   "url": "/api/v1/il/1700328.json"
+  },
+  {
+   "district": "Jamp Spec Educ Services",
+   "nces_leaid": "1700329",
+   "page": "/il/jamp-spec-educ-services-1700329/",
+   "url": "/api/v1/il/1700329.json"
+  },
+  {
+   "district": "Prairieview-Ogden CCSD 197",
+   "nces_leaid": "1700330",
+   "page": "/il/prairieview-ogden-ccsd-197-1700330/",
+   "url": "/api/v1/il/1700330.json"
+  },
+  {
+   "district": "Schuyler-Industry CUSD 5",
+   "nces_leaid": "1700332",
+   "page": "/il/schuyler-industry-cusd-5-1700332/",
+   "url": "/api/v1/il/1700332.json"
+  },
+  {
+   "district": "La Harpe CSD 347",
+   "nces_leaid": "1701381",
+   "page": "/il/la-harpe-csd-347-1701381/",
+   "url": "/api/v1/il/1701381.json"
+  },
+  {
+   "district": "Thompsonville CUSD 174",
+   "nces_leaid": "1701382",
+   "page": "/il/thompsonville-cusd-174-1701382/",
+   "url": "/api/v1/il/1701382.json"
+  },
+  {
+   "district": "Illini West H S Dist 307",
+   "nces_leaid": "1701384",
+   "page": "/il/illini-west-h-s-dist-307-1701384/",
+   "url": "/api/v1/il/1701384.json"
+  },
+  {
+   "district": "Carthage ESD 317",
+   "nces_leaid": "1701385",
+   "page": "/il/carthage-esd-317-1701385/",
+   "url": "/api/v1/il/1701385.json"
+  },
+  {
+   "district": "Western CUSD 12",
+   "nces_leaid": "1701387",
+   "page": "/il/western-cusd-12-1701387/",
+   "url": "/api/v1/il/1701387.json"
+  },
+  {
+   "district": "Dallas ESD 327",
+   "nces_leaid": "1701388",
+   "page": "/il/dallas-esd-327-1701388/",
+   "url": "/api/v1/il/1701388.json"
+  },
+  {
+   "district": "Flanagan-Cornell Dist 74",
+   "nces_leaid": "1701390",
+   "page": "/il/flanagan-cornell-dist-74-1701390/",
+   "url": "/api/v1/il/1701390.json"
+  },
+  {
+   "district": "Southwest Cook Coop Spec Ed",
+   "nces_leaid": "1701392",
+   "page": "/il/southwest-cook-coop-spec-ed-1701392/",
+   "url": "/api/v1/il/1701392.json"
+  },
+  {
+   "district": "Grundy County Spec Educ Coop",
+   "nces_leaid": "1701393",
+   "page": "/il/grundy-county-spec-educ-coop-1701393/",
+   "url": "/api/v1/il/1701393.json"
+  },
+  {
+   "district": "Mercer County School District 404",
+   "nces_leaid": "1701395",
+   "page": "/il/mercer-county-school-district-404-1701395/",
+   "url": "/api/v1/il/1701395.json"
+  },
+  {
+   "district": "Coop Assoc for Spec Educ",
+   "nces_leaid": "1701396",
+   "page": "/il/coop-assoc-for-spec-educ-1701396/",
+   "url": "/api/v1/il/1701396.json"
+  },
+  {
+   "district": "Paris Cooperative High School",
+   "nces_leaid": "1701397",
+   "page": "/il/paris-cooperative-high-school-1701397/",
+   "url": "/api/v1/il/1701397.json"
+  },
+  {
+   "district": "Southland College Prep Chtr HS",
+   "nces_leaid": "1701400",
+   "page": "/il/southland-college-prep-chtr-hs-1701400/",
+   "url": "/api/v1/il/1701400.json"
+  },
+  {
+   "district": "North Mac CUSD 34",
+   "nces_leaid": "1701403",
+   "page": "/il/north-mac-cusd-34-1701403/",
+   "url": "/api/v1/il/1701403.json"
+  },
+  {
+   "district": "Odin PSD 722",
+   "nces_leaid": "1701404",
+   "page": "/il/odin-psd-722-1701404/",
+   "url": "/api/v1/il/1701404.json"
+  },
+  {
+   "district": "South Macoupin Association",
+   "nces_leaid": "1701408",
+   "page": "/il/south-macoupin-association-1701408/",
+   "url": "/api/v1/il/1701408.json"
+  },
+  {
+   "district": "Horizon Science Acad-McKinley Pk",
+   "nces_leaid": "1701410",
+   "page": "/il/horizon-science-acad-mckinley-pk-1701410/",
+   "url": "/api/v1/il/1701410.json"
+  },
+  {
+   "district": "East Coloma - Nelson CESD 20",
+   "nces_leaid": "1701411",
+   "page": "/il/east-coloma-nelson-cesd-20-1701411/",
+   "url": "/api/v1/il/1701411.json"
+  },
+  {
+   "district": "Horizon Science Acad-Belmont",
+   "nces_leaid": "1701412",
+   "page": "/il/horizon-science-acad-belmont-1701412/",
+   "url": "/api/v1/il/1701412.json"
+  },
+  {
+   "district": "Abingdon-Avon CUSD 276",
+   "nces_leaid": "1701413",
+   "page": "/il/abingdon-avon-cusd-276-1701413/",
+   "url": "/api/v1/il/1701413.json"
+  },
+  {
+   "district": "Rural Champaign Co Spec Ed Coop",
+   "nces_leaid": "1701414",
+   "page": "/il/rural-champaign-co-spec-ed-coop-1701414/",
+   "url": "/api/v1/il/1701414.json"
+  },
+  {
+   "district": "Milford Area PSD 124",
+   "nces_leaid": "1701416",
+   "page": "/il/milford-area-psd-124-1701416/",
+   "url": "/api/v1/il/1701416.json"
+  },
+  {
+   "district": "Bluford Unit School District 318",
+   "nces_leaid": "1701417",
+   "page": "/il/bluford-unit-school-district-318-1701417/",
+   "url": "/api/v1/il/1701417.json"
+  },
+  {
+   "district": "Salt Fork CUSD 512",
+   "nces_leaid": "1701418",
+   "page": "/il/salt-fork-cusd-512-1701418/",
+   "url": "/api/v1/il/1701418.json"
+  },
+  {
+   "district": "Spring Garden CCSD 178",
+   "nces_leaid": "1701419",
+   "page": "/il/spring-garden-ccsd-178-1701419/",
+   "url": "/api/v1/il/1701419.json"
+  },
+  {
+   "district": "Exceptional Learners",
+   "nces_leaid": "1701420",
+   "page": "/il/exceptional-learners-1701420/",
+   "url": "/api/v1/il/1701420.json"
+  },
+  {
+   "district": "Northwest Sp Ed Cooperative",
+   "nces_leaid": "1701421",
+   "page": "/il/northwest-sp-ed-cooperative-1701421/",
+   "url": "/api/v1/il/1701421.json"
+  },
+  {
+   "district": "Woodlawn Unit School District 209",
+   "nces_leaid": "1701422",
+   "page": "/il/woodlawn-unit-school-district-209-1701422/",
+   "url": "/api/v1/il/1701422.json"
+  },
+  {
+   "district": "LEARN John and Kathy Schreiber Ch",
+   "nces_leaid": "1701423",
+   "page": "/il/learn-john-and-kathy-schreiber-ch-1701423/",
+   "url": "/api/v1/il/1701423.json"
+  },
+  {
+   "district": "Betty Shabazz Internl Chrtr Sch",
+   "nces_leaid": "1701424",
+   "page": "/il/betty-shabazz-internl-chrtr-sch-1701424/",
+   "url": "/api/v1/il/1701424.json"
+  },
+  {
+   "district": "School Assn For Special Educ",
+   "nces_leaid": "1701425",
+   "page": "/il/school-assn-for-special-educ-1701425/",
+   "url": "/api/v1/il/1701425.json"
+  },
+  {
+   "district": "ACE Amandla Charter School",
+   "nces_leaid": "1701426",
+   "page": "/il/ace-amandla-charter-school-1701426/",
+   "url": "/api/v1/il/1701426.json"
+  },
+  {
+   "district": "Plano Area Special Ed Coop",
+   "nces_leaid": "1701428",
+   "page": "/il/plano-area-special-ed-coop-1701428/",
+   "url": "/api/v1/il/1701428.json"
+  },
+  {
+   "district": "Bronzeville Academy Chtr School",
+   "nces_leaid": "1701431",
+   "page": "/il/bronzeville-academy-chtr-school-1701431/",
+   "url": "/api/v1/il/1701431.json"
+  },
+  {
+   "district": "Knox Warren Spec Ed Districts",
+   "nces_leaid": "1701432",
+   "page": "/il/knox-warren-spec-ed-districts-1701432/",
+   "url": "/api/v1/il/1701432.json"
+  },
+  {
+   "district": "Dimmick Comm Cons SD #175",
+   "nces_leaid": "1701434",
+   "page": "/il/dimmick-comm-cons-sd-175-1701434/",
+   "url": "/api/v1/il/1701434.json"
+  },
+  {
+   "district": "Elgin Math and Science Acad Chtr",
+   "nces_leaid": "1701435",
+   "page": "/il/elgin-math-and-science-acad-chtr-1701435/",
+   "url": "/api/v1/il/1701435.json"
+  },
+  {
+   "district": "Urban Prep West Charter School",
+   "nces_leaid": "1701436",
+   "page": "/il/urban-prep-west-charter-school-1701436/",
+   "url": "/api/v1/il/1701436.json"
+  },
+  {
+   "district": "Woodford Cty Special Ed Assoc",
+   "nces_leaid": "1701437",
+   "page": "/il/woodford-cty-special-ed-assoc-1701437/",
+   "url": "/api/v1/il/1701437.json"
+  },
+  {
+   "district": "Intrinsic 2 Charter High School",
+   "nces_leaid": "1701438",
+   "page": "/il/intrinsic-2-charter-high-school-1701438/",
+   "url": "/api/v1/il/1701438.json"
+  },
+  {
+   "district": "S Will Co Coop for Spec Ed",
+   "nces_leaid": "1701439",
+   "page": "/il/s-will-co-coop-for-spec-ed-1701439/",
+   "url": "/api/v1/il/1701439.json"
+  },
+  {
+   "district": "NPT Special Education Coop",
+   "nces_leaid": "1701442",
+   "page": "/il/npt-special-education-coop-1701442/",
+   "url": "/api/v1/il/1701442.json"
+  },
+  {
+   "district": "Abingdon CUSD 217",
+   "nces_leaid": "1703090",
+   "page": "/il/abingdon-cusd-217-1703090/",
+   "url": "/api/v1/il/1703090.json"
+  },
+  {
+   "district": "Addison SD 4",
+   "nces_leaid": "1703150",
+   "page": "/il/addison-sd-4-1703150/",
+   "url": "/api/v1/il/1703150.json"
+  },
+  {
+   "district": "Akin CCSD 91",
+   "nces_leaid": "1703210",
+   "page": "/il/akin-ccsd-91-1703210/",
+   "url": "/api/v1/il/1703210.json"
+  },
+  {
+   "district": "Albers SD 63",
+   "nces_leaid": "1703270",
+   "page": "/il/albers-sd-63-1703270/",
+   "url": "/api/v1/il/1703270.json"
+  },
+  {
+   "district": "Alden Hebron SD 19",
+   "nces_leaid": "1703300",
+   "page": "/il/alden-hebron-sd-19-1703300/",
+   "url": "/api/v1/il/1703300.json"
+  },
+  {
+   "district": "Allen-Otter Creek CCSD 65",
+   "nces_leaid": "1703420",
+   "page": "/il/allen-otter-creek-ccsd-65-1703420/",
+   "url": "/api/v1/il/1703420.json"
+  },
+  {
+   "district": "Allendale CCSD 17",
+   "nces_leaid": "1703450",
+   "page": "/il/allendale-ccsd-17-1703450/",
+   "url": "/api/v1/il/1703450.json"
+  },
+  {
+   "district": "Alsip-Hazlgrn-Oaklwn SD 126",
+   "nces_leaid": "1703480",
+   "page": "/il/alsip-hazlgrn-oaklwn-sd-126-1703480/",
+   "url": "/api/v1/il/1703480.json"
+  },
+  {
+   "district": "Altamont CUSD 10",
+   "nces_leaid": "1703510",
+   "page": "/il/altamont-cusd-10-1703510/",
+   "url": "/api/v1/il/1703510.json"
+  },
+  {
+   "district": "Alton CUSD 11",
+   "nces_leaid": "1703600",
+   "page": "/il/alton-cusd-11-1703600/",
+   "url": "/api/v1/il/1703600.json"
+  },
+  {
+   "district": "AlWood CUSD 225",
+   "nces_leaid": "1703660",
+   "page": "/il/alwood-cusd-225-1703660/",
+   "url": "/api/v1/il/1703660.json"
+  },
+  {
+   "district": "Amboy CUSD 272",
+   "nces_leaid": "1703690",
+   "page": "/il/amboy-cusd-272-1703690/",
+   "url": "/api/v1/il/1703690.json"
+  },
+  {
+   "district": "Anna CCSD 37",
+   "nces_leaid": "1703750",
+   "page": "/il/anna-ccsd-37-1703750/",
+   "url": "/api/v1/il/1703750.json"
+  },
+  {
+   "district": "Anna Jonesboro CHSD 81",
+   "nces_leaid": "1703780",
+   "page": "/il/anna-jonesboro-chsd-81-1703780/",
+   "url": "/api/v1/il/1703780.json"
+  },
+  {
+   "district": "Annawan CUSD 226",
+   "nces_leaid": "1703810",
+   "page": "/il/annawan-cusd-226-1703810/",
+   "url": "/api/v1/il/1703810.json"
+  },
+  {
+   "district": "Antioch CCSD 34",
+   "nces_leaid": "1703840",
+   "page": "/il/antioch-ccsd-34-1703840/",
+   "url": "/api/v1/il/1703840.json"
+  },
+  {
+   "district": "CHSD 117",
+   "nces_leaid": "1703870",
+   "page": "/il/chsd-117-1703870/",
+   "url": "/api/v1/il/1703870.json"
+  },
+  {
+   "district": "Aptakisic-Tripp CCSD 102",
+   "nces_leaid": "1703900",
+   "page": "/il/aptakisic-tripp-ccsd-102-1703900/",
+   "url": "/api/v1/il/1703900.json"
+  },
+  {
+   "district": "Arbor Park SD 145",
+   "nces_leaid": "1703930",
+   "page": "/il/arbor-park-sd-145-1703930/",
+   "url": "/api/v1/il/1703930.json"
+  },
+  {
+   "district": "Arcola CUSD 306",
+   "nces_leaid": "1703960",
+   "page": "/il/arcola-cusd-306-1703960/",
+   "url": "/api/v1/il/1703960.json"
+  },
+  {
+   "district": "Argenta-Oreana CUSD 1",
+   "nces_leaid": "1703990",
+   "page": "/il/argenta-oreana-cusd-1-1703990/",
+   "url": "/api/v1/il/1703990.json"
+  },
+  {
+   "district": "Argo CHSD 217",
+   "nces_leaid": "1704020",
+   "page": "/il/argo-chsd-217-1704020/",
+   "url": "/api/v1/il/1704020.json"
+  },
+  {
+   "district": "Summit SD 104",
+   "nces_leaid": "1704050",
+   "page": "/il/summit-sd-104-1704050/",
+   "url": "/api/v1/il/1704050.json"
+  },
+  {
+   "district": "Arlington Heights SD 25",
+   "nces_leaid": "1704140",
+   "page": "/il/arlington-heights-sd-25-1704140/",
+   "url": "/api/v1/il/1704140.json"
+  },
+  {
+   "district": "Township HSD 214",
+   "nces_leaid": "1704170",
+   "page": "/il/township-hsd-214-1704170/",
+   "url": "/api/v1/il/1704170.json"
+  },
+  {
+   "district": "Armstrong-Ellis Cons SD 61",
+   "nces_leaid": "1704200",
+   "page": "/il/armstrong-ellis-cons-sd-61-1704200/",
+   "url": "/api/v1/il/1704200.json"
+  },
+  {
+   "district": "Armstrong Twp HSD 225",
+   "nces_leaid": "1704230",
+   "page": "/il/armstrong-twp-hsd-225-1704230/",
+   "url": "/api/v1/il/1704230.json"
+  },
+  {
+   "district": "Arthur CUSD 305",
+   "nces_leaid": "1704260",
+   "page": "/il/arthur-cusd-305-1704260/",
+   "url": "/api/v1/il/1704260.json"
+  },
+  {
+   "district": "Ashley CCSD 15",
+   "nces_leaid": "1704340",
+   "page": "/il/ashley-ccsd-15-1704340/",
+   "url": "/api/v1/il/1704340.json"
+  },
+  {
+   "district": "Ashton-Franklin Center CUSD 275",
+   "nces_leaid": "1704380",
+   "page": "/il/ashton-franklin-center-cusd-275-1704380/",
+   "url": "/api/v1/il/1704380.json"
+  },
+  {
+   "district": "Astoria CUSD 1",
+   "nces_leaid": "1704440",
+   "page": "/il/astoria-cusd-1-1704440/",
+   "url": "/api/v1/il/1704440.json"
+  },
+  {
+   "district": "Athens CUSD 213",
+   "nces_leaid": "1704470",
+   "page": "/il/athens-cusd-213-1704470/",
+   "url": "/api/v1/il/1704470.json"
+  },
+  {
+   "district": "Atwood Heights SD 125",
+   "nces_leaid": "1704560",
+   "page": "/il/atwood-heights-sd-125-1704560/",
+   "url": "/api/v1/il/1704560.json"
+  },
+  {
+   "district": "Atwood Hammond CUSD 39",
+   "nces_leaid": "1704590",
+   "page": "/il/atwood-hammond-cusd-39-1704590/",
+   "url": "/api/v1/il/1704590.json"
+  },
+  {
+   "district": "Auburn CUSD 10",
+   "nces_leaid": "1704620",
+   "page": "/il/auburn-cusd-10-1704620/",
+   "url": "/api/v1/il/1704620.json"
+  },
+  {
+   "district": "Aurora East USD 131",
+   "nces_leaid": "1704680",
+   "page": "/il/aurora-east-usd-131-1704680/",
+   "url": "/api/v1/il/1704680.json"
+  },
+  {
+   "district": "Aurora West USD 129",
+   "nces_leaid": "1704710",
+   "page": "/il/aurora-west-usd-129-1704710/",
+   "url": "/api/v1/il/1704710.json"
+  },
+  {
+   "district": "Aviston SD 21",
+   "nces_leaid": "1704740",
+   "page": "/il/aviston-sd-21-1704740/",
+   "url": "/api/v1/il/1704740.json"
+  },
+  {
+   "district": "Central CHSD 71",
+   "nces_leaid": "1704770",
+   "page": "/il/central-chsd-71-1704770/",
+   "url": "/api/v1/il/1704770.json"
+  },
+  {
+   "district": "Avoca SD 37",
+   "nces_leaid": "1704800",
+   "page": "/il/avoca-sd-37-1704800/",
+   "url": "/api/v1/il/1704800.json"
+  },
+  {
+   "district": "Avon CUSD 176",
+   "nces_leaid": "1704830",
+   "page": "/il/avon-cusd-176-1704830/",
+   "url": "/api/v1/il/1704830.json"
+  },
+  {
+   "district": "Ball Chatham CUSD 5",
+   "nces_leaid": "1704920",
+   "page": "/il/ball-chatham-cusd-5-1704920/",
+   "url": "/api/v1/il/1704920.json"
+  },
+  {
+   "district": "Bannockburn SD 106",
+   "nces_leaid": "1704950",
+   "page": "/il/bannockburn-sd-106-1704950/",
+   "url": "/api/v1/il/1704950.json"
+  },
+  {
+   "district": "Barrington CUSD 220",
+   "nces_leaid": "1705050",
+   "page": "/il/barrington-cusd-220-1705050/",
+   "url": "/api/v1/il/1705050.json"
+  },
+  {
+   "district": "Bartelso SD 57",
+   "nces_leaid": "1705160",
+   "page": "/il/bartelso-sd-57-1705160/",
+   "url": "/api/v1/il/1705160.json"
+  },
+  {
+   "district": "Bartonville SD 66",
+   "nces_leaid": "1705190",
+   "page": "/il/bartonville-sd-66-1705190/",
+   "url": "/api/v1/il/1705190.json"
+  },
+  {
+   "district": "Batavia USD 101",
+   "nces_leaid": "1705220",
+   "page": "/il/batavia-usd-101-1705220/",
+   "url": "/api/v1/il/1705220.json"
+  },
+  {
+   "district": "Beardstown CUSD 15",
+   "nces_leaid": "1705310",
+   "page": "/il/beardstown-cusd-15-1705310/",
+   "url": "/api/v1/il/1705310.json"
+  },
+  {
+   "district": "Beecher CUSD 200U",
+   "nces_leaid": "1705430",
+   "page": "/il/beecher-cusd-200u-1705430/",
+   "url": "/api/v1/il/1705430.json"
+  },
+  {
+   "district": "Beecher City CUSD 20",
+   "nces_leaid": "1705460",
+   "page": "/il/beecher-city-cusd-20-1705460/",
+   "url": "/api/v1/il/1705460.json"
+  },
+  {
+   "district": "Marseilles ESD 150",
+   "nces_leaid": "1705466",
+   "page": "/il/marseilles-esd-150-1705466/",
+   "url": "/api/v1/il/1705466.json"
+  },
+  {
+   "district": "Opdyke-Belle-Rive CCSD 5",
+   "nces_leaid": "1705570",
+   "page": "/il/opdyke-belle-rive-ccsd-5-1705570/",
+   "url": "/api/v1/il/1705570.json"
+  },
+  {
+   "district": "Belle Valley SD 119",
+   "nces_leaid": "1705580",
+   "page": "/il/belle-valley-sd-119-1705580/",
+   "url": "/api/v1/il/1705580.json"
+  },
+  {
+   "district": "Belleville SD 118",
+   "nces_leaid": "1705610",
+   "page": "/il/belleville-sd-118-1705610/",
+   "url": "/api/v1/il/1705610.json"
+  },
+  {
+   "district": "Belleville Twp HSD 201",
+   "nces_leaid": "1705640",
+   "page": "/il/belleville-twp-hsd-201-1705640/",
+   "url": "/api/v1/il/1705640.json"
+  },
+  {
+   "district": "Bellwood SD 88",
+   "nces_leaid": "1705760",
+   "page": "/il/bellwood-sd-88-1705760/",
+   "url": "/api/v1/il/1705760.json"
+  },
+  {
+   "district": "Belvidere CUSD 100",
+   "nces_leaid": "1705790",
+   "page": "/il/belvidere-cusd-100-1705790/",
+   "url": "/api/v1/il/1705790.json"
+  },
+  {
+   "district": "Bement CUSD 5",
+   "nces_leaid": "1705820",
+   "page": "/il/bement-cusd-5-1705820/",
+   "url": "/api/v1/il/1705820.json"
+  },
+  {
+   "district": "Benjamin SD 25",
+   "nces_leaid": "1705880",
+   "page": "/il/benjamin-sd-25-1705880/",
+   "url": "/api/v1/il/1705880.json"
+  },
+  {
+   "district": "Bensenville SD 2",
+   "nces_leaid": "1705910",
+   "page": "/il/bensenville-sd-2-1705910/",
+   "url": "/api/v1/il/1705910.json"
+  },
+  {
+   "district": "Benton CCSD 47",
+   "nces_leaid": "1705950",
+   "page": "/il/benton-ccsd-47-1705950/",
+   "url": "/api/v1/il/1705950.json"
+  },
+  {
+   "district": "Benton Cons HSD 103",
+   "nces_leaid": "1705970",
+   "page": "/il/benton-cons-hsd-103-1705970/",
+   "url": "/api/v1/il/1705970.json"
+  },
+  {
+   "district": "Berkeley SD 87",
+   "nces_leaid": "1706000",
+   "page": "/il/berkeley-sd-87-1706000/",
+   "url": "/api/v1/il/1706000.json"
+  },
+  {
+   "district": "Berwyn North SD 98",
+   "nces_leaid": "1706060",
+   "page": "/il/berwyn-north-sd-98-1706060/",
+   "url": "/api/v1/il/1706060.json"
+  },
+  {
+   "district": "Berwyn South SD 100",
+   "nces_leaid": "1706090",
+   "page": "/il/berwyn-south-sd-100-1706090/",
+   "url": "/api/v1/il/1706090.json"
+  },
+  {
+   "district": "Bethalto CUSD 8",
+   "nces_leaid": "1706120",
+   "page": "/il/bethalto-cusd-8-1706120/",
+   "url": "/api/v1/il/1706120.json"
+  },
+  {
+   "district": "Bethel SD 82",
+   "nces_leaid": "1706180",
+   "page": "/il/bethel-sd-82-1706180/",
+   "url": "/api/v1/il/1706180.json"
+  },
+  {
+   "district": "Big Hollow SD 38",
+   "nces_leaid": "1706270",
+   "page": "/il/big-hollow-sd-38-1706270/",
+   "url": "/api/v1/il/1706270.json"
+  },
+  {
+   "district": "Bismarck Henning CUSD",
+   "nces_leaid": "1706390",
+   "page": "/il/bismarck-henning-cusd-1706390/",
+   "url": "/api/v1/il/1706390.json"
+  },
+  {
+   "district": "Bloom Twp HSD 206",
+   "nces_leaid": "1706420",
+   "page": "/il/bloom-twp-hsd-206-1706420/",
+   "url": "/api/v1/il/1706420.json"
+  },
+  {
+   "district": "Bloomingdale SD 13",
+   "nces_leaid": "1706450",
+   "page": "/il/bloomingdale-sd-13-1706450/",
+   "url": "/api/v1/il/1706450.json"
+  },
+  {
+   "district": "Bloomington SD 87",
+   "nces_leaid": "1706480",
+   "page": "/il/bloomington-sd-87-1706480/",
+   "url": "/api/v1/il/1706480.json"
+  },
+  {
+   "district": "Cook County SD 130",
+   "nces_leaid": "1706510",
+   "page": "/il/cook-county-sd-130-1706510/",
+   "url": "/api/v1/il/1706510.json"
+  },
+  {
+   "district": "CHSD 218",
+   "nces_leaid": "1706540",
+   "page": "/il/chsd-218-1706540/",
+   "url": "/api/v1/il/1706540.json"
+  },
+  {
+   "district": "Scott-Morgan CUSD 2",
+   "nces_leaid": "1706600",
+   "page": "/il/scott-morgan-cusd-2-1706600/",
+   "url": "/api/v1/il/1706600.json"
+  },
+  {
+   "district": "Bluford CCSD 114",
+   "nces_leaid": "1706630",
+   "page": "/il/bluford-ccsd-114-1706630/",
+   "url": "/api/v1/il/1706630.json"
+  },
+  {
+   "district": "Bourbonnais SD 53",
+   "nces_leaid": "1706750",
+   "page": "/il/bourbonnais-sd-53-1706750/",
+   "url": "/api/v1/il/1706750.json"
+  },
+  {
+   "district": "Braceville SD 75",
+   "nces_leaid": "1706840",
+   "page": "/il/braceville-sd-75-1706840/",
+   "url": "/api/v1/il/1706840.json"
+  },
+  {
+   "district": "Bradford CUSD 1",
+   "nces_leaid": "1706880",
+   "page": "/il/bradford-cusd-1-1706880/",
+   "url": "/api/v1/il/1706880.json"
+  },
+  {
+   "district": "Bradley SD 61",
+   "nces_leaid": "1706930",
+   "page": "/il/bradley-sd-61-1706930/",
+   "url": "/api/v1/il/1706930.json"
+  },
+  {
+   "district": "Bradley Bourbonnais CHSD 307",
+   "nces_leaid": "1706960",
+   "page": "/il/bradley-bourbonnais-chsd-307-1706960/",
+   "url": "/api/v1/il/1706960.json"
+  },
+  {
+   "district": "Breese ESD 12",
+   "nces_leaid": "1707010",
+   "page": "/il/breese-esd-12-1707010/",
+   "url": "/api/v1/il/1707010.json"
+  },
+  {
+   "district": "Bremen CHSD 228",
+   "nces_leaid": "1707050",
+   "page": "/il/bremen-chsd-228-1707050/",
+   "url": "/api/v1/il/1707050.json"
+  },
+  {
+   "district": "Indian Springs SD 109",
+   "nces_leaid": "1707170",
+   "page": "/il/indian-springs-sd-109-1707170/",
+   "url": "/api/v1/il/1707170.json"
+  },
+  {
+   "district": "Brimfield CUSD 309",
+   "nces_leaid": "1707200",
+   "page": "/il/brimfield-cusd-309-1707200/",
+   "url": "/api/v1/il/1707200.json"
+  },
+  {
+   "district": "Lemont-Bromberek CSD 113A",
+   "nces_leaid": "1707290",
+   "page": "/il/lemont-bromberek-csd-113a-1707290/",
+   "url": "/api/v1/il/1707290.json"
+  },
+  {
+   "district": "Brookfield Lagrange Park SD 95",
+   "nces_leaid": "1707320",
+   "page": "/il/brookfield-lagrange-park-sd-95-1707320/",
+   "url": "/api/v1/il/1707320.json"
+  },
+  {
+   "district": "Brownstown CUSD 201",
+   "nces_leaid": "1707440",
+   "page": "/il/brownstown-cusd-201-1707440/",
+   "url": "/api/v1/il/1707440.json"
+  },
+  {
+   "district": "Paxton-Buckley-Loda CUD 10",
+   "nces_leaid": "1707650",
+   "page": "/il/paxton-buckley-loda-cud-10-1707650/",
+   "url": "/api/v1/il/1707650.json"
+  },
+  {
+   "district": "Buncombe Cons SD 43",
+   "nces_leaid": "1707740",
+   "page": "/il/buncombe-cons-sd-43-1707740/",
+   "url": "/api/v1/il/1707740.json"
+  },
+  {
+   "district": "Bunker Hill CUSD 8",
+   "nces_leaid": "1707770",
+   "page": "/il/bunker-hill-cusd-8-1707770/",
+   "url": "/api/v1/il/1707770.json"
+  },
+  {
+   "district": "Central CUSD 301",
+   "nces_leaid": "1707830",
+   "page": "/il/central-cusd-301-1707830/",
+   "url": "/api/v1/il/1707830.json"
+  },
+  {
+   "district": "Burnham SD 154-5",
+   "nces_leaid": "1707860",
+   "page": "/il/burnham-sd-154-5-1707860/",
+   "url": "/api/v1/il/1707860.json"
+  },
+  {
+   "district": "Bushnell Prairie City CUSD 170",
+   "nces_leaid": "1707950",
+   "page": "/il/bushnell-prairie-city-cusd-170-1707950/",
+   "url": "/api/v1/il/1707950.json"
+  },
+  {
+   "district": "Butler SD 53",
+   "nces_leaid": "1707980",
+   "page": "/il/butler-sd-53-1707980/",
+   "url": "/api/v1/il/1707980.json"
+  },
+  {
+   "district": "Byron CUSD 226",
+   "nces_leaid": "1708010",
+   "page": "/il/byron-cusd-226-1708010/",
+   "url": "/api/v1/il/1708010.json"
+  },
+  {
+   "district": "Cahokia CUSD 187",
+   "nces_leaid": "1708040",
+   "page": "/il/cahokia-cusd-187-1708040/",
+   "url": "/api/v1/il/1708040.json"
+  },
+  {
+   "district": "Cairo USD 1",
+   "nces_leaid": "1708070",
+   "page": "/il/cairo-usd-1-1708070/",
+   "url": "/api/v1/il/1708070.json"
+  },
+  {
+   "district": "Lincoln ESD 156",
+   "nces_leaid": "1708100",
+   "page": "/il/lincoln-esd-156-1708100/",
+   "url": "/api/v1/il/1708100.json"
+  },
+  {
+   "district": "Calumet Public SD 132",
+   "nces_leaid": "1708130",
+   "page": "/il/calumet-public-sd-132-1708130/",
+   "url": "/api/v1/il/1708130.json"
+  },
+  {
+   "district": "Cambridge CUSD 227",
+   "nces_leaid": "1708160",
+   "page": "/il/cambridge-cusd-227-1708160/",
+   "url": "/api/v1/il/1708160.json"
+  },
+  {
+   "district": "Central CUSD 3",
+   "nces_leaid": "1708220",
+   "page": "/il/central-cusd-3-1708220/",
+   "url": "/api/v1/il/1708220.json"
+  },
+  {
+   "district": "Trico CUSD 176",
+   "nces_leaid": "1708250",
+   "page": "/il/trico-cusd-176-1708250/",
+   "url": "/api/v1/il/1708250.json"
+  },
+  {
+   "district": "Canton Union SD 66",
+   "nces_leaid": "1708280",
+   "page": "/il/canton-union-sd-66-1708280/",
+   "url": "/api/v1/il/1708280.json"
+  },
+  {
+   "district": "Carbon Cliff-Barstow SD 36",
+   "nces_leaid": "1708310",
+   "page": "/il/carbon-cliff-barstow-sd-36-1708310/",
+   "url": "/api/v1/il/1708310.json"
+  },
+  {
+   "district": "Carbondale ESD 95",
+   "nces_leaid": "1708340",
+   "page": "/il/carbondale-esd-95-1708340/",
+   "url": "/api/v1/il/1708340.json"
+  },
+  {
+   "district": "Carbondale CHSD 165",
+   "nces_leaid": "1708370",
+   "page": "/il/carbondale-chsd-165-1708370/",
+   "url": "/api/v1/il/1708370.json"
+  },
+  {
+   "district": "Cons HSD 230",
+   "nces_leaid": "1708400",
+   "page": "/il/cons-hsd-230-1708400/",
+   "url": "/api/v1/il/1708400.json"
+  },
+  {
+   "district": "Carlinville CUSD 1",
+   "nces_leaid": "1708430",
+   "page": "/il/carlinville-cusd-1-1708430/",
+   "url": "/api/v1/il/1708430.json"
+  },
+  {
+   "district": "Carlyle CUSD 1",
+   "nces_leaid": "1708460",
+   "page": "/il/carlyle-cusd-1-1708460/",
+   "url": "/api/v1/il/1708460.json"
+  },
+  {
+   "district": "Carmi-White County CUSD 5",
+   "nces_leaid": "1708500",
+   "page": "/il/carmi-white-county-cusd-5-1708500/",
+   "url": "/api/v1/il/1708500.json"
+  },
+  {
+   "district": "CUSD 300",
+   "nces_leaid": "1708550",
+   "page": "/il/cusd-300-1708550/",
+   "url": "/api/v1/il/1708550.json"
+  },
+  {
+   "district": "Carrier Mills-Stonefort CUSD 2",
+   "nces_leaid": "1708580",
+   "page": "/il/carrier-mills-stonefort-cusd-2-1708580/",
+   "url": "/api/v1/il/1708580.json"
+  },
+  {
+   "district": "Carrollton CUSD 1",
+   "nces_leaid": "1708610",
+   "page": "/il/carrollton-cusd-1-1708610/",
+   "url": "/api/v1/il/1708610.json"
+  },
+  {
+   "district": "Carterville CUSD 5",
+   "nces_leaid": "1708640",
+   "page": "/il/carterville-cusd-5-1708640/",
+   "url": "/api/v1/il/1708640.json"
+  },
+  {
+   "district": "Cary CCSD 26",
+   "nces_leaid": "1708730",
+   "page": "/il/cary-ccsd-26-1708730/",
+   "url": "/api/v1/il/1708730.json"
+  },
+  {
+   "district": "Cass SD 63",
+   "nces_leaid": "1708790",
+   "page": "/il/cass-sd-63-1708790/",
+   "url": "/api/v1/il/1708790.json"
+  },
+  {
+   "district": "Center Cass SD 66",
+   "nces_leaid": "1708970",
+   "page": "/il/center-cass-sd-66-1708970/",
+   "url": "/api/v1/il/1708970.json"
+  },
+  {
+   "district": "Central A & M CUD 21",
+   "nces_leaid": "1709100",
+   "page": "/il/central-a-m-cud-21-1709100/",
+   "url": "/api/v1/il/1709100.json"
+  },
+  {
+   "district": "Central SD 51",
+   "nces_leaid": "1709150",
+   "page": "/il/central-sd-51-1709150/",
+   "url": "/api/v1/il/1709150.json"
+  },
+  {
+   "district": "Central SD 104",
+   "nces_leaid": "1709170",
+   "page": "/il/central-sd-104-1709170/",
+   "url": "/api/v1/il/1709170.json"
+  },
+  {
+   "district": "Central City SD 133",
+   "nces_leaid": "1709180",
+   "page": "/il/central-city-sd-133-1709180/",
+   "url": "/api/v1/il/1709180.json"
+  },
+  {
+   "district": "Lockport SD 91",
+   "nces_leaid": "1709210",
+   "page": "/il/lockport-sd-91-1709210/",
+   "url": "/api/v1/il/1709210.json"
+  },
+  {
+   "district": "Centralia SD 135",
+   "nces_leaid": "1709270",
+   "page": "/il/centralia-sd-135-1709270/",
+   "url": "/api/v1/il/1709270.json"
+  },
+  {
+   "district": "Centralia HSD 200",
+   "nces_leaid": "1709300",
+   "page": "/il/centralia-hsd-200-1709300/",
+   "url": "/api/v1/il/1709300.json"
+  },
+  {
+   "district": "Cerro Gordo CUSD 100",
+   "nces_leaid": "1709330",
+   "page": "/il/cerro-gordo-cusd-100-1709330/",
+   "url": "/api/v1/il/1709330.json"
+  },
+  {
+   "district": "Chadwick-Milledgeville CUSD 399",
+   "nces_leaid": "1709400",
+   "page": "/il/chadwick-milledgeville-cusd-399-1709400/",
+   "url": "/api/v1/il/1709400.json"
+  },
+  {
+   "district": "Champaign CUSD 4",
+   "nces_leaid": "1709420",
+   "page": "/il/champaign-cusd-4-1709420/",
+   "url": "/api/v1/il/1709420.json"
+  },
+  {
+   "district": "Chaney-Monge SD 88",
+   "nces_leaid": "1709510",
+   "page": "/il/chaney-monge-sd-88-1709510/",
+   "url": "/api/v1/il/1709510.json"
+  },
+  {
+   "district": "Channahon SD 17",
+   "nces_leaid": "1709540",
+   "page": "/il/channahon-sd-17-1709540/",
+   "url": "/api/v1/il/1709540.json"
+  },
+  {
+   "district": "Charleston CUSD 1",
+   "nces_leaid": "1709600",
+   "page": "/il/charleston-cusd-1-1709600/",
+   "url": "/api/v1/il/1709600.json"
+  },
+  {
+   "district": "Cherry SD 92",
+   "nces_leaid": "1709720",
+   "page": "/il/cherry-sd-92-1709720/",
+   "url": "/api/v1/il/1709720.json"
+  },
+  {
+   "district": "Chester CUSD 139",
+   "nces_leaid": "1709810",
+   "page": "/il/chester-cusd-139-1709810/",
+   "url": "/api/v1/il/1709810.json"
+  },
+  {
+   "district": "Chester-East Lincoln CCSD 61",
+   "nces_leaid": "1709850",
+   "page": "/il/chester-east-lincoln-ccsd-61-1709850/",
+   "url": "/api/v1/il/1709850.json"
+  },
+  {
+   "district": "Chicago Public Schools Dist 299",
+   "nces_leaid": "1709930",
+   "page": "/il/chicago-public-schools-dist-299-1709930/",
+   "url": "/api/v1/il/1709930.json"
+  },
+  {
+   "district": "Chicago Heights SD 170",
+   "nces_leaid": "1709960",
+   "page": "/il/chicago-heights-sd-170-1709960/",
+   "url": "/api/v1/il/1709960.json"
+  },
+  {
+   "district": "Chicago Ridge SD 127-5",
+   "nces_leaid": "1709990",
+   "page": "/il/chicago-ridge-sd-127-5-1709990/",
+   "url": "/api/v1/il/1709990.json"
+  },
+  {
+   "district": "Cicero SD 99",
+   "nces_leaid": "1710200",
+   "page": "/il/cicero-sd-99-1710200/",
+   "url": "/api/v1/il/1710200.json"
+  },
+  {
+   "district": "North Wayne CUSD 200",
+   "nces_leaid": "1710240",
+   "page": "/il/north-wayne-cusd-200-1710240/",
+   "url": "/api/v1/il/1710240.json"
+  },
+  {
+   "district": "Cissna Park CUSD 6",
+   "nces_leaid": "1710290",
+   "page": "/il/cissna-park-cusd-6-1710290/",
+   "url": "/api/v1/il/1710290.json"
+  },
+  {
+   "district": "Clay City CUSD 10",
+   "nces_leaid": "1710340",
+   "page": "/il/clay-city-cusd-10-1710340/",
+   "url": "/api/v1/il/1710340.json"
+  },
+  {
+   "district": "Skokie SD 73-5",
+   "nces_leaid": "1710380",
+   "page": "/il/skokie-sd-73-5-1710380/",
+   "url": "/api/v1/il/1710380.json"
+  },
+  {
+   "district": "Central CUSD 4",
+   "nces_leaid": "1710410",
+   "page": "/il/central-cusd-4-1710410/",
+   "url": "/api/v1/il/1710410.json"
+  },
+  {
+   "district": "Clinton CUSD 15",
+   "nces_leaid": "1710440",
+   "page": "/il/clinton-cusd-15-1710440/",
+   "url": "/api/v1/il/1710440.json"
+  },
+  {
+   "district": "CCSD 93",
+   "nces_leaid": "1710470",
+   "page": "/il/ccsd-93-1710470/",
+   "url": "/api/v1/il/1710470.json"
+  },
+  {
+   "district": "Coal City CUSD 1",
+   "nces_leaid": "1710530",
+   "page": "/il/coal-city-cusd-1-1710530/",
+   "url": "/api/v1/il/1710530.json"
+  },
+  {
+   "district": "Cobden SUD 17",
+   "nces_leaid": "1710570",
+   "page": "/il/cobden-sud-17-1710570/",
+   "url": "/api/v1/il/1710570.json"
+  },
+  {
+   "district": "Collinsville CUSD 10",
+   "nces_leaid": "1710650",
+   "page": "/il/collinsville-cusd-10-1710650/",
+   "url": "/api/v1/il/1710650.json"
+  },
+  {
+   "district": "Colona SD 190",
+   "nces_leaid": "1710690",
+   "page": "/il/colona-sd-190-1710690/",
+   "url": "/api/v1/il/1710690.json"
+  },
+  {
+   "district": "Columbia CUSD 4",
+   "nces_leaid": "1710740",
+   "page": "/il/columbia-cusd-4-1710740/",
+   "url": "/api/v1/il/1710740.json"
+  },
+  {
+   "district": "Catlin CUSD 5",
+   "nces_leaid": "1710760",
+   "page": "/il/catlin-cusd-5-1710760/",
+   "url": "/api/v1/il/1710760.json"
+  },
+  {
+   "district": "Hamilton Co CUSD 10",
+   "nces_leaid": "1710790",
+   "page": "/il/hamilton-co-cusd-10-1710790/",
+   "url": "/api/v1/il/1710790.json"
+  },
+  {
+   "district": "Oakwood CUSD 76",
+   "nces_leaid": "1710800",
+   "page": "/il/oakwood-cusd-76-1710800/",
+   "url": "/api/v1/il/1710800.json"
+  },
+  {
+   "district": "Westville CUSD 2",
+   "nces_leaid": "1710820",
+   "page": "/il/westville-cusd-2-1710820/",
+   "url": "/api/v1/il/1710820.json"
+  },
+  {
+   "district": "Triopia CUSD 27",
+   "nces_leaid": "1710830",
+   "page": "/il/triopia-cusd-27-1710830/",
+   "url": "/api/v1/il/1710830.json"
+  },
+  {
+   "district": "Cornell CCSD 426",
+   "nces_leaid": "1710860",
+   "page": "/il/cornell-ccsd-426-1710860/",
+   "url": "/api/v1/il/1710860.json"
+  },
+  {
+   "district": "Ford Heights SD 169",
+   "nces_leaid": "1710950",
+   "page": "/il/ford-heights-sd-169-1710950/",
+   "url": "/api/v1/il/1710950.json"
+  },
+  {
+   "district": "Coulterville USD 1",
+   "nces_leaid": "1710980",
+   "page": "/il/coulterville-usd-1-1710980/",
+   "url": "/api/v1/il/1710980.json"
+  },
+  {
+   "district": "Country Club Hills SD 160",
+   "nces_leaid": "1711010",
+   "page": "/il/country-club-hills-sd-160-1711010/",
+   "url": "/api/v1/il/1711010.json"
+  },
+  {
+   "district": "Crab Orchard CUSD 3",
+   "nces_leaid": "1711100",
+   "page": "/il/crab-orchard-cusd-3-1711100/",
+   "url": "/api/v1/il/1711100.json"
+  },
+  {
+   "district": "Creston CCSD 161",
+   "nces_leaid": "1711220",
+   "page": "/il/creston-ccsd-161-1711220/",
+   "url": "/api/v1/il/1711220.json"
+  },
+  {
+   "district": "Crete Monee CUSD 201U",
+   "nces_leaid": "1711250",
+   "page": "/il/crete-monee-cusd-201u-1711250/",
+   "url": "/api/v1/il/1711250.json"
+  },
+  {
+   "district": "Creve Coeur SD 76",
+   "nces_leaid": "1711290",
+   "page": "/il/creve-coeur-sd-76-1711290/",
+   "url": "/api/v1/il/1711290.json"
+  },
+  {
+   "district": "Crystal Lake CCSD 47",
+   "nces_leaid": "1711350",
+   "page": "/il/crystal-lake-ccsd-47-1711350/",
+   "url": "/api/v1/il/1711350.json"
+  },
+  {
+   "district": "CHSD 155",
+   "nces_leaid": "1711370",
+   "page": "/il/chsd-155-1711370/",
+   "url": "/api/v1/il/1711370.json"
+  },
+  {
+   "district": "CUSD 3 Fulton County",
+   "nces_leaid": "1711400",
+   "page": "/il/cusd-3-fulton-county-1711400/",
+   "url": "/api/v1/il/1711400.json"
+  },
+  {
+   "district": "Cypress SD 64",
+   "nces_leaid": "1711520",
+   "page": "/il/cypress-sd-64-1711520/",
+   "url": "/api/v1/il/1711520.json"
+  },
+  {
+   "district": "Dakota CUSD 201",
+   "nces_leaid": "1711610",
+   "page": "/il/dakota-cusd-201-1711610/",
+   "url": "/api/v1/il/1711610.json"
+  },
+  {
+   "district": "Dalzell SD 98",
+   "nces_leaid": "1711700",
+   "page": "/il/dalzell-sd-98-1711700/",
+   "url": "/api/v1/il/1711700.json"
+  },
+  {
+   "district": "Damiansville SD 62",
+   "nces_leaid": "1711730",
+   "page": "/il/damiansville-sd-62-1711730/",
+   "url": "/api/v1/il/1711730.json"
+  },
+  {
+   "district": "Danville CCSD 118",
+   "nces_leaid": "1711790",
+   "page": "/il/danville-ccsd-118-1711790/",
+   "url": "/api/v1/il/1711790.json"
+  },
+  {
+   "district": "Decatur SD 61",
+   "nces_leaid": "1711850",
+   "page": "/il/decatur-sd-61-1711850/",
+   "url": "/api/v1/il/1711850.json"
+  },
+  {
+   "district": "Deer Creek-Mackinaw CUSD 701",
+   "nces_leaid": "1711880",
+   "page": "/il/deer-creek-mackinaw-cusd-701-1711880/",
+   "url": "/api/v1/il/1711880.json"
+  },
+  {
+   "district": "Deer Park CCSD 82",
+   "nces_leaid": "1711910",
+   "page": "/il/deer-park-ccsd-82-1711910/",
+   "url": "/api/v1/il/1711910.json"
+  },
+  {
+   "district": "Deerfield SD 109",
+   "nces_leaid": "1711980",
+   "page": "/il/deerfield-sd-109-1711980/",
+   "url": "/api/v1/il/1711980.json"
+  },
+  {
+   "district": "DeKalb CUSD 428",
+   "nces_leaid": "1712000",
+   "page": "/il/dekalb-cusd-428-1712000/",
+   "url": "/api/v1/il/1712000.json"
+  },
+  {
+   "district": "Deland-Weldon CUSD 57",
+   "nces_leaid": "1712030",
+   "page": "/il/deland-weldon-cusd-57-1712030/",
+   "url": "/api/v1/il/1712030.json"
+  },
+  {
+   "district": "Delavan CUSD 703",
+   "nces_leaid": "1712060",
+   "page": "/il/delavan-cusd-703-1712060/",
+   "url": "/api/v1/il/1712060.json"
+  },
+  {
+   "district": "DePue USD 103",
+   "nces_leaid": "1712090",
+   "page": "/il/depue-usd-103-1712090/",
+   "url": "/api/v1/il/1712090.json"
+  },
+  {
+   "district": "CCSD 62",
+   "nces_leaid": "1712120",
+   "page": "/il/ccsd-62-1712120/",
+   "url": "/api/v1/il/1712120.json"
+  },
+  {
+   "district": "DeSoto Cons SD 86",
+   "nces_leaid": "1712150",
+   "page": "/il/desoto-cons-sd-86-1712150/",
+   "url": "/api/v1/il/1712150.json"
+  },
+  {
+   "district": "Diamond Lake SD 76",
+   "nces_leaid": "1712210",
+   "page": "/il/diamond-lake-sd-76-1712210/",
+   "url": "/api/v1/il/1712210.json"
+  },
+  {
+   "district": "Dieterich CUSD 30",
+   "nces_leaid": "1712240",
+   "page": "/il/dieterich-cusd-30-1712240/",
+   "url": "/api/v1/il/1712240.json"
+  },
+  {
+   "district": "Dimmick CCSD 175",
+   "nces_leaid": "1712270",
+   "page": "/il/dimmick-ccsd-175-1712270/",
+   "url": "/api/v1/il/1712270.json"
+  },
+  {
+   "district": "Dixon USD 170",
+   "nces_leaid": "1712330",
+   "page": "/il/dixon-usd-170-1712330/",
+   "url": "/api/v1/il/1712330.json"
+  },
+  {
+   "district": "Dodds CCSD 7",
+   "nces_leaid": "1712390",
+   "page": "/il/dodds-ccsd-7-1712390/",
+   "url": "/api/v1/il/1712390.json"
+  },
+  {
+   "district": "Dolton SD 149",
+   "nces_leaid": "1712420",
+   "page": "/il/dolton-sd-149-1712420/",
+   "url": "/api/v1/il/1712420.json"
+  },
+  {
+   "district": "Dolton SD 148",
+   "nces_leaid": "1712450",
+   "page": "/il/dolton-sd-148-1712450/",
+   "url": "/api/v1/il/1712450.json"
+  },
+  {
+   "district": "Dongola USD 66",
+   "nces_leaid": "1712480",
+   "page": "/il/dongola-usd-66-1712480/",
+   "url": "/api/v1/il/1712480.json"
+  },
+  {
+   "district": "Donovan CUSD 3",
+   "nces_leaid": "1712510",
+   "page": "/il/donovan-cusd-3-1712510/",
+   "url": "/api/v1/il/1712510.json"
+  },
+  {
+   "district": "Downers Grove GSD 58",
+   "nces_leaid": "1712540",
+   "page": "/il/downers-grove-gsd-58-1712540/",
+   "url": "/api/v1/il/1712540.json"
+  },
+  {
+   "district": "CHSD 99",
+   "nces_leaid": "1712570",
+   "page": "/il/chsd-99-1712570/",
+   "url": "/api/v1/il/1712570.json"
+  },
+  {
+   "district": "Dunlap CUSD 323",
+   "nces_leaid": "1712700",
+   "page": "/il/dunlap-cusd-323-1712700/",
+   "url": "/api/v1/il/1712700.json"
+  },
+  {
+   "district": "Comm Unit School District No 196",
+   "nces_leaid": "1712720",
+   "page": "/il/comm-unit-school-district-no-196-1712720/",
+   "url": "/api/v1/il/1712720.json"
+  },
+  {
+   "district": "Du Quoin CUSD 300",
+   "nces_leaid": "1712760",
+   "page": "/il/du-quoin-cusd-300-1712760/",
+   "url": "/api/v1/il/1712760.json"
+  },
+  {
+   "district": "Durand CUSD 322",
+   "nces_leaid": "1712810",
+   "page": "/il/durand-cusd-322-1712810/",
+   "url": "/api/v1/il/1712810.json"
+  },
+  {
+   "district": "Dwight Common SD 232",
+   "nces_leaid": "1712840",
+   "page": "/il/dwight-common-sd-232-1712840/",
+   "url": "/api/v1/il/1712840.json"
+  },
+  {
+   "district": "Dwight Twp HSD 230",
+   "nces_leaid": "1712870",
+   "page": "/il/dwight-twp-hsd-230-1712870/",
+   "url": "/api/v1/il/1712870.json"
+  },
+  {
+   "district": "Earlville CUSD 9",
+   "nces_leaid": "1712930",
+   "page": "/il/earlville-cusd-9-1712930/",
+   "url": "/api/v1/il/1712930.json"
+  },
+  {
+   "district": "East Alton SD 13",
+   "nces_leaid": "1712960",
+   "page": "/il/east-alton-sd-13-1712960/",
+   "url": "/api/v1/il/1712960.json"
+  },
+  {
+   "district": "East Alton-Wood River CHSD 14",
+   "nces_leaid": "1712990",
+   "page": "/il/east-alton-wood-river-chsd-14-1712990/",
+   "url": "/api/v1/il/1712990.json"
+  },
+  {
+   "district": "East Coloma SD 12",
+   "nces_leaid": "1713020",
+   "page": "/il/east-coloma-sd-12-1713020/",
+   "url": "/api/v1/il/1713020.json"
+  },
+  {
+   "district": "East Dubuque USD 119",
+   "nces_leaid": "1713050",
+   "page": "/il/east-dubuque-usd-119-1713050/",
+   "url": "/api/v1/il/1713050.json"
+  },
+  {
+   "district": "East Maine SD 63",
+   "nces_leaid": "1713140",
+   "page": "/il/east-maine-sd-63-1713140/",
+   "url": "/api/v1/il/1713140.json"
+  },
+  {
+   "district": "East Moline SD 37",
+   "nces_leaid": "1713170",
+   "page": "/il/east-moline-sd-37-1713170/",
+   "url": "/api/v1/il/1713170.json"
+  },
+  {
+   "district": "East Peoria CHSD 309",
+   "nces_leaid": "1713230",
+   "page": "/il/east-peoria-chsd-309-1713230/",
+   "url": "/api/v1/il/1713230.json"
+  },
+  {
+   "district": "East Peoria SD 86",
+   "nces_leaid": "1713240",
+   "page": "/il/east-peoria-sd-86-1713240/",
+   "url": "/api/v1/il/1713240.json"
+  },
+  {
+   "district": "East Prairie SD 73",
+   "nces_leaid": "1713260",
+   "page": "/il/east-prairie-sd-73-1713260/",
+   "url": "/api/v1/il/1713260.json"
+  },
+  {
+   "district": "Richland County CUSD 1",
+   "nces_leaid": "1713290",
+   "page": "/il/richland-county-cusd-1-1713290/",
+   "url": "/api/v1/il/1713290.json"
+  },
+  {
+   "district": "East St Louis SD 189",
+   "nces_leaid": "1713320",
+   "page": "/il/east-st-louis-sd-189-1713320/",
+   "url": "/api/v1/il/1713320.json"
+  },
+  {
+   "district": "Edgar County CUD 6",
+   "nces_leaid": "1713370",
+   "page": "/il/edgar-county-cud-6-1713370/",
+   "url": "/api/v1/il/1713370.json"
+  },
+  {
+   "district": "Edinburg CUSD 4",
+   "nces_leaid": "1713410",
+   "page": "/il/edinburg-cusd-4-1713410/",
+   "url": "/api/v1/il/1713410.json"
+  },
+  {
+   "district": "Lindop SD 92",
+   "nces_leaid": "1713440",
+   "page": "/il/lindop-sd-92-1713440/",
+   "url": "/api/v1/il/1713440.json"
+  },
+  {
+   "district": "Edwards County CUSD 1",
+   "nces_leaid": "1713500",
+   "page": "/il/edwards-county-cusd-1-1713500/",
+   "url": "/api/v1/il/1713500.json"
+  },
+  {
+   "district": "Edwardsville CUSD 7",
+   "nces_leaid": "1713530",
+   "page": "/il/edwardsville-cusd-7-1713530/",
+   "url": "/api/v1/il/1713530.json"
+  },
+  {
+   "district": "Effingham CUSD 40",
+   "nces_leaid": "1713560",
+   "page": "/il/effingham-cusd-40-1713560/",
+   "url": "/api/v1/il/1713560.json"
+  },
+  {
+   "district": "Egyptian CUSD 5",
+   "nces_leaid": "1713590",
+   "page": "/il/egyptian-cusd-5-1713590/",
+   "url": "/api/v1/il/1713590.json"
+  },
+  {
+   "district": "Eldorado CUSD 4",
+   "nces_leaid": "1713660",
+   "page": "/il/eldorado-cusd-4-1713660/",
+   "url": "/api/v1/il/1713660.json"
+  },
+  {
+   "district": "SD U-46",
+   "nces_leaid": "1713710",
+   "page": "/il/sd-u-46-1713710/",
+   "url": "/api/v1/il/1713710.json"
+  },
+  {
+   "district": "Comm Cons SD 59",
+   "nces_leaid": "1713770",
+   "page": "/il/comm-cons-sd-59-1713770/",
+   "url": "/api/v1/il/1713770.json"
+  },
+  {
+   "district": "Elverado CUSD 196",
+   "nces_leaid": "1713860",
+   "page": "/il/elverado-cusd-196-1713860/",
+   "url": "/api/v1/il/1713860.json"
+  },
+  {
+   "district": "Tri Valley CUSD 3",
+   "nces_leaid": "1713920",
+   "page": "/il/tri-valley-cusd-3-1713920/",
+   "url": "/api/v1/il/1713920.json"
+  },
+  {
+   "district": "DuPage HSD 88",
+   "nces_leaid": "1713940",
+   "page": "/il/dupage-hsd-88-1713940/",
+   "url": "/api/v1/il/1713940.json"
+  },
+  {
+   "district": "Elmhurst SD 205",
+   "nces_leaid": "1713970",
+   "page": "/il/elmhurst-sd-205-1713970/",
+   "url": "/api/v1/il/1713970.json"
+  },
+  {
+   "district": "Elmwood CUSD 322",
+   "nces_leaid": "1714050",
+   "page": "/il/elmwood-cusd-322-1714050/",
+   "url": "/api/v1/il/1714050.json"
+  },
+  {
+   "district": "Elmwood Park CUSD 401",
+   "nces_leaid": "1714100",
+   "page": "/il/elmwood-park-cusd-401-1714100/",
+   "url": "/api/v1/il/1714100.json"
+  },
+  {
+   "district": "Elwood CCSD 203",
+   "nces_leaid": "1714160",
+   "page": "/il/elwood-ccsd-203-1714160/",
+   "url": "/api/v1/il/1714160.json"
+  },
+  {
+   "district": "Harmony Emge SD 175",
+   "nces_leaid": "1714220",
+   "page": "/il/harmony-emge-sd-175-1714220/",
+   "url": "/api/v1/il/1714220.json"
+  },
+  {
+   "district": "Emmons SD 33",
+   "nces_leaid": "1714250",
+   "page": "/il/emmons-sd-33-1714250/",
+   "url": "/api/v1/il/1714250.json"
+  },
+  {
+   "district": "Erie CUSD 1",
+   "nces_leaid": "1714350",
+   "page": "/il/erie-cusd-1-1714350/",
+   "url": "/api/v1/il/1714350.json"
+  },
+  {
+   "district": "Eswood CCSD 269",
+   "nces_leaid": "1714410",
+   "page": "/il/eswood-ccsd-269-1714410/",
+   "url": "/api/v1/il/1714410.json"
+  },
+  {
+   "district": "Eureka CUD 140",
+   "nces_leaid": "1714430",
+   "page": "/il/eureka-cud-140-1714430/",
+   "url": "/api/v1/il/1714430.json"
+  },
+  {
+   "district": "Evanston CCSD 65",
+   "nces_leaid": "1714460",
+   "page": "/il/evanston-ccsd-65-1714460/",
+   "url": "/api/v1/il/1714460.json"
+  },
+  {
+   "district": "Evanston Twp HSD 202",
+   "nces_leaid": "1714490",
+   "page": "/il/evanston-twp-hsd-202-1714490/",
+   "url": "/api/v1/il/1714490.json"
+  },
+  {
+   "district": "Evergreen Park ESD 124",
+   "nces_leaid": "1714550",
+   "page": "/il/evergreen-park-esd-124-1714550/",
+   "url": "/api/v1/il/1714550.json"
+  },
+  {
+   "district": "Evergreen Park CHSD 231",
+   "nces_leaid": "1714580",
+   "page": "/il/evergreen-park-chsd-231-1714580/",
+   "url": "/api/v1/il/1714580.json"
+  },
+  {
+   "district": "Ewing Northern CCSD 115",
+   "nces_leaid": "1714640",
+   "page": "/il/ewing-northern-ccsd-115-1714640/",
+   "url": "/api/v1/il/1714640.json"
+  },
+  {
+   "district": "Fairfield PSD 112",
+   "nces_leaid": "1714710",
+   "page": "/il/fairfield-psd-112-1714710/",
+   "url": "/api/v1/il/1714710.json"
+  },
+  {
+   "district": "Fairmont SD 89",
+   "nces_leaid": "1714760",
+   "page": "/il/fairmont-sd-89-1714760/",
+   "url": "/api/v1/il/1714760.json"
+  },
+  {
+   "district": "Fairview SD 72",
+   "nces_leaid": "1714820",
+   "page": "/il/fairview-sd-72-1714820/",
+   "url": "/api/v1/il/1714820.json"
+  },
+  {
+   "district": "Farrington CCSD 99",
+   "nces_leaid": "1714940",
+   "page": "/il/farrington-ccsd-99-1714940/",
+   "url": "/api/v1/il/1714940.json"
+  },
+  {
+   "district": "Fenton CHSD 100",
+   "nces_leaid": "1715030",
+   "page": "/il/fenton-chsd-100-1715030/",
+   "url": "/api/v1/il/1715030.json"
+  },
+  {
+   "district": "Field CCSD 3",
+   "nces_leaid": "1715090",
+   "page": "/il/field-ccsd-3-1715090/",
+   "url": "/api/v1/il/1715090.json"
+  },
+  {
+   "district": "Fieldcrest CUSD 6",
+   "nces_leaid": "1715100",
+   "page": "/il/fieldcrest-cusd-6-1715100/",
+   "url": "/api/v1/il/1715100.json"
+  },
+  {
+   "district": "Fisher CUSD 1",
+   "nces_leaid": "1715180",
+   "page": "/il/fisher-cusd-1-1715180/",
+   "url": "/api/v1/il/1715180.json"
+  },
+  {
+   "district": "Flora CUSD 35",
+   "nces_leaid": "1715400",
+   "page": "/il/flora-cusd-35-1715400/",
+   "url": "/api/v1/il/1715400.json"
+  },
+  {
+   "district": "Flossmoor SD 161",
+   "nces_leaid": "1715420",
+   "page": "/il/flossmoor-sd-161-1715420/",
+   "url": "/api/v1/il/1715420.json"
+  },
+  {
+   "district": "Forest Park SD 91",
+   "nces_leaid": "1715450",
+   "page": "/il/forest-park-sd-91-1715450/",
+   "url": "/api/v1/il/1715450.json"
+  },
+  {
+   "district": "Forest Ridge SD 142",
+   "nces_leaid": "1715480",
+   "page": "/il/forest-ridge-sd-142-1715480/",
+   "url": "/api/v1/il/1715480.json"
+  },
+  {
+   "district": "Forrestville Valley CUSD 221",
+   "nces_leaid": "1715490",
+   "page": "/il/forrestville-valley-cusd-221-1715490/",
+   "url": "/api/v1/il/1715490.json"
+  },
+  {
+   "district": "Fox Lake GSD 114",
+   "nces_leaid": "1715630",
+   "page": "/il/fox-lake-gsd-114-1715630/",
+   "url": "/api/v1/il/1715630.json"
+  },
+  {
+   "district": "Fox River Grove Cons SD 3",
+   "nces_leaid": "1715660",
+   "page": "/il/fox-river-grove-cons-sd-3-1715660/",
+   "url": "/api/v1/il/1715660.json"
+  },
+  {
+   "district": "Frankfort CCSD 157C",
+   "nces_leaid": "1715700",
+   "page": "/il/frankfort-ccsd-157c-1715700/",
+   "url": "/api/v1/il/1715700.json"
+  },
+  {
+   "district": "Franklin CUSD 1",
+   "nces_leaid": "1715750",
+   "page": "/il/franklin-cusd-1-1715750/",
+   "url": "/api/v1/il/1715750.json"
+  },
+  {
+   "district": "Franklin Park SD 84",
+   "nces_leaid": "1715780",
+   "page": "/il/franklin-park-sd-84-1715780/",
+   "url": "/api/v1/il/1715780.json"
+  },
+  {
+   "district": "Freeburg CCSD 70",
+   "nces_leaid": "1715820",
+   "page": "/il/freeburg-ccsd-70-1715820/",
+   "url": "/api/v1/il/1715820.json"
+  },
+  {
+   "district": "Freeburg CHSD 77",
+   "nces_leaid": "1715840",
+   "page": "/il/freeburg-chsd-77-1715840/",
+   "url": "/api/v1/il/1715840.json"
+  },
+  {
+   "district": "Serena CUSD 2",
+   "nces_leaid": "1715880",
+   "page": "/il/serena-cusd-2-1715880/",
+   "url": "/api/v1/il/1715880.json"
+  },
+  {
+   "district": "Freeport SD 145",
+   "nces_leaid": "1715900",
+   "page": "/il/freeport-sd-145-1715900/",
+   "url": "/api/v1/il/1715900.json"
+  },
+  {
+   "district": "Fremont SD 79",
+   "nces_leaid": "1715930",
+   "page": "/il/fremont-sd-79-1715930/",
+   "url": "/api/v1/il/1715930.json"
+  },
+  {
+   "district": "Galatia CUSD 1",
+   "nces_leaid": "1716020",
+   "page": "/il/galatia-cusd-1-1716020/",
+   "url": "/api/v1/il/1716020.json"
+  },
+  {
+   "district": "Galena USD 120",
+   "nces_leaid": "1716050",
+   "page": "/il/galena-usd-120-1716050/",
+   "url": "/api/v1/il/1716050.json"
+  },
+  {
+   "district": "Galesburg CUSD 205",
+   "nces_leaid": "1716080",
+   "page": "/il/galesburg-cusd-205-1716080/",
+   "url": "/api/v1/il/1716080.json"
+  },
+  {
+   "district": "Galva CUSD 224",
+   "nces_leaid": "1716140",
+   "page": "/il/galva-cusd-224-1716140/",
+   "url": "/api/v1/il/1716140.json"
+  },
+  {
+   "district": "Gardner CCSD 72C",
+   "nces_leaid": "1716230",
+   "page": "/il/gardner-ccsd-72c-1716230/",
+   "url": "/api/v1/il/1716230.json"
+  },
+  {
+   "district": "Gardner S Wilmington Twp HSD 73",
+   "nces_leaid": "1716260",
+   "page": "/il/gardner-s-wilmington-twp-hsd-73-1716260/",
+   "url": "/api/v1/il/1716260.json"
+  },
+  {
+   "district": "Gavin SD 37",
+   "nces_leaid": "1716290",
+   "page": "/il/gavin-sd-37-1716290/",
+   "url": "/api/v1/il/1716290.json"
+  },
+  {
+   "district": "Geff CCSD 14",
+   "nces_leaid": "1716320",
+   "page": "/il/geff-ccsd-14-1716320/",
+   "url": "/api/v1/il/1716320.json"
+  },
+  {
+   "district": "Geneseo CUSD 228",
+   "nces_leaid": "1716350",
+   "page": "/il/geneseo-cusd-228-1716350/",
+   "url": "/api/v1/il/1716350.json"
+  },
+  {
+   "district": "Geneva CUSD 304",
+   "nces_leaid": "1716380",
+   "page": "/il/geneva-cusd-304-1716380/",
+   "url": "/api/v1/il/1716380.json"
+  },
+  {
+   "district": "Genoa Kingston CUSD 424",
+   "nces_leaid": "1716410",
+   "page": "/il/genoa-kingston-cusd-424-1716410/",
+   "url": "/api/v1/il/1716410.json"
+  },
+  {
+   "district": "Germantown SD 60",
+   "nces_leaid": "1716530",
+   "page": "/il/germantown-sd-60-1716530/",
+   "url": "/api/v1/il/1716530.json"
+  },
+  {
+   "district": "Germantown Hills SD 69",
+   "nces_leaid": "1716560",
+   "page": "/il/germantown-hills-sd-69-1716560/",
+   "url": "/api/v1/il/1716560.json"
+  },
+  {
+   "district": "Giant City CCSD 130",
+   "nces_leaid": "1716590",
+   "page": "/il/giant-city-ccsd-130-1716590/",
+   "url": "/api/v1/il/1716590.json"
+  },
+  {
+   "district": "Gifford CCSD 188",
+   "nces_leaid": "1716650",
+   "page": "/il/gifford-ccsd-188-1716650/",
+   "url": "/api/v1/il/1716650.json"
+  },
+  {
+   "district": "Gillespie CUSD 7",
+   "nces_leaid": "1716680",
+   "page": "/il/gillespie-cusd-7-1716680/",
+   "url": "/api/v1/il/1716680.json"
+  },
+  {
+   "district": "Glen Ellyn SD 41",
+   "nces_leaid": "1716800",
+   "page": "/il/glen-ellyn-sd-41-1716800/",
+   "url": "/api/v1/il/1716800.json"
+  },
+  {
+   "district": "Glenbard Twp HSD 87",
+   "nces_leaid": "1716830",
+   "page": "/il/glenbard-twp-hsd-87-1716830/",
+   "url": "/api/v1/il/1716830.json"
+  },
+  {
+   "district": "Glencoe SD 35",
+   "nces_leaid": "1716860",
+   "page": "/il/glencoe-sd-35-1716860/",
+   "url": "/api/v1/il/1716860.json"
+  },
+  {
+   "district": "Glenview CCSD 34",
+   "nces_leaid": "1716920",
+   "page": "/il/glenview-ccsd-34-1716920/",
+   "url": "/api/v1/il/1716920.json"
+  },
+  {
+   "district": "Brookwood SD 167",
+   "nces_leaid": "1716950",
+   "page": "/il/brookwood-sd-167-1716950/",
+   "url": "/api/v1/il/1716950.json"
+  },
+  {
+   "district": "Woodridge SD 68",
+   "nces_leaid": "1717040",
+   "page": "/il/woodridge-sd-68-1717040/",
+   "url": "/api/v1/il/1717040.json"
+  },
+  {
+   "district": "Gower SD 62",
+   "nces_leaid": "1717160",
+   "page": "/il/gower-sd-62-1717160/",
+   "url": "/api/v1/il/1717160.json"
+  },
+  {
+   "district": "Grand Prairie CCSD 6",
+   "nces_leaid": "1717190",
+   "page": "/il/grand-prairie-ccsd-6-1717190/",
+   "url": "/api/v1/il/1717190.json"
+  },
+  {
+   "district": "Grand Ridge CCSD 95",
+   "nces_leaid": "1717220",
+   "page": "/il/grand-ridge-ccsd-95-1717220/",
+   "url": "/api/v1/il/1717220.json"
+  },
+  {
+   "district": "Granite City CUSD 9",
+   "nces_leaid": "1717280",
+   "page": "/il/granite-city-cusd-9-1717280/",
+   "url": "/api/v1/il/1717280.json"
+  },
+  {
+   "district": "Grant CCSD 110",
+   "nces_leaid": "1717310",
+   "page": "/il/grant-ccsd-110-1717310/",
+   "url": "/api/v1/il/1717310.json"
+  },
+  {
+   "district": "Grant CHSD 124",
+   "nces_leaid": "1717340",
+   "page": "/il/grant-chsd-124-1717340/",
+   "url": "/api/v1/il/1717340.json"
+  },
+  {
+   "district": "Grant Park CUSD 6",
+   "nces_leaid": "1717370",
+   "page": "/il/grant-park-cusd-6-1717370/",
+   "url": "/api/v1/il/1717370.json"
+  },
+  {
+   "district": "Grass Lake SD 36",
+   "nces_leaid": "1717490",
+   "page": "/il/grass-lake-sd-36-1717490/",
+   "url": "/api/v1/il/1717490.json"
+  },
+  {
+   "district": "Grayslake CCSD 46",
+   "nces_leaid": "1717520",
+   "page": "/il/grayslake-ccsd-46-1717520/",
+   "url": "/api/v1/il/1717520.json"
+  },
+  {
+   "district": "Grayslake CHSD 127",
+   "nces_leaid": "1717550",
+   "page": "/il/grayslake-chsd-127-1717550/",
+   "url": "/api/v1/il/1717550.json"
+  },
+  {
+   "district": "Grayville CUSD 1",
+   "nces_leaid": "1717580",
+   "page": "/il/grayville-cusd-1-1717580/",
+   "url": "/api/v1/il/1717580.json"
+  },
+  {
+   "district": "Greenfield CUSD 10",
+   "nces_leaid": "1717670",
+   "page": "/il/greenfield-cusd-10-1717670/",
+   "url": "/api/v1/il/1717670.json"
+  },
+  {
+   "district": "Greenview CUSD 200",
+   "nces_leaid": "1717700",
+   "page": "/il/greenview-cusd-200-1717700/",
+   "url": "/api/v1/il/1717700.json"
+  },
+  {
+   "district": "Bond County CUSD 2",
+   "nces_leaid": "1717730",
+   "page": "/il/bond-county-cusd-2-1717730/",
+   "url": "/api/v1/il/1717730.json"
+  },
+  {
+   "district": "Griggsville-Perry CUSD 4",
+   "nces_leaid": "1717790",
+   "page": "/il/griggsville-perry-cusd-4-1717790/",
+   "url": "/api/v1/il/1717790.json"
+  },
+  {
+   "district": "Gurnee SD 56",
+   "nces_leaid": "1717800",
+   "page": "/il/gurnee-sd-56-1717800/",
+   "url": "/api/v1/il/1717800.json"
+  },
+  {
+   "district": "Northbrook ESD 27",
+   "nces_leaid": "1717850",
+   "page": "/il/northbrook-esd-27-1717850/",
+   "url": "/api/v1/il/1717850.json"
+  },
+  {
+   "district": "Hall HSD 502",
+   "nces_leaid": "1718030",
+   "page": "/il/hall-hsd-502-1718030/",
+   "url": "/api/v1/il/1718030.json"
+  },
+  {
+   "district": "Hamilton CCSD 328",
+   "nces_leaid": "1718060",
+   "page": "/il/hamilton-ccsd-328-1718060/",
+   "url": "/api/v1/il/1718060.json"
+  },
+  {
+   "district": "Hampton SD 29",
+   "nces_leaid": "1718090",
+   "page": "/il/hampton-sd-29-1718090/",
+   "url": "/api/v1/il/1718090.json"
+  },
+  {
+   "district": "Calhoun CUSD 40",
+   "nces_leaid": "1718180",
+   "page": "/il/calhoun-cusd-40-1718180/",
+   "url": "/api/v1/il/1718180.json"
+  },
+  {
+   "district": "Hardin County CUSD 1",
+   "nces_leaid": "1718200",
+   "page": "/il/hardin-county-cusd-1-1718200/",
+   "url": "/api/v1/il/1718200.json"
+  },
+  {
+   "district": "Harlem UD 122",
+   "nces_leaid": "1718240",
+   "page": "/il/harlem-ud-122-1718240/",
+   "url": "/api/v1/il/1718240.json"
+  },
+  {
+   "district": "Harrisburg CUSD 3",
+   "nces_leaid": "1718270",
+   "page": "/il/harrisburg-cusd-3-1718270/",
+   "url": "/api/v1/il/1718270.json"
+  },
+  {
+   "district": "Harrison SD 36",
+   "nces_leaid": "1718360",
+   "page": "/il/harrison-sd-36-1718360/",
+   "url": "/api/v1/il/1718360.json"
+  },
+  {
+   "district": "Hartsburg Emden CUSD 21",
+   "nces_leaid": "1718390",
+   "page": "/il/hartsburg-emden-cusd-21-1718390/",
+   "url": "/api/v1/il/1718390.json"
+  },
+  {
+   "district": "Harvard CUSD 50",
+   "nces_leaid": "1718420",
+   "page": "/il/harvard-cusd-50-1718420/",
+   "url": "/api/v1/il/1718420.json"
+  },
+  {
+   "district": "Harvey SD 152",
+   "nces_leaid": "1718450",
+   "page": "/il/harvey-sd-152-1718450/",
+   "url": "/api/v1/il/1718450.json"
+  },
+  {
+   "district": "W Harvey-Dixmoor PSD 147",
+   "nces_leaid": "1718480",
+   "page": "/il/w-harvey-dixmoor-psd-147-1718480/",
+   "url": "/api/v1/il/1718480.json"
+  },
+  {
+   "district": "Havana CUSD 126",
+   "nces_leaid": "1718510",
+   "page": "/il/havana-cusd-126-1718510/",
+   "url": "/api/v1/il/1718510.json"
+  },
+  {
+   "district": "Hawthorn CCSD 73",
+   "nces_leaid": "1718570",
+   "page": "/il/hawthorn-ccsd-73-1718570/",
+   "url": "/api/v1/il/1718570.json"
+  },
+  {
+   "district": "Hazel Crest SD 152-5",
+   "nces_leaid": "1718600",
+   "page": "/il/hazel-crest-sd-152-5-1718600/",
+   "url": "/api/v1/il/1718600.json"
+  },
+  {
+   "district": "Herrin CUSD 4",
+   "nces_leaid": "1718810",
+   "page": "/il/herrin-cusd-4-1718810/",
+   "url": "/api/v1/il/1718810.json"
+  },
+  {
+   "district": "Herscher CUSD 2",
+   "nces_leaid": "1718840",
+   "page": "/il/herscher-cusd-2-1718840/",
+   "url": "/api/v1/il/1718840.json"
+  },
+  {
+   "district": "Heyworth CUSD 4",
+   "nces_leaid": "1718870",
+   "page": "/il/heyworth-cusd-4-1718870/",
+   "url": "/api/v1/il/1718870.json"
+  },
+  {
+   "district": "High Mount SD 116",
+   "nces_leaid": "1718960",
+   "page": "/il/high-mount-sd-116-1718960/",
+   "url": "/api/v1/il/1718960.json"
+  },
+  {
+   "district": "Highland CUSD 5",
+   "nces_leaid": "1718990",
+   "page": "/il/highland-cusd-5-1718990/",
+   "url": "/api/v1/il/1718990.json"
+  },
+  {
+   "district": "Twp HSD 113",
+   "nces_leaid": "1719080",
+   "page": "/il/twp-hsd-113-1719080/",
+   "url": "/api/v1/il/1719080.json"
+  },
+  {
+   "district": "LaGrange Highlands SD 106",
+   "nces_leaid": "1719110",
+   "page": "/il/lagrange-highlands-sd-106-1719110/",
+   "url": "/api/v1/il/1719110.json"
+  },
+  {
+   "district": "Hillsboro CUSD 3",
+   "nces_leaid": "1719200",
+   "page": "/il/hillsboro-cusd-3-1719200/",
+   "url": "/api/v1/il/1719200.json"
+  },
+  {
+   "district": "Hillside SD 93",
+   "nces_leaid": "1719230",
+   "page": "/il/hillside-sd-93-1719230/",
+   "url": "/api/v1/il/1719230.json"
+  },
+  {
+   "district": "Hinckley Big Rock CUSD 429",
+   "nces_leaid": "1719260",
+   "page": "/il/hinckley-big-rock-cusd-429-1719260/",
+   "url": "/api/v1/il/1719260.json"
+  },
+  {
+   "district": "Hinsdale CCSD 181",
+   "nces_leaid": "1719290",
+   "page": "/il/hinsdale-ccsd-181-1719290/",
+   "url": "/api/v1/il/1719290.json"
+  },
+  {
+   "district": "Hinsdale Twp HSD 86",
+   "nces_leaid": "1719320",
+   "page": "/il/hinsdale-twp-hsd-86-1719320/",
+   "url": "/api/v1/il/1719320.json"
+  },
+  {
+   "district": "Hollis Cons SD 328",
+   "nces_leaid": "1719420",
+   "page": "/il/hollis-cons-sd-328-1719420/",
+   "url": "/api/v1/il/1719420.json"
+  },
+  {
+   "district": "Homer CCSD 33C",
+   "nces_leaid": "1719500",
+   "page": "/il/homer-ccsd-33c-1719500/",
+   "url": "/api/v1/il/1719500.json"
+  },
+  {
+   "district": "Homewood SD 153",
+   "nces_leaid": "1719530",
+   "page": "/il/homewood-sd-153-1719530/",
+   "url": "/api/v1/il/1719530.json"
+  },
+  {
+   "district": "Homewood Flossmoor CHSD 233",
+   "nces_leaid": "1719560",
+   "page": "/il/homewood-flossmoor-chsd-233-1719560/",
+   "url": "/api/v1/il/1719560.json"
+  },
+  {
+   "district": "Hononegah CHD 207",
+   "nces_leaid": "1719620",
+   "page": "/il/hononegah-chd-207-1719620/",
+   "url": "/api/v1/il/1719620.json"
+  },
+  {
+   "district": "Hoopeston Area CUSD 11",
+   "nces_leaid": "1719660",
+   "page": "/il/hoopeston-area-cusd-11-1719660/",
+   "url": "/api/v1/il/1719660.json"
+  },
+  {
+   "district": "Hoover-Schrum Memorial SD 157",
+   "nces_leaid": "1719680",
+   "page": "/il/hoover-schrum-memorial-sd-157-1719680/",
+   "url": "/api/v1/il/1719680.json"
+  },
+  {
+   "district": "Hoyleton Cons SD 29",
+   "nces_leaid": "1719740",
+   "page": "/il/hoyleton-cons-sd-29-1719740/",
+   "url": "/api/v1/il/1719740.json"
+  },
+  {
+   "district": "Huntley Comm Sch Dist 158",
+   "nces_leaid": "1719830",
+   "page": "/il/huntley-comm-sch-dist-158-1719830/",
+   "url": "/api/v1/il/1719830.json"
+  },
+  {
+   "district": "Hutsonville CUSD 1",
+   "nces_leaid": "1719920",
+   "page": "/il/hutsonville-cusd-1-1719920/",
+   "url": "/api/v1/il/1719920.json"
+  },
+  {
+   "district": "Illini Bluffs CUSD 327",
+   "nces_leaid": "1719960",
+   "page": "/il/illini-bluffs-cusd-327-1719960/",
+   "url": "/api/v1/il/1719960.json"
+  },
+  {
+   "district": "Il Valley Central USD 321",
+   "nces_leaid": "1719970",
+   "page": "/il/il-valley-central-usd-321-1719970/",
+   "url": "/api/v1/il/1719970.json"
+  },
+  {
+   "district": "Ina CCSD 8",
+   "nces_leaid": "1720010",
+   "page": "/il/ina-ccsd-8-1720010/",
+   "url": "/api/v1/il/1720010.json"
+  },
+  {
+   "district": "Iroquois County CUSD 9",
+   "nces_leaid": "1720170",
+   "page": "/il/iroquois-county-cusd-9-1720170/",
+   "url": "/api/v1/il/1720170.json"
+  },
+  {
+   "district": "Iroquois West CUSD 10",
+   "nces_leaid": "1720180",
+   "page": "/il/iroquois-west-cusd-10-1720180/",
+   "url": "/api/v1/il/1720180.json"
+  },
+  {
+   "district": "Irvington CCSD 11",
+   "nces_leaid": "1720190",
+   "page": "/il/irvington-ccsd-11-1720190/",
+   "url": "/api/v1/il/1720190.json"
+  },
+  {
+   "district": "Itasca SD 10",
+   "nces_leaid": "1720220",
+   "page": "/il/itasca-sd-10-1720220/",
+   "url": "/api/v1/il/1720220.json"
+  },
+  {
+   "district": "Iuka CCSD 7",
+   "nces_leaid": "1720250",
+   "page": "/il/iuka-ccsd-7-1720250/",
+   "url": "/api/v1/il/1720250.json"
+  },
+  {
+   "district": "Jacksonville SD 117",
+   "nces_leaid": "1720280",
+   "page": "/il/jacksonville-sd-117-1720280/",
+   "url": "/api/v1/il/1720280.json"
+  },
+  {
+   "district": "Jamaica CUSD 12",
+   "nces_leaid": "1720350",
+   "page": "/il/jamaica-cusd-12-1720350/",
+   "url": "/api/v1/il/1720350.json"
+  },
+  {
+   "district": "Jasper CCSD 17",
+   "nces_leaid": "1720370",
+   "page": "/il/jasper-ccsd-17-1720370/",
+   "url": "/api/v1/il/1720370.json"
+  },
+  {
+   "district": "Jasper County CUD 1",
+   "nces_leaid": "1720380",
+   "page": "/il/jasper-county-cud-1-1720380/",
+   "url": "/api/v1/il/1720380.json"
+  },
+  {
+   "district": "Jersey CUSD 100",
+   "nces_leaid": "1720430",
+   "page": "/il/jersey-cusd-100-1720430/",
+   "url": "/api/v1/il/1720430.json"
+  },
+  {
+   "district": "Johnsburg CUSD 12",
+   "nces_leaid": "1720490",
+   "page": "/il/johnsburg-cusd-12-1720490/",
+   "url": "/api/v1/il/1720490.json"
+  },
+  {
+   "district": "Johnston City CUSD 1",
+   "nces_leaid": "1720550",
+   "page": "/il/johnston-city-cusd-1-1720550/",
+   "url": "/api/v1/il/1720550.json"
+  },
+  {
+   "district": "Joliet PSD 86",
+   "nces_leaid": "1720580",
+   "page": "/il/joliet-psd-86-1720580/",
+   "url": "/api/v1/il/1720580.json"
+  },
+  {
+   "district": "Joliet Twp HSD 204",
+   "nces_leaid": "1720610",
+   "page": "/il/joliet-twp-hsd-204-1720610/",
+   "url": "/api/v1/il/1720610.json"
+  },
+  {
+   "district": "County of Union Sch Dist No43",
+   "nces_leaid": "1720640",
+   "page": "/il/county-of-union-sch-dist-no43-1720640/",
+   "url": "/api/v1/il/1720640.json"
+  },
+  {
+   "district": "Kankakee SD 111",
+   "nces_leaid": "1720760",
+   "page": "/il/kankakee-sd-111-1720760/",
+   "url": "/api/v1/il/1720760.json"
+  },
+  {
+   "district": "Kansas CUSD 3",
+   "nces_leaid": "1720790",
+   "page": "/il/kansas-cusd-3-1720790/",
+   "url": "/api/v1/il/1720790.json"
+  },
+  {
+   "district": "Keeneyville SD 20",
+   "nces_leaid": "1720880",
+   "page": "/il/keeneyville-sd-20-1720880/",
+   "url": "/api/v1/il/1720880.json"
+  },
+  {
+   "district": "Kell Cons SD 2",
+   "nces_leaid": "1720910",
+   "page": "/il/kell-cons-sd-2-1720910/",
+   "url": "/api/v1/il/1720910.json"
+  },
+  {
+   "district": "Kenilworth SD 38",
+   "nces_leaid": "1720970",
+   "page": "/il/kenilworth-sd-38-1720970/",
+   "url": "/api/v1/il/1720970.json"
+  },
+  {
+   "district": "Kewanee CUSD 229",
+   "nces_leaid": "1721000",
+   "page": "/il/kewanee-cusd-229-1721000/",
+   "url": "/api/v1/il/1721000.json"
+  },
+  {
+   "district": "Kildeer Countryside CCSD 96",
+   "nces_leaid": "1721030",
+   "page": "/il/kildeer-countryside-ccsd-96-1721030/",
+   "url": "/api/v1/il/1721030.json"
+  },
+  {
+   "district": "Kings Cons SD 144",
+   "nces_leaid": "1721130",
+   "page": "/il/kings-cons-sd-144-1721130/",
+   "url": "/api/v1/il/1721130.json"
+  },
+  {
+   "district": "Kinnikinnick CCSD 131",
+   "nces_leaid": "1721180",
+   "page": "/il/kinnikinnick-ccsd-131-1721180/",
+   "url": "/api/v1/il/1721180.json"
+  },
+  {
+   "district": "Kirby SD 140",
+   "nces_leaid": "1721270",
+   "page": "/il/kirby-sd-140-1721270/",
+   "url": "/api/v1/il/1721270.json"
+  },
+  {
+   "district": "Hiawatha CUSD 426",
+   "nces_leaid": "1721300",
+   "page": "/il/hiawatha-cusd-426-1721300/",
+   "url": "/api/v1/il/1721300.json"
+  },
+  {
+   "district": "Knoxville CUSD 202",
+   "nces_leaid": "1721390",
+   "page": "/il/knoxville-cusd-202-1721390/",
+   "url": "/api/v1/il/1721390.json"
+  },
+  {
+   "district": "Komarek SD 94",
+   "nces_leaid": "1721420",
+   "page": "/il/komarek-sd-94-1721420/",
+   "url": "/api/v1/il/1721420.json"
+  },
+  {
+   "district": "Darien SD 61",
+   "nces_leaid": "1721450",
+   "page": "/il/darien-sd-61-1721450/",
+   "url": "/api/v1/il/1721450.json"
+  },
+  {
+   "district": "Ladd CCSD 94",
+   "nces_leaid": "1721510",
+   "page": "/il/ladd-ccsd-94-1721510/",
+   "url": "/api/v1/il/1721510.json"
+  },
+  {
+   "district": "Lagrange Area Dept Spec Ed-Ladse",
+   "nces_leaid": "1721590",
+   "page": "/il/lagrange-area-dept-spec-ed-ladse-1721590/",
+   "url": "/api/v1/il/1721590.json"
+  },
+  {
+   "district": "La Grange SD 102",
+   "nces_leaid": "1721600",
+   "page": "/il/la-grange-sd-102-1721600/",
+   "url": "/api/v1/il/1721600.json"
+  },
+  {
+   "district": "La Grange SD 105 South",
+   "nces_leaid": "1721630",
+   "page": "/il/la-grange-sd-105-south-1721630/",
+   "url": "/api/v1/il/1721630.json"
+  },
+  {
+   "district": "La Moille CUSD 303",
+   "nces_leaid": "1721680",
+   "page": "/il/la-moille-cusd-303-1721680/",
+   "url": "/api/v1/il/1721680.json"
+  },
+  {
+   "district": "Lake Bluff ESD 65",
+   "nces_leaid": "1721720",
+   "page": "/il/lake-bluff-esd-65-1721720/",
+   "url": "/api/v1/il/1721720.json"
+  },
+  {
+   "district": "Lake Forest SD 67",
+   "nces_leaid": "1721750",
+   "page": "/il/lake-forest-sd-67-1721750/",
+   "url": "/api/v1/il/1721750.json"
+  },
+  {
+   "district": "Lake Forest CHSD 115",
+   "nces_leaid": "1721780",
+   "page": "/il/lake-forest-chsd-115-1721780/",
+   "url": "/api/v1/il/1721780.json"
+  },
+  {
+   "district": "Lake Park CHSD 108",
+   "nces_leaid": "1721840",
+   "page": "/il/lake-park-chsd-108-1721840/",
+   "url": "/api/v1/il/1721840.json"
+  },
+  {
+   "district": "Lake Villa CCSD 41",
+   "nces_leaid": "1721870",
+   "page": "/il/lake-villa-ccsd-41-1721870/",
+   "url": "/api/v1/il/1721870.json"
+  },
+  {
+   "district": "Lake Zurich CUSD 95",
+   "nces_leaid": "1721900",
+   "page": "/il/lake-zurich-cusd-95-1721900/",
+   "url": "/api/v1/il/1721900.json"
+  },
+  {
+   "district": "Lansing SD 158",
+   "nces_leaid": "1722020",
+   "page": "/il/lansing-sd-158-1722020/",
+   "url": "/api/v1/il/1722020.json"
+  },
+  {
+   "district": "Laraway CCSD 70C",
+   "nces_leaid": "1722050",
+   "page": "/il/laraway-ccsd-70c-1722050/",
+   "url": "/api/v1/il/1722050.json"
+  },
+  {
+   "district": "La Salle ESD 122",
+   "nces_leaid": "1722080",
+   "page": "/il/la-salle-esd-122-1722080/",
+   "url": "/api/v1/il/1722080.json"
+  },
+  {
+   "district": "La Salle-Peru Twp HSD 120",
+   "nces_leaid": "1722110",
+   "page": "/il/la-salle-peru-twp-hsd-120-1722110/",
+   "url": "/api/v1/il/1722110.json"
+  },
+  {
+   "district": "Red Hill CUSD 10",
+   "nces_leaid": "1722130",
+   "page": "/il/red-hill-cusd-10-1722130/",
+   "url": "/api/v1/il/1722130.json"
+  },
+  {
+   "district": "Lawrence County CUD 20",
+   "nces_leaid": "1722150",
+   "page": "/il/lawrence-county-cud-20-1722150/",
+   "url": "/api/v1/il/1722150.json"
+  },
+  {
+   "district": "Lebanon CUSD 9",
+   "nces_leaid": "1722300",
+   "page": "/il/lebanon-cusd-9-1722300/",
+   "url": "/api/v1/il/1722300.json"
+  },
+  {
+   "district": "Paw Paw CUSD 271",
+   "nces_leaid": "1722350",
+   "page": "/il/paw-paw-cusd-271-1722350/",
+   "url": "/api/v1/il/1722350.json"
+  },
+  {
+   "district": "Lee County Spec Educ Assoc",
+   "nces_leaid": "1722360",
+   "page": "/il/lee-county-spec-educ-assoc-1722360/",
+   "url": "/api/v1/il/1722360.json"
+  },
+  {
+   "district": "Lemont Twp HSD 210",
+   "nces_leaid": "1722500",
+   "page": "/il/lemont-twp-hsd-210-1722500/",
+   "url": "/api/v1/il/1722500.json"
+  },
+  {
+   "district": "Lena Winslow CUSD 202",
+   "nces_leaid": "1722530",
+   "page": "/il/lena-winslow-cusd-202-1722530/",
+   "url": "/api/v1/il/1722530.json"
+  },
+  {
+   "district": "LeRoy CUSD 2",
+   "nces_leaid": "1722620",
+   "page": "/il/leroy-cusd-2-1722620/",
+   "url": "/api/v1/il/1722620.json"
+  },
+  {
+   "district": "Lexington CUSD 7",
+   "nces_leaid": "1722710",
+   "page": "/il/lexington-cusd-7-1722710/",
+   "url": "/api/v1/il/1722710.json"
+  },
+  {
+   "district": "Leyden Area Spec Educ Coop",
+   "nces_leaid": "1722730",
+   "page": "/il/leyden-area-spec-educ-coop-1722730/",
+   "url": "/api/v1/il/1722730.json"
+  },
+  {
+   "district": "Leyden CHSD 212",
+   "nces_leaid": "1722740",
+   "page": "/il/leyden-chsd-212-1722740/",
+   "url": "/api/v1/il/1722740.json"
+  },
+  {
+   "district": "Liberty CUSD 2",
+   "nces_leaid": "1722770",
+   "page": "/il/liberty-cusd-2-1722770/",
+   "url": "/api/v1/il/1722770.json"
+  },
+  {
+   "district": "Libertyville SD 70",
+   "nces_leaid": "1722800",
+   "page": "/il/libertyville-sd-70-1722800/",
+   "url": "/api/v1/il/1722800.json"
+  },
+  {
+   "district": "CHSD 128",
+   "nces_leaid": "1722830",
+   "page": "/il/chsd-128-1722830/",
+   "url": "/api/v1/il/1722830.json"
+  },
+  {
+   "district": "Lick Creek CCSD 16",
+   "nces_leaid": "1722860",
+   "page": "/il/lick-creek-ccsd-16-1722860/",
+   "url": "/api/v1/il/1722860.json"
+  },
+  {
+   "district": "Leland CUSD 1",
+   "nces_leaid": "1722870",
+   "page": "/il/leland-cusd-1-1722870/",
+   "url": "/api/v1/il/1722870.json"
+  },
+  {
+   "district": "Limestone Walters CCSD 316",
+   "nces_leaid": "1722920",
+   "page": "/il/limestone-walters-ccsd-316-1722920/",
+   "url": "/api/v1/il/1722920.json"
+  },
+  {
+   "district": "Limestone CHSD 310",
+   "nces_leaid": "1722950",
+   "page": "/il/limestone-chsd-310-1722950/",
+   "url": "/api/v1/il/1722950.json"
+  },
+  {
+   "district": "Lincoln ESD 27",
+   "nces_leaid": "1722980",
+   "page": "/il/lincoln-esd-27-1722980/",
+   "url": "/api/v1/il/1722980.json"
+  },
+  {
+   "district": "Lincoln CHSD 404",
+   "nces_leaid": "1723050",
+   "page": "/il/lincoln-chsd-404-1723050/",
+   "url": "/api/v1/il/1723050.json"
+  },
+  {
+   "district": "Lincoln Way CHSD 210",
+   "nces_leaid": "1723070",
+   "page": "/il/lincoln-way-chsd-210-1723070/",
+   "url": "/api/v1/il/1723070.json"
+  },
+  {
+   "district": "Lincolnshire-Prairieview SD 103",
+   "nces_leaid": "1723090",
+   "page": "/il/lincolnshire-prairieview-sd-103-1723090/",
+   "url": "/api/v1/il/1723090.json"
+  },
+  {
+   "district": "Lincolnwood SD 74",
+   "nces_leaid": "1723100",
+   "page": "/il/lincolnwood-sd-74-1723100/",
+   "url": "/api/v1/il/1723100.json"
+  },
+  {
+   "district": "Lisbon CCSD 90",
+   "nces_leaid": "1723160",
+   "page": "/il/lisbon-ccsd-90-1723160/",
+   "url": "/api/v1/il/1723160.json"
+  },
+  {
+   "district": "Lisle CUSD 202",
+   "nces_leaid": "1723200",
+   "page": "/il/lisle-cusd-202-1723200/",
+   "url": "/api/v1/il/1723200.json"
+  },
+  {
+   "district": "Litchfield CUSD 12",
+   "nces_leaid": "1723250",
+   "page": "/il/litchfield-cusd-12-1723250/",
+   "url": "/api/v1/il/1723250.json"
+  },
+  {
+   "district": "Lockport Area Spec Educ Coop",
+   "nces_leaid": "1723340",
+   "page": "/il/lockport-area-spec-educ-coop-1723340/",
+   "url": "/api/v1/il/1723340.json"
+  },
+  {
+   "district": "Lockport Twp HSD 205",
+   "nces_leaid": "1723350",
+   "page": "/il/lockport-twp-hsd-205-1723350/",
+   "url": "/api/v1/il/1723350.json"
+  },
+  {
+   "district": "Lombard SD 44",
+   "nces_leaid": "1723460",
+   "page": "/il/lombard-sd-44-1723460/",
+   "url": "/api/v1/il/1723460.json"
+  },
+  {
+   "district": "Brooklyn UD 188",
+   "nces_leaid": "1723640",
+   "page": "/il/brooklyn-ud-188-1723640/",
+   "url": "/api/v1/il/1723640.json"
+  },
+  {
+   "district": "Ludlow CCSD 142",
+   "nces_leaid": "1723700",
+   "page": "/il/ludlow-ccsd-142-1723700/",
+   "url": "/api/v1/il/1723700.json"
+  },
+  {
+   "district": "Will County SD 92",
+   "nces_leaid": "1723730",
+   "page": "/il/will-county-sd-92-1723730/",
+   "url": "/api/v1/il/1723730.json"
+  },
+  {
+   "district": "Lyons SD 103",
+   "nces_leaid": "1723850",
+   "page": "/il/lyons-sd-103-1723850/",
+   "url": "/api/v1/il/1723850.json"
+  },
+  {
+   "district": "Lyons Twp HSD 204",
+   "nces_leaid": "1723880",
+   "page": "/il/lyons-twp-hsd-204-1723880/",
+   "url": "/api/v1/il/1723880.json"
+  },
+  {
+   "district": "Macomb CUSD 185",
+   "nces_leaid": "1723920",
+   "page": "/il/macomb-cusd-185-1723920/",
+   "url": "/api/v1/il/1723920.json"
+  },
+  {
+   "district": "Madison CUSD 12",
+   "nces_leaid": "1723970",
+   "page": "/il/madison-cusd-12-1723970/",
+   "url": "/api/v1/il/1723970.json"
+  },
+  {
+   "district": "Maercker SD 60",
+   "nces_leaid": "1724000",
+   "page": "/il/maercker-sd-60-1724000/",
+   "url": "/api/v1/il/1724000.json"
+  },
+  {
+   "district": "Mahomet-Seymour CUSD 3",
+   "nces_leaid": "1724060",
+   "page": "/il/mahomet-seymour-cusd-3-1724060/",
+   "url": "/api/v1/il/1724060.json"
+  },
+  {
+   "district": "Maine Township HSD 207",
+   "nces_leaid": "1724090",
+   "page": "/il/maine-township-hsd-207-1724090/",
+   "url": "/api/v1/il/1724090.json"
+  },
+  {
+   "district": "Malden CCSD 84",
+   "nces_leaid": "1724120",
+   "page": "/il/malden-ccsd-84-1724120/",
+   "url": "/api/v1/il/1724120.json"
+  },
+  {
+   "district": "Manhattan SD 114",
+   "nces_leaid": "1724270",
+   "page": "/il/manhattan-sd-114-1724270/",
+   "url": "/api/v1/il/1724270.json"
+  },
+  {
+   "district": "Mannheim SD 83",
+   "nces_leaid": "1724330",
+   "page": "/il/mannheim-sd-83-1724330/",
+   "url": "/api/v1/il/1724330.json"
+  },
+  {
+   "district": "Manteno CUSD 5",
+   "nces_leaid": "1724390",
+   "page": "/il/manteno-cusd-5-1724390/",
+   "url": "/api/v1/il/1724390.json"
+  },
+  {
+   "district": "Northbrook/Glenview SD 30",
+   "nces_leaid": "1724420",
+   "page": "/il/northbrook-glenview-sd-30-1724420/",
+   "url": "/api/v1/il/1724420.json"
+  },
+  {
+   "district": "Kaneland CUSD 302",
+   "nces_leaid": "1724480",
+   "page": "/il/kaneland-cusd-302-1724480/",
+   "url": "/api/v1/il/1724480.json"
+  },
+  {
+   "district": "Marengo CHSD 154",
+   "nces_leaid": "1724570",
+   "page": "/il/marengo-chsd-154-1724570/",
+   "url": "/api/v1/il/1724570.json"
+  },
+  {
+   "district": "Marion CUSD 2",
+   "nces_leaid": "1724600",
+   "page": "/il/marion-cusd-2-1724600/",
+   "url": "/api/v1/il/1724600.json"
+  },
+  {
+   "district": "Marissa CUSD 40",
+   "nces_leaid": "1724650",
+   "page": "/il/marissa-cusd-40-1724650/",
+   "url": "/api/v1/il/1724650.json"
+  },
+  {
+   "district": "Prairie-Hills ESD 144",
+   "nces_leaid": "1724720",
+   "page": "/il/prairie-hills-esd-144-1724720/",
+   "url": "/api/v1/il/1724720.json"
+  },
+  {
+   "district": "Maroa Forsyth CUSD 2",
+   "nces_leaid": "1724750",
+   "page": "/il/maroa-forsyth-cusd-2-1724750/",
+   "url": "/api/v1/il/1724750.json"
+  },
+  {
+   "district": "Marquardt SD 15",
+   "nces_leaid": "1724780",
+   "page": "/il/marquardt-sd-15-1724780/",
+   "url": "/api/v1/il/1724780.json"
+  },
+  {
+   "district": "Marshall CUSD 2C",
+   "nces_leaid": "1724870",
+   "page": "/il/marshall-cusd-2c-1724870/",
+   "url": "/api/v1/il/1724870.json"
+  },
+  {
+   "district": "Martinsville CUSD 3C",
+   "nces_leaid": "1724900",
+   "page": "/il/martinsville-cusd-3c-1724900/",
+   "url": "/api/v1/il/1724900.json"
+  },
+  {
+   "district": "Mascoutah CUD 19",
+   "nces_leaid": "1724940",
+   "page": "/il/mascoutah-cud-19-1724940/",
+   "url": "/api/v1/il/1724940.json"
+  },
+  {
+   "district": "Massac UD 1",
+   "nces_leaid": "1725000",
+   "page": "/il/massac-ud-1-1725000/",
+   "url": "/api/v1/il/1725000.json"
+  },
+  {
+   "district": "Matteson ESD 162",
+   "nces_leaid": "1725020",
+   "page": "/il/matteson-esd-162-1725020/",
+   "url": "/api/v1/il/1725020.json"
+  },
+  {
+   "district": "Mattoon CUSD 2",
+   "nces_leaid": "1725050",
+   "page": "/il/mattoon-cusd-2-1725050/",
+   "url": "/api/v1/il/1725050.json"
+  },
+  {
+   "district": "Maywood-Melrose Park-Broadview 89",
+   "nces_leaid": "1725110",
+   "page": "/il/maywood-melrose-park-broadview-89-1725110/",
+   "url": "/api/v1/il/1725110.json"
+  },
+  {
+   "district": "Mazon-Verona-Kinsman ESD 2C",
+   "nces_leaid": "1725190",
+   "page": "/il/mazon-verona-kinsman-esd-2c-1725190/",
+   "url": "/api/v1/il/1725190.json"
+  },
+  {
+   "district": "McClellan CCSD 12",
+   "nces_leaid": "1725260",
+   "page": "/il/mcclellan-ccsd-12-1725260/",
+   "url": "/api/v1/il/1725260.json"
+  },
+  {
+   "district": "McHenry CCSD 15",
+   "nces_leaid": "1725290",
+   "page": "/il/mchenry-ccsd-15-1725290/",
+   "url": "/api/v1/il/1725290.json"
+  },
+  {
+   "district": "McHenry CHSD 156",
+   "nces_leaid": "1725320",
+   "page": "/il/mchenry-chsd-156-1725320/",
+   "url": "/api/v1/il/1725320.json"
+  },
+  {
+   "district": "Medinah SD 11",
+   "nces_leaid": "1725500",
+   "page": "/il/medinah-sd-11-1725500/",
+   "url": "/api/v1/il/1725500.json"
+  },
+  {
+   "district": "CUSD 4",
+   "nces_leaid": "1725590",
+   "page": "/il/cusd-4-1725590/",
+   "url": "/api/v1/il/1725590.json"
+  },
+  {
+   "district": "Mendota CCSD 289",
+   "nces_leaid": "1725620",
+   "page": "/il/mendota-ccsd-289-1725620/",
+   "url": "/api/v1/il/1725620.json"
+  },
+  {
+   "district": "Mendota Twp HSD 280",
+   "nces_leaid": "1725650",
+   "page": "/il/mendota-twp-hsd-280-1725650/",
+   "url": "/api/v1/il/1725650.json"
+  },
+  {
+   "district": "Meredosia-Chambersburg CUSD 11",
+   "nces_leaid": "1725680",
+   "page": "/il/meredosia-chambersburg-cusd-11-1725680/",
+   "url": "/api/v1/il/1725680.json"
+  },
+  {
+   "district": "Meridian CUSD 223",
+   "nces_leaid": "1725690",
+   "page": "/il/meridian-cusd-223-1725690/",
+   "url": "/api/v1/il/1725690.json"
+  },
+  {
+   "district": "Metamora CCSD 1",
+   "nces_leaid": "1725740",
+   "page": "/il/metamora-ccsd-1-1725740/",
+   "url": "/api/v1/il/1725740.json"
+  },
+  {
+   "district": "County of Woodford School",
+   "nces_leaid": "1725770",
+   "page": "/il/county-of-woodford-school-1725770/",
+   "url": "/api/v1/il/1725770.json"
+  },
+  {
+   "district": "Midlothian SD 143",
+   "nces_leaid": "1725920",
+   "page": "/il/midlothian-sd-143-1725920/",
+   "url": "/api/v1/il/1725920.json"
+  },
+  {
+   "district": "Milford CCSD 280",
+   "nces_leaid": "1725950",
+   "page": "/il/milford-ccsd-280-1725950/",
+   "url": "/api/v1/il/1725950.json"
+  },
+  {
+   "district": "Milford Twp HSD 233",
+   "nces_leaid": "1725980",
+   "page": "/il/milford-twp-hsd-233-1725980/",
+   "url": "/api/v1/il/1725980.json"
+  },
+  {
+   "district": "Millburn CCSD 24",
+   "nces_leaid": "1726100",
+   "page": "/il/millburn-ccsd-24-1726100/",
+   "url": "/api/v1/il/1726100.json"
+  },
+  {
+   "district": "Fairfield Comm H S Dist 225",
+   "nces_leaid": "1726180",
+   "page": "/il/fairfield-comm-h-s-dist-225-1726180/",
+   "url": "/api/v1/il/1726180.json"
+  },
+  {
+   "district": "Millstadt CCSD 160",
+   "nces_leaid": "1726190",
+   "page": "/il/millstadt-ccsd-160-1726190/",
+   "url": "/api/v1/il/1726190.json"
+  },
+  {
+   "district": "Miller Twp CCSD 210",
+   "nces_leaid": "1726250",
+   "page": "/il/miller-twp-ccsd-210-1726250/",
+   "url": "/api/v1/il/1726250.json"
+  },
+  {
+   "district": "Minooka CCSD 201",
+   "nces_leaid": "1726310",
+   "page": "/il/minooka-ccsd-201-1726310/",
+   "url": "/api/v1/il/1726310.json"
+  },
+  {
+   "district": "Minooka CHSD 111",
+   "nces_leaid": "1726340",
+   "page": "/il/minooka-chsd-111-1726340/",
+   "url": "/api/v1/il/1726340.json"
+  },
+  {
+   "district": "Mokena SD 159",
+   "nces_leaid": "1726370",
+   "page": "/il/mokena-sd-159-1726370/",
+   "url": "/api/v1/il/1726370.json"
+  },
+  {
+   "district": "Moline-Coal Valley CUSD 40",
+   "nces_leaid": "1726400",
+   "page": "/il/moline-coal-valley-cusd-40-1726400/",
+   "url": "/api/v1/il/1726400.json"
+  },
+  {
+   "district": "Momence CUSD 1",
+   "nces_leaid": "1726430",
+   "page": "/il/momence-cusd-1-1726430/",
+   "url": "/api/v1/il/1726430.json"
+  },
+  {
+   "district": "Monroe SD 70",
+   "nces_leaid": "1726490",
+   "page": "/il/monroe-sd-70-1726490/",
+   "url": "/api/v1/il/1726490.json"
+  },
+  {
+   "district": "Monticello CUSD 25",
+   "nces_leaid": "1726550",
+   "page": "/il/monticello-cusd-25-1726550/",
+   "url": "/api/v1/il/1726550.json"
+  },
+  {
+   "district": "Montmorency CCSD 145",
+   "nces_leaid": "1726590",
+   "page": "/il/montmorency-ccsd-145-1726590/",
+   "url": "/api/v1/il/1726590.json"
+  },
+  {
+   "district": "Morris SD 54",
+   "nces_leaid": "1726610",
+   "page": "/il/morris-sd-54-1726610/",
+   "url": "/api/v1/il/1726610.json"
+  },
+  {
+   "district": "Morris CHSD 101",
+   "nces_leaid": "1726640",
+   "page": "/il/morris-chsd-101-1726640/",
+   "url": "/api/v1/il/1726640.json"
+  },
+  {
+   "district": "Morrison CUSD 6",
+   "nces_leaid": "1726710",
+   "page": "/il/morrison-cusd-6-1726710/",
+   "url": "/api/v1/il/1726710.json"
+  },
+  {
+   "district": "Morrisonville CUSD 1",
+   "nces_leaid": "1726760",
+   "page": "/il/morrisonville-cusd-1-1726760/",
+   "url": "/api/v1/il/1726760.json"
+  },
+  {
+   "district": "Morton CUSD 709",
+   "nces_leaid": "1726800",
+   "page": "/il/morton-cusd-709-1726800/",
+   "url": "/api/v1/il/1726800.json"
+  },
+  {
+   "district": "Golf ESD 67",
+   "nces_leaid": "1726820",
+   "page": "/il/golf-esd-67-1726820/",
+   "url": "/api/v1/il/1726820.json"
+  },
+  {
+   "district": "Morton Grove SD 70",
+   "nces_leaid": "1726850",
+   "page": "/il/morton-grove-sd-70-1726850/",
+   "url": "/api/v1/il/1726850.json"
+  },
+  {
+   "district": "J S Morton HSD 201",
+   "nces_leaid": "1726880",
+   "page": "/il/j-s-morton-hsd-201-1726880/",
+   "url": "/api/v1/il/1726880.json"
+  },
+  {
+   "district": "Meridian CUSD 101",
+   "nces_leaid": "1726970",
+   "page": "/il/meridian-cusd-101-1726970/",
+   "url": "/api/v1/il/1726970.json"
+  },
+  {
+   "district": "Mount Olive CUSD 5",
+   "nces_leaid": "1727180",
+   "page": "/il/mount-olive-cusd-5-1727180/",
+   "url": "/api/v1/il/1727180.json"
+  },
+  {
+   "district": "Mount Prospect SD 57",
+   "nces_leaid": "1727210",
+   "page": "/il/mount-prospect-sd-57-1727210/",
+   "url": "/api/v1/il/1727210.json"
+  },
+  {
+   "district": "Mt Pulaski CUSD 23",
+   "nces_leaid": "1727290",
+   "page": "/il/mt-pulaski-cusd-23-1727290/",
+   "url": "/api/v1/il/1727290.json"
+  },
+  {
+   "district": "Brown County CUSD 1",
+   "nces_leaid": "1727300",
+   "page": "/il/brown-county-cusd-1-1727300/",
+   "url": "/api/v1/il/1727300.json"
+  },
+  {
+   "district": "Mount Vernon SD 80",
+   "nces_leaid": "1727340",
+   "page": "/il/mount-vernon-sd-80-1727340/",
+   "url": "/api/v1/il/1727340.json"
+  },
+  {
+   "district": "Mt Vernon Twp HSD 201",
+   "nces_leaid": "1727360",
+   "page": "/il/mt-vernon-twp-hsd-201-1727360/",
+   "url": "/api/v1/il/1727360.json"
+  },
+  {
+   "district": "Mt Zion CUSD 3",
+   "nces_leaid": "1727390",
+   "page": "/il/mt-zion-cusd-3-1727390/",
+   "url": "/api/v1/il/1727390.json"
+  },
+  {
+   "district": "Mulberry Grove CUSD 1",
+   "nces_leaid": "1727450",
+   "page": "/il/mulberry-grove-cusd-1-1727450/",
+   "url": "/api/v1/il/1727450.json"
+  },
+  {
+   "district": "Mundelein ESD 75",
+   "nces_leaid": "1727540",
+   "page": "/il/mundelein-esd-75-1727540/",
+   "url": "/api/v1/il/1727540.json"
+  },
+  {
+   "district": "Mundelein Cons HSD 120",
+   "nces_leaid": "1727570",
+   "page": "/il/mundelein-cons-hsd-120-1727570/",
+   "url": "/api/v1/il/1727570.json"
+  },
+  {
+   "district": "Murphysboro CUSD 186",
+   "nces_leaid": "1727610",
+   "page": "/il/murphysboro-cusd-186-1727610/",
+   "url": "/api/v1/il/1727610.json"
+  },
+  {
+   "district": "Naperville CUSD 203",
+   "nces_leaid": "1727710",
+   "page": "/il/naperville-cusd-203-1727710/",
+   "url": "/api/v1/il/1727710.json"
+  },
+  {
+   "district": "Nashville CCSD 49",
+   "nces_leaid": "1727720",
+   "page": "/il/nashville-ccsd-49-1727720/",
+   "url": "/api/v1/il/1727720.json"
+  },
+  {
+   "district": "Nashville CHSD 99",
+   "nces_leaid": "1727740",
+   "page": "/il/nashville-chsd-99-1727740/",
+   "url": "/api/v1/il/1727740.json"
+  },
+  {
+   "district": "Nauvoo-Colusa CUSD 325",
+   "nces_leaid": "1727780",
+   "page": "/il/nauvoo-colusa-cusd-325-1727780/",
+   "url": "/api/v1/il/1727780.json"
+  },
+  {
+   "district": "Nelson Public SD No 8",
+   "nces_leaid": "1727810",
+   "page": "/il/nelson-public-sd-no-8-1727810/",
+   "url": "/api/v1/il/1727810.json"
+  },
+  {
+   "district": "Neoga CUSD 3",
+   "nces_leaid": "1727840",
+   "page": "/il/neoga-cusd-3-1727840/",
+   "url": "/api/v1/il/1727840.json"
+  },
+  {
+   "district": "Nettle Creek CCSD 24C",
+   "nces_leaid": "1727930",
+   "page": "/il/nettle-creek-ccsd-24c-1727930/",
+   "url": "/api/v1/il/1727930.json"
+  },
+  {
+   "district": "New Athens CUSD 60",
+   "nces_leaid": "1727960",
+   "page": "/il/new-athens-cusd-60-1727960/",
+   "url": "/api/v1/il/1727960.json"
+  },
+  {
+   "district": "New Berlin CUSD 16",
+   "nces_leaid": "1727990",
+   "page": "/il/new-berlin-cusd-16-1727990/",
+   "url": "/api/v1/il/1727990.json"
+  },
+  {
+   "district": "New Hope CCSD 6",
+   "nces_leaid": "1728110",
+   "page": "/il/new-hope-ccsd-6-1728110/",
+   "url": "/api/v1/il/1728110.json"
+  },
+  {
+   "district": "New Lenox SD 122",
+   "nces_leaid": "1728140",
+   "page": "/il/new-lenox-sd-122-1728140/",
+   "url": "/api/v1/il/1728140.json"
+  },
+  {
+   "district": "New Simpson Hill SD 32",
+   "nces_leaid": "1728160",
+   "page": "/il/new-simpson-hill-sd-32-1728160/",
+   "url": "/api/v1/il/1728160.json"
+  },
+  {
+   "district": "New Trier Twp HSD 203",
+   "nces_leaid": "1728200",
+   "page": "/il/new-trier-twp-hsd-203-1728200/",
+   "url": "/api/v1/il/1728200.json"
+  },
+  {
+   "district": "Newark CHSD 18",
+   "nces_leaid": "1728260",
+   "page": "/il/newark-chsd-18-1728260/",
+   "url": "/api/v1/il/1728260.json"
+  },
+  {
+   "district": "Newark CCSD 66",
+   "nces_leaid": "1728270",
+   "page": "/il/newark-ccsd-66-1728270/",
+   "url": "/api/v1/il/1728270.json"
+  },
+  {
+   "district": "Niles ESD 71",
+   "nces_leaid": "1728500",
+   "page": "/il/niles-esd-71-1728500/",
+   "url": "/api/v1/il/1728500.json"
+  },
+  {
+   "district": "Niles Twp HSD 219",
+   "nces_leaid": "1728530",
+   "page": "/il/niles-twp-hsd-219-1728530/",
+   "url": "/api/v1/il/1728530.json"
+  },
+  {
+   "district": "Nokomis CUSD 22",
+   "nces_leaid": "1728560",
+   "page": "/il/nokomis-cusd-22-1728560/",
+   "url": "/api/v1/il/1728560.json"
+  },
+  {
+   "district": "McLean County USD 5",
+   "nces_leaid": "1728620",
+   "page": "/il/mclean-county-usd-5-1728620/",
+   "url": "/api/v1/il/1728620.json"
+  },
+  {
+   "district": "Norridge SD 80",
+   "nces_leaid": "1728650",
+   "page": "/il/norridge-sd-80-1728650/",
+   "url": "/api/v1/il/1728650.json"
+  },
+  {
+   "district": "North Boone CUSD 200",
+   "nces_leaid": "1728700",
+   "page": "/il/north-boone-cusd-200-1728700/",
+   "url": "/api/v1/il/1728700.json"
+  },
+  {
+   "district": "North Clay CUSD 25",
+   "nces_leaid": "1728810",
+   "page": "/il/north-clay-cusd-25-1728810/",
+   "url": "/api/v1/il/1728810.json"
+  },
+  {
+   "district": "North Palos SD 117",
+   "nces_leaid": "1728890",
+   "page": "/il/north-palos-sd-117-1728890/",
+   "url": "/api/v1/il/1728890.json"
+  },
+  {
+   "district": "N Pekin & Marquette Hght SD 102",
+   "nces_leaid": "1728920",
+   "page": "/il/n-pekin-marquette-hght-sd-102-1728920/",
+   "url": "/api/v1/il/1728920.json"
+  },
+  {
+   "district": "Northbrook SD 28",
+   "nces_leaid": "1728980",
+   "page": "/il/northbrook-sd-28-1728980/",
+   "url": "/api/v1/il/1728980.json"
+  },
+  {
+   "district": "Glenbrook HSD 225",
+   "nces_leaid": "1729010",
+   "page": "/il/glenbrook-hsd-225-1729010/",
+   "url": "/api/v1/il/1729010.json"
+  },
+  {
+   "district": "Northwestern Illinois Assn",
+   "nces_leaid": "1729020",
+   "page": "/il/northwestern-illinois-assn-1729020/",
+   "url": "/api/v1/il/1729020.json"
+  },
+  {
+   "district": "Norwood ESD 63",
+   "nces_leaid": "1729040",
+   "page": "/il/norwood-esd-63-1729040/",
+   "url": "/api/v1/il/1729040.json"
+  },
+  {
+   "district": "Oak Grove SD 68 Bartonville",
+   "nces_leaid": "1729100",
+   "page": "/il/oak-grove-sd-68-bartonville-1729100/",
+   "url": "/api/v1/il/1729100.json"
+  },
+  {
+   "district": "Oak Grove SD 68 Green Oaks",
+   "nces_leaid": "1729130",
+   "page": "/il/oak-grove-sd-68-green-oaks-1729130/",
+   "url": "/api/v1/il/1729130.json"
+  },
+  {
+   "district": "Oak Lawn-Hometown SD 123",
+   "nces_leaid": "1729190",
+   "page": "/il/oak-lawn-hometown-sd-123-1729190/",
+   "url": "/api/v1/il/1729190.json"
+  },
+  {
+   "district": "Oak Lawn CHSD 229",
+   "nces_leaid": "1729220",
+   "page": "/il/oak-lawn-chsd-229-1729220/",
+   "url": "/api/v1/il/1729220.json"
+  },
+  {
+   "district": "Oak Park ESD 97",
+   "nces_leaid": "1729250",
+   "page": "/il/oak-park-esd-97-1729250/",
+   "url": "/api/v1/il/1729250.json"
+  },
+  {
+   "district": "Oak Park - River Forest SD 200",
+   "nces_leaid": "1729280",
+   "page": "/il/oak-park-river-forest-sd-200-1729280/",
+   "url": "/api/v1/il/1729280.json"
+  },
+  {
+   "district": "Oakdale CCSD 1",
+   "nces_leaid": "1729310",
+   "page": "/il/oakdale-ccsd-1-1729310/",
+   "url": "/api/v1/il/1729310.json"
+  },
+  {
+   "district": "Oakland CUSD 5",
+   "nces_leaid": "1729340",
+   "page": "/il/oakland-cusd-5-1729340/",
+   "url": "/api/v1/il/1729340.json"
+  },
+  {
+   "district": "Oblong CUSD 4",
+   "nces_leaid": "1729420",
+   "page": "/il/oblong-cusd-4-1729420/",
+   "url": "/api/v1/il/1729420.json"
+  },
+  {
+   "district": "Odell CCSD 435",
+   "nces_leaid": "1729520",
+   "page": "/il/odell-ccsd-435-1729520/",
+   "url": "/api/v1/il/1729520.json"
+  },
+  {
+   "district": "Oglesby ESD 125",
+   "nces_leaid": "1729670",
+   "page": "/il/oglesby-esd-125-1729670/",
+   "url": "/api/v1/il/1729670.json"
+  },
+  {
+   "district": "Ohio CCSD 17",
+   "nces_leaid": "1729700",
+   "page": "/il/ohio-ccsd-17-1729700/",
+   "url": "/api/v1/il/1729700.json"
+  },
+  {
+   "district": "Ohio CHSD 505",
+   "nces_leaid": "1729730",
+   "page": "/il/ohio-chsd-505-1729730/",
+   "url": "/api/v1/il/1729730.json"
+  },
+  {
+   "district": "O Fallon CCSD 90",
+   "nces_leaid": "1729760",
+   "page": "/il/o-fallon-ccsd-90-1729760/",
+   "url": "/api/v1/il/1729760.json"
+  },
+  {
+   "district": "O Fallon Twp HSD 203",
+   "nces_leaid": "1729790",
+   "page": "/il/o-fallon-twp-hsd-203-1729790/",
+   "url": "/api/v1/il/1729790.json"
+  },
+  {
+   "district": "Olympia CUSD 16",
+   "nces_leaid": "1729890",
+   "page": "/il/olympia-cusd-16-1729890/",
+   "url": "/api/v1/il/1729890.json"
+  },
+  {
+   "district": "R O W V A CUSD 208",
+   "nces_leaid": "1729940",
+   "page": "/il/r-o-w-v-a-cusd-208-1729940/",
+   "url": "/api/v1/il/1729940.json"
+  },
+  {
+   "district": "Orangeville CUSD 203",
+   "nces_leaid": "1730060",
+   "page": "/il/orangeville-cusd-203-1730060/",
+   "url": "/api/v1/il/1730060.json"
+  },
+  {
+   "district": "Oregon CUSD 220",
+   "nces_leaid": "1730160",
+   "page": "/il/oregon-cusd-220-1730160/",
+   "url": "/api/v1/il/1730160.json"
+  },
+  {
+   "district": "Orion CUSD 223",
+   "nces_leaid": "1730200",
+   "page": "/il/orion-cusd-223-1730200/",
+   "url": "/api/v1/il/1730200.json"
+  },
+  {
+   "district": "Orland SD 135",
+   "nces_leaid": "1730220",
+   "page": "/il/orland-sd-135-1730220/",
+   "url": "/api/v1/il/1730220.json"
+  },
+  {
+   "district": "CUSD 308",
+   "nces_leaid": "1730270",
+   "page": "/il/cusd-308-1730270/",
+   "url": "/api/v1/il/1730270.json"
+  },
+  {
+   "district": "Ottawa ESD 141",
+   "nces_leaid": "1730300",
+   "page": "/il/ottawa-esd-141-1730300/",
+   "url": "/api/v1/il/1730300.json"
+  },
+  {
+   "district": "Ottawa Twp HSD 140",
+   "nces_leaid": "1730330",
+   "page": "/il/ottawa-twp-hsd-140-1730330/",
+   "url": "/api/v1/il/1730330.json"
+  },
+  {
+   "district": "Palatine CCSD 15",
+   "nces_leaid": "1730420",
+   "page": "/il/palatine-ccsd-15-1730420/",
+   "url": "/api/v1/il/1730420.json"
+  },
+  {
+   "district": "Township HSD 211",
+   "nces_leaid": "1730450",
+   "page": "/il/township-hsd-211-1730450/",
+   "url": "/api/v1/il/1730450.json"
+  },
+  {
+   "district": "Palestine CUSD 3",
+   "nces_leaid": "1730480",
+   "page": "/il/palestine-cusd-3-1730480/",
+   "url": "/api/v1/il/1730480.json"
+  },
+  {
+   "district": "CCSD 180",
+   "nces_leaid": "1730510",
+   "page": "/il/ccsd-180-1730510/",
+   "url": "/api/v1/il/1730510.json"
+  },
+  {
+   "district": "Northwestern CUSD 2",
+   "nces_leaid": "1730540",
+   "page": "/il/northwestern-cusd-2-1730540/",
+   "url": "/api/v1/il/1730540.json"
+  },
+  {
+   "district": "Palos Heights SD 128",
+   "nces_leaid": "1730570",
+   "page": "/il/palos-heights-sd-128-1730570/",
+   "url": "/api/v1/il/1730570.json"
+  },
+  {
+   "district": "Palos CCSD 118",
+   "nces_leaid": "1730600",
+   "page": "/il/palos-ccsd-118-1730600/",
+   "url": "/api/v1/il/1730600.json"
+  },
+  {
+   "district": "Pana CUSD 8",
+   "nces_leaid": "1730630",
+   "page": "/il/pana-cusd-8-1730630/",
+   "url": "/api/v1/il/1730630.json"
+  },
+  {
+   "district": "Panhandle CUSD 2",
+   "nces_leaid": "1730660",
+   "page": "/il/panhandle-cusd-2-1730660/",
+   "url": "/api/v1/il/1730660.json"
+  },
+  {
+   "district": "Paris-Union SD 95",
+   "nces_leaid": "1730750",
+   "page": "/il/paris-union-sd-95-1730750/",
+   "url": "/api/v1/il/1730750.json"
+  },
+  {
+   "district": "Paris CUSD 4",
+   "nces_leaid": "1730780",
+   "page": "/il/paris-cusd-4-1730780/",
+   "url": "/api/v1/il/1730780.json"
+  },
+  {
+   "district": "Park Forest SD 163",
+   "nces_leaid": "1730810",
+   "page": "/il/park-forest-sd-163-1730810/",
+   "url": "/api/v1/il/1730810.json"
+  },
+  {
+   "district": "Park Ridge CCSD 64",
+   "nces_leaid": "1730840",
+   "page": "/il/park-ridge-ccsd-64-1730840/",
+   "url": "/api/v1/il/1730840.json"
+  },
+  {
+   "district": "Patoka CUSD 100",
+   "nces_leaid": "1730870",
+   "page": "/il/patoka-cusd-100-1730870/",
+   "url": "/api/v1/il/1730870.json"
+  },
+  {
+   "district": "Gen George Patton SD 133",
+   "nces_leaid": "1730900",
+   "page": "/il/gen-george-patton-sd-133-1730900/",
+   "url": "/api/v1/il/1730900.json"
+  },
+  {
+   "district": "Pawnee CUSD 11",
+   "nces_leaid": "1730930",
+   "page": "/il/pawnee-cusd-11-1730930/",
+   "url": "/api/v1/il/1730930.json"
+  },
+  {
+   "district": "Payson CUSD 1",
+   "nces_leaid": "1730990",
+   "page": "/il/payson-cusd-1-1730990/",
+   "url": "/api/v1/il/1730990.json"
+  },
+  {
+   "district": "Pearl City CUSD 200",
+   "nces_leaid": "1731020",
+   "page": "/il/pearl-city-cusd-200-1731020/",
+   "url": "/api/v1/il/1731020.json"
+  },
+  {
+   "district": "Pecatonica CUSD 321",
+   "nces_leaid": "1731050",
+   "page": "/il/pecatonica-cusd-321-1731050/",
+   "url": "/api/v1/il/1731050.json"
+  },
+  {
+   "district": "Pekin PSD 108",
+   "nces_leaid": "1731080",
+   "page": "/il/pekin-psd-108-1731080/",
+   "url": "/api/v1/il/1731080.json"
+  },
+  {
+   "district": "Pekin CSD 303",
+   "nces_leaid": "1731110",
+   "page": "/il/pekin-csd-303-1731110/",
+   "url": "/api/v1/il/1731110.json"
+  },
+  {
+   "district": "Pembroke CCSD 259",
+   "nces_leaid": "1731140",
+   "page": "/il/pembroke-ccsd-259-1731140/",
+   "url": "/api/v1/il/1731140.json"
+  },
+  {
+   "district": "Pennoyer SD 79",
+   "nces_leaid": "1731200",
+   "page": "/il/pennoyer-sd-79-1731200/",
+   "url": "/api/v1/il/1731200.json"
+  },
+  {
+   "district": "Peoria SD 150",
+   "nces_leaid": "1731230",
+   "page": "/il/peoria-sd-150-1731230/",
+   "url": "/api/v1/il/1731230.json"
+  },
+  {
+   "district": "Peoria Heights CUSD 325",
+   "nces_leaid": "1731270",
+   "page": "/il/peoria-heights-cusd-325-1731270/",
+   "url": "/api/v1/il/1731270.json"
+  },
+  {
+   "district": "Peotone CUSD 207U",
+   "nces_leaid": "1731290",
+   "page": "/il/peotone-cusd-207u-1731290/",
+   "url": "/api/v1/il/1731290.json"
+  },
+  {
+   "district": "Perandoe Spec Educ District",
+   "nces_leaid": "1731310",
+   "page": "/il/perandoe-spec-educ-district-1731310/",
+   "url": "/api/v1/il/1731310.json"
+  },
+  {
+   "district": "Peru ESD 124",
+   "nces_leaid": "1731380",
+   "page": "/il/peru-esd-124-1731380/",
+   "url": "/api/v1/il/1731380.json"
+  },
+  {
+   "district": "Porta CUSD 202",
+   "nces_leaid": "1731410",
+   "page": "/il/porta-cusd-202-1731410/",
+   "url": "/api/v1/il/1731410.json"
+  },
+  {
+   "district": "Southwestern CUSD 9",
+   "nces_leaid": "1731500",
+   "page": "/il/southwestern-cusd-9-1731500/",
+   "url": "/api/v1/il/1731500.json"
+  },
+  {
+   "district": "CCSD 204",
+   "nces_leaid": "1731560",
+   "page": "/il/ccsd-204-1731560/",
+   "url": "/api/v1/il/1731560.json"
+  },
+  {
+   "district": "Pinckneyville CHSD 101",
+   "nces_leaid": "1731620",
+   "page": "/il/pinckneyville-chsd-101-1731620/",
+   "url": "/api/v1/il/1731620.json"
+  },
+  {
+   "district": "Pikeland CUSD 10",
+   "nces_leaid": "1731710",
+   "page": "/il/pikeland-cusd-10-1731710/",
+   "url": "/api/v1/il/1731710.json"
+  },
+  {
+   "district": "Plainfield SD 202",
+   "nces_leaid": "1731740",
+   "page": "/il/plainfield-sd-202-1731740/",
+   "url": "/api/v1/il/1731740.json"
+  },
+  {
+   "district": "Plano CUSD 88",
+   "nces_leaid": "1731770",
+   "page": "/il/plano-cusd-88-1731770/",
+   "url": "/api/v1/il/1731770.json"
+  },
+  {
+   "district": "Pleasant Hill SD 69",
+   "nces_leaid": "1731860",
+   "page": "/il/pleasant-hill-sd-69-1731860/",
+   "url": "/api/v1/il/1731860.json"
+  },
+  {
+   "district": "Pleasant Hill CUSD 3",
+   "nces_leaid": "1731890",
+   "page": "/il/pleasant-hill-cusd-3-1731890/",
+   "url": "/api/v1/il/1731890.json"
+  },
+  {
+   "district": "Pleasant Plains CUSD 8",
+   "nces_leaid": "1731920",
+   "page": "/il/pleasant-plains-cusd-8-1731920/",
+   "url": "/api/v1/il/1731920.json"
+  },
+  {
+   "district": "Pleasant Valley SD 62",
+   "nces_leaid": "1731950",
+   "page": "/il/pleasant-valley-sd-62-1731950/",
+   "url": "/api/v1/il/1731950.json"
+  },
+  {
+   "district": "Pleasantdale SD 107",
+   "nces_leaid": "1732040",
+   "page": "/il/pleasantdale-sd-107-1732040/",
+   "url": "/api/v1/il/1732040.json"
+  },
+  {
+   "district": "Potomac CUSD 10",
+   "nces_leaid": "1732090",
+   "page": "/il/potomac-cusd-10-1732090/",
+   "url": "/api/v1/il/1732090.json"
+  },
+  {
+   "district": "Polo CUSD 222",
+   "nces_leaid": "1732100",
+   "page": "/il/polo-cusd-222-1732100/",
+   "url": "/api/v1/il/1732100.json"
+  },
+  {
+   "district": "Pontiac CCSD 429",
+   "nces_leaid": "1732160",
+   "page": "/il/pontiac-ccsd-429-1732160/",
+   "url": "/api/v1/il/1732160.json"
+  },
+  {
+   "district": "Pontiac-W Holliday SD 105",
+   "nces_leaid": "1732190",
+   "page": "/il/pontiac-w-holliday-sd-105-1732190/",
+   "url": "/api/v1/il/1732190.json"
+  },
+  {
+   "district": "Pontiac Twp HSD 90",
+   "nces_leaid": "1732220",
+   "page": "/il/pontiac-twp-hsd-90-1732220/",
+   "url": "/api/v1/il/1732220.json"
+  },
+  {
+   "district": "Pope Co CUD 1",
+   "nces_leaid": "1732280",
+   "page": "/il/pope-co-cud-1-1732280/",
+   "url": "/api/v1/il/1732280.json"
+  },
+  {
+   "district": "Posen-Robbins ESD 143-5",
+   "nces_leaid": "1732370",
+   "page": "/il/posen-robbins-esd-143-5-1732370/",
+   "url": "/api/v1/il/1732370.json"
+  },
+  {
+   "district": "Prairie Du Rocher CCSD 134",
+   "nces_leaid": "1732490",
+   "page": "/il/prairie-du-rocher-ccsd-134-1732490/",
+   "url": "/api/v1/il/1732490.json"
+  },
+  {
+   "district": "Prairie Grove CSD 46",
+   "nces_leaid": "1732520",
+   "page": "/il/prairie-grove-csd-46-1732520/",
+   "url": "/api/v1/il/1732520.json"
+  },
+  {
+   "district": "Prairie Hill CCSD 133",
+   "nces_leaid": "1732550",
+   "page": "/il/prairie-hill-ccsd-133-1732550/",
+   "url": "/api/v1/il/1732550.json"
+  },
+  {
+   "district": "Adlai E Stevenson HSD 125",
+   "nces_leaid": "1732580",
+   "page": "/il/adlai-e-stevenson-hsd-125-1732580/",
+   "url": "/api/v1/il/1732580.json"
+  },
+  {
+   "district": "Princeton ESD 115",
+   "nces_leaid": "1732670",
+   "page": "/il/princeton-esd-115-1732670/",
+   "url": "/api/v1/il/1732670.json"
+  },
+  {
+   "district": "Princeton HSD 500",
+   "nces_leaid": "1732700",
+   "page": "/il/princeton-hsd-500-1732700/",
+   "url": "/api/v1/il/1732700.json"
+  },
+  {
+   "district": "Princeville CUSD 326",
+   "nces_leaid": "1732770",
+   "page": "/il/princeville-cusd-326-1732770/",
+   "url": "/api/v1/il/1732770.json"
+  },
+  {
+   "district": "Prophetstown-Lyndon-Tampico CUSD3",
+   "nces_leaid": "1732830",
+   "page": "/il/prophetstown-lyndon-tampico-cusd3-1732830/",
+   "url": "/api/v1/il/1732830.json"
+  },
+  {
+   "district": "Prospect Heights SD 23",
+   "nces_leaid": "1732850",
+   "page": "/il/prospect-heights-sd-23-1732850/",
+   "url": "/api/v1/il/1732850.json"
+  },
+  {
+   "district": "Proviso Twp HSD 209",
+   "nces_leaid": "1732910",
+   "page": "/il/proviso-twp-hsd-209-1732910/",
+   "url": "/api/v1/il/1732910.json"
+  },
+  {
+   "district": "Putnam County CUSD 535",
+   "nces_leaid": "1732960",
+   "page": "/il/putnam-county-cusd-535-1732960/",
+   "url": "/api/v1/il/1732960.json"
+  },
+  {
+   "district": "Queen Bee SD 16",
+   "nces_leaid": "1732970",
+   "page": "/il/queen-bee-sd-16-1732970/",
+   "url": "/api/v1/il/1732970.json"
+  },
+  {
+   "district": "Quincy SD 172",
+   "nces_leaid": "1733000",
+   "page": "/il/quincy-sd-172-1733000/",
+   "url": "/api/v1/il/1733000.json"
+  },
+  {
+   "district": "Raccoon Cons SD 1",
+   "nces_leaid": "1733030",
+   "page": "/il/raccoon-cons-sd-1-1733030/",
+   "url": "/api/v1/il/1733030.json"
+  },
+  {
+   "district": "Ramsey CUSD 204",
+   "nces_leaid": "1733090",
+   "page": "/il/ramsey-cusd-204-1733090/",
+   "url": "/api/v1/il/1733090.json"
+  },
+  {
+   "district": "Rankin CSD 98",
+   "nces_leaid": "1733120",
+   "page": "/il/rankin-csd-98-1733120/",
+   "url": "/api/v1/il/1733120.json"
+  },
+  {
+   "district": "Rantoul City SD 137",
+   "nces_leaid": "1733210",
+   "page": "/il/rantoul-city-sd-137-1733210/",
+   "url": "/api/v1/il/1733210.json"
+  },
+  {
+   "district": "Rantoul Township HSD 193",
+   "nces_leaid": "1733240",
+   "page": "/il/rantoul-township-hsd-193-1733240/",
+   "url": "/api/v1/il/1733240.json"
+  },
+  {
+   "district": "Reavis Twp HSD 220",
+   "nces_leaid": "1733270",
+   "page": "/il/reavis-twp-hsd-220-1733270/",
+   "url": "/api/v1/il/1733270.json"
+  },
+  {
+   "district": "Red Bud CUSD 132",
+   "nces_leaid": "1733300",
+   "page": "/il/red-bud-cusd-132-1733300/",
+   "url": "/api/v1/il/1733300.json"
+  },
+  {
+   "district": "Reed Custer CUSD 255U",
+   "nces_leaid": "1733380",
+   "page": "/il/reed-custer-cusd-255u-1733380/",
+   "url": "/api/v1/il/1733380.json"
+  },
+  {
+   "district": "Rhodes SD 84-5",
+   "nces_leaid": "1733390",
+   "page": "/il/rhodes-sd-84-5-1733390/",
+   "url": "/api/v1/il/1733390.json"
+  },
+  {
+   "district": "Rich Twp HSD 227",
+   "nces_leaid": "1733420",
+   "page": "/il/rich-twp-hsd-227-1733420/",
+   "url": "/api/v1/il/1733420.json"
+  },
+  {
+   "district": "Richland GSD 88A",
+   "nces_leaid": "1733450",
+   "page": "/il/richland-gsd-88a-1733450/",
+   "url": "/api/v1/il/1733450.json"
+  },
+  {
+   "district": "Richmond-Burton CHSD 157",
+   "nces_leaid": "1733510",
+   "page": "/il/richmond-burton-chsd-157-1733510/",
+   "url": "/api/v1/il/1733510.json"
+  },
+  {
+   "district": "Ridgeland SD 122",
+   "nces_leaid": "1733690",
+   "page": "/il/ridgeland-sd-122-1733690/",
+   "url": "/api/v1/il/1733690.json"
+  },
+  {
+   "district": "Ridgewood CHSD 234",
+   "nces_leaid": "1733720",
+   "page": "/il/ridgewood-chsd-234-1733720/",
+   "url": "/api/v1/il/1733720.json"
+  },
+  {
+   "district": "Riley CCSD 18",
+   "nces_leaid": "1733750",
+   "page": "/il/riley-ccsd-18-1733750/",
+   "url": "/api/v1/il/1733750.json"
+  },
+  {
+   "district": "River Forest SD 90",
+   "nces_leaid": "1733810",
+   "page": "/il/river-forest-sd-90-1733810/",
+   "url": "/api/v1/il/1733810.json"
+  },
+  {
+   "district": "River Grove SD 85-5",
+   "nces_leaid": "1733840",
+   "page": "/il/river-grove-sd-85-5-1733840/",
+   "url": "/api/v1/il/1733840.json"
+  },
+  {
+   "district": "River Trails SD 26",
+   "nces_leaid": "1733870",
+   "page": "/il/river-trails-sd-26-1733870/",
+   "url": "/api/v1/il/1733870.json"
+  },
+  {
+   "district": "Riverdale CUSD 100",
+   "nces_leaid": "1733930",
+   "page": "/il/riverdale-cusd-100-1733930/",
+   "url": "/api/v1/il/1733930.json"
+  },
+  {
+   "district": "River Bend CUSD 2",
+   "nces_leaid": "1733950",
+   "page": "/il/river-bend-cusd-2-1733950/",
+   "url": "/api/v1/il/1733950.json"
+  },
+  {
+   "district": "Riverside SD 96",
+   "nces_leaid": "1733990",
+   "page": "/il/riverside-sd-96-1733990/",
+   "url": "/api/v1/il/1733990.json"
+  },
+  {
+   "district": "Riverside-Brookfield Twp SD 208",
+   "nces_leaid": "1734020",
+   "page": "/il/riverside-brookfield-twp-sd-208-1734020/",
+   "url": "/api/v1/il/1734020.json"
+  },
+  {
+   "district": "Riverton CUSD 14",
+   "nces_leaid": "1734100",
+   "page": "/il/riverton-cusd-14-1734100/",
+   "url": "/api/v1/il/1734100.json"
+  },
+  {
+   "district": "Riverview CCSD 2",
+   "nces_leaid": "1734110",
+   "page": "/il/riverview-ccsd-2-1734110/",
+   "url": "/api/v1/il/1734110.json"
+  },
+  {
+   "district": "Roanoke Benson CUSD 60",
+   "nces_leaid": "1734140",
+   "page": "/il/roanoke-benson-cusd-60-1734140/",
+   "url": "/api/v1/il/1734140.json"
+  },
+  {
+   "district": "Robein SD 85",
+   "nces_leaid": "1734170",
+   "page": "/il/robein-sd-85-1734170/",
+   "url": "/api/v1/il/1734170.json"
+  },
+  {
+   "district": "Robinson CUSD 2",
+   "nces_leaid": "1734230",
+   "page": "/il/robinson-cusd-2-1734230/",
+   "url": "/api/v1/il/1734230.json"
+  },
+  {
+   "district": "Rochelle CCSD 231",
+   "nces_leaid": "1734260",
+   "page": "/il/rochelle-ccsd-231-1734260/",
+   "url": "/api/v1/il/1734260.json"
+  },
+  {
+   "district": "Rochelle Twp HSD 212",
+   "nces_leaid": "1734290",
+   "page": "/il/rochelle-twp-hsd-212-1734290/",
+   "url": "/api/v1/il/1734290.json"
+  },
+  {
+   "district": "Rochester CUSD 3A",
+   "nces_leaid": "1734320",
+   "page": "/il/rochester-cusd-3a-1734320/",
+   "url": "/api/v1/il/1734320.json"
+  },
+  {
+   "district": "Rock Falls ESD 13",
+   "nces_leaid": "1734350",
+   "page": "/il/rock-falls-esd-13-1734350/",
+   "url": "/api/v1/il/1734350.json"
+  },
+  {
+   "district": "Rock Falls Twp HSD 301",
+   "nces_leaid": "1734380",
+   "page": "/il/rock-falls-twp-hsd-301-1734380/",
+   "url": "/api/v1/il/1734380.json"
+  },
+  {
+   "district": "Rock Island SD 41",
+   "nces_leaid": "1734410",
+   "page": "/il/rock-island-sd-41-1734410/",
+   "url": "/api/v1/il/1734410.json"
+  },
+  {
+   "district": "Rockridge CUSD 300",
+   "nces_leaid": "1734440",
+   "page": "/il/rockridge-cusd-300-1734440/",
+   "url": "/api/v1/il/1734440.json"
+  },
+  {
+   "district": "Rockdale SD 84",
+   "nces_leaid": "1734470",
+   "page": "/il/rockdale-sd-84-1734470/",
+   "url": "/api/v1/il/1734470.json"
+  },
+  {
+   "district": "Rockford SD 205",
+   "nces_leaid": "1734510",
+   "page": "/il/rockford-sd-205-1734510/",
+   "url": "/api/v1/il/1734510.json"
+  },
+  {
+   "district": "Rockton SD 140",
+   "nces_leaid": "1734540",
+   "page": "/il/rockton-sd-140-1734540/",
+   "url": "/api/v1/il/1734540.json"
+  },
+  {
+   "district": "Rome CCSD 2",
+   "nces_leaid": "1734590",
+   "page": "/il/rome-ccsd-2-1734590/",
+   "url": "/api/v1/il/1734590.json"
+  },
+  {
+   "district": "Rondout SD 72",
+   "nces_leaid": "1734620",
+   "page": "/il/rondout-sd-72-1734620/",
+   "url": "/api/v1/il/1734620.json"
+  },
+  {
+   "district": "Rooks Creek CCSD 425",
+   "nces_leaid": "1734650",
+   "page": "/il/rooks-creek-ccsd-425-1734650/",
+   "url": "/api/v1/il/1734650.json"
+  },
+  {
+   "district": "Roselle SD 12",
+   "nces_leaid": "1734710",
+   "page": "/il/roselle-sd-12-1734710/",
+   "url": "/api/v1/il/1734710.json"
+  },
+  {
+   "district": "Schaumburg CCSD 54",
+   "nces_leaid": "1734740",
+   "page": "/il/schaumburg-ccsd-54-1734740/",
+   "url": "/api/v1/il/1734740.json"
+  },
+  {
+   "district": "Rosemont ESD 78",
+   "nces_leaid": "1734770",
+   "page": "/il/rosemont-esd-78-1734770/",
+   "url": "/api/v1/il/1734770.json"
+  },
+  {
+   "district": "Rossville-Alvin CUSD 7",
+   "nces_leaid": "1734870",
+   "page": "/il/rossville-alvin-cusd-7-1734870/",
+   "url": "/api/v1/il/1734870.json"
+  },
+  {
+   "district": "Round Lake CUSD 116",
+   "nces_leaid": "1734990",
+   "page": "/il/round-lake-cusd-116-1734990/",
+   "url": "/api/v1/il/1734990.json"
+  },
+  {
+   "district": "Roxana CUSD 1",
+   "nces_leaid": "1735010",
+   "page": "/il/roxana-cusd-1-1735010/",
+   "url": "/api/v1/il/1735010.json"
+  },
+  {
+   "district": "Rutland CCSD 230",
+   "nces_leaid": "1735100",
+   "page": "/il/rutland-ccsd-230-1735100/",
+   "url": "/api/v1/il/1735100.json"
+  },
+  {
+   "district": "Salem SD 111",
+   "nces_leaid": "1735160",
+   "page": "/il/salem-sd-111-1735160/",
+   "url": "/api/v1/il/1735160.json"
+  },
+  {
+   "district": "Salem CHSD 600",
+   "nces_leaid": "1735190",
+   "page": "/il/salem-chsd-600-1735190/",
+   "url": "/api/v1/il/1735190.json"
+  },
+  {
+   "district": "Salt Creek SD 48",
+   "nces_leaid": "1735220",
+   "page": "/il/salt-creek-sd-48-1735220/",
+   "url": "/api/v1/il/1735220.json"
+  },
+  {
+   "district": "Sandoval CUSD 501",
+   "nces_leaid": "1735310",
+   "page": "/il/sandoval-cusd-501-1735310/",
+   "url": "/api/v1/il/1735310.json"
+  },
+  {
+   "district": "Sandridge SD 172",
+   "nces_leaid": "1735340",
+   "page": "/il/sandridge-sd-172-1735340/",
+   "url": "/api/v1/il/1735340.json"
+  },
+  {
+   "district": "Sandwich CUSD 430",
+   "nces_leaid": "1735370",
+   "page": "/il/sandwich-cusd-430-1735370/",
+   "url": "/api/v1/il/1735370.json"
+  },
+  {
+   "district": "Saratoga CCSD 60C",
+   "nces_leaid": "1735400",
+   "page": "/il/saratoga-ccsd-60c-1735400/",
+   "url": "/api/v1/il/1735400.json"
+  },
+  {
+   "district": "CCSD 168",
+   "nces_leaid": "1735460",
+   "page": "/il/ccsd-168-1735460/",
+   "url": "/api/v1/il/1735460.json"
+  },
+  {
+   "district": "Scales Mound CUSD 211",
+   "nces_leaid": "1735610",
+   "page": "/il/scales-mound-cusd-211-1735610/",
+   "url": "/api/v1/il/1735610.json"
+  },
+  {
+   "district": "Schiller Park SD 81",
+   "nces_leaid": "1735640",
+   "page": "/il/schiller-park-sd-81-1735640/",
+   "url": "/api/v1/il/1735640.json"
+  },
+  {
+   "district": "Selmaville CCSD 10",
+   "nces_leaid": "1735770",
+   "page": "/il/selmaville-ccsd-10-1735770/",
+   "url": "/api/v1/il/1735770.json"
+  },
+  {
+   "district": "Seneca CCSD 170",
+   "nces_leaid": "1735820",
+   "page": "/il/seneca-ccsd-170-1735820/",
+   "url": "/api/v1/il/1735820.json"
+  },
+  {
+   "district": "Seneca Twp HSD 160",
+   "nces_leaid": "1735850",
+   "page": "/il/seneca-twp-hsd-160-1735850/",
+   "url": "/api/v1/il/1735850.json"
+  },
+  {
+   "district": "Sesser-Valier CUSD 196",
+   "nces_leaid": "1735940",
+   "page": "/il/sesser-valier-cusd-196-1735940/",
+   "url": "/api/v1/il/1735940.json"
+  },
+  {
+   "district": "Indian Creek CUSD 425",
+   "nces_leaid": "1735970",
+   "page": "/il/indian-creek-cusd-425-1735970/",
+   "url": "/api/v1/il/1735970.json"
+  },
+  {
+   "district": "Shelbyville CUSD 4",
+   "nces_leaid": "1736090",
+   "page": "/il/shelbyville-cusd-4-1736090/",
+   "url": "/api/v1/il/1736090.json"
+  },
+  {
+   "district": "Sherrard CUSD 200",
+   "nces_leaid": "1736180",
+   "page": "/il/sherrard-cusd-200-1736180/",
+   "url": "/api/v1/il/1736180.json"
+  },
+  {
+   "district": "Shiloh Village SD 85",
+   "nces_leaid": "1736210",
+   "page": "/il/shiloh-village-sd-85-1736210/",
+   "url": "/api/v1/il/1736210.json"
+  },
+  {
+   "district": "Shirland CCSD 134",
+   "nces_leaid": "1736240",
+   "page": "/il/shirland-ccsd-134-1736240/",
+   "url": "/api/v1/il/1736240.json"
+  },
+  {
+   "district": "ESD 159",
+   "nces_leaid": "1736300",
+   "page": "/il/esd-159-1736300/",
+   "url": "/api/v1/il/1736300.json"
+  },
+  {
+   "district": "Signal Hill SD 181",
+   "nces_leaid": "1736330",
+   "page": "/il/signal-hill-sd-181-1736330/",
+   "url": "/api/v1/il/1736330.json"
+  },
+  {
+   "district": "Silvis SD 34",
+   "nces_leaid": "1736360",
+   "page": "/il/silvis-sd-34-1736360/",
+   "url": "/api/v1/il/1736360.json"
+  },
+  {
+   "district": "Skokie SD 68",
+   "nces_leaid": "1736450",
+   "page": "/il/skokie-sd-68-1736450/",
+   "url": "/api/v1/il/1736450.json"
+  },
+  {
+   "district": "Skokie SD 69",
+   "nces_leaid": "1736480",
+   "page": "/il/skokie-sd-69-1736480/",
+   "url": "/api/v1/il/1736480.json"
+  },
+  {
+   "district": "Smithton CCSD 130",
+   "nces_leaid": "1736510",
+   "page": "/il/smithton-ccsd-130-1736510/",
+   "url": "/api/v1/il/1736510.json"
+  },
+  {
+   "district": "Somonauk CUSD 432",
+   "nces_leaid": "1736570",
+   "page": "/il/somonauk-cusd-432-1736570/",
+   "url": "/api/v1/il/1736570.json"
+  },
+  {
+   "district": "County of Winnebago SD 320",
+   "nces_leaid": "1736600",
+   "page": "/il/county-of-winnebago-sd-320-1736600/",
+   "url": "/api/v1/il/1736600.json"
+  },
+  {
+   "district": "Southeastern CUSD 337",
+   "nces_leaid": "1736610",
+   "page": "/il/southeastern-cusd-337-1736610/",
+   "url": "/api/v1/il/1736610.json"
+  },
+  {
+   "district": "South Fork SD 14",
+   "nces_leaid": "1736640",
+   "page": "/il/south-fork-sd-14-1736640/",
+   "url": "/api/v1/il/1736640.json"
+  },
+  {
+   "district": "South Holland SD 150",
+   "nces_leaid": "1736720",
+   "page": "/il/south-holland-sd-150-1736720/",
+   "url": "/api/v1/il/1736720.json"
+  },
+  {
+   "district": "South Holland SD 151",
+   "nces_leaid": "1736750",
+   "page": "/il/south-holland-sd-151-1736750/",
+   "url": "/api/v1/il/1736750.json"
+  },
+  {
+   "district": "South Pekin SD 137",
+   "nces_leaid": "1736780",
+   "page": "/il/south-pekin-sd-137-1736780/",
+   "url": "/api/v1/il/1736780.json"
+  },
+  {
+   "district": "Burbank SD 111",
+   "nces_leaid": "1736810",
+   "page": "/il/burbank-sd-111-1736810/",
+   "url": "/api/v1/il/1736810.json"
+  },
+  {
+   "district": "South Wilmington CCSD 74",
+   "nces_leaid": "1736840",
+   "page": "/il/south-wilmington-ccsd-74-1736840/",
+   "url": "/api/v1/il/1736840.json"
+  },
+  {
+   "district": "Sparta CUSD 140",
+   "nces_leaid": "1736900",
+   "page": "/il/sparta-cusd-140-1736900/",
+   "url": "/api/v1/il/1736900.json"
+  },
+  {
+   "district": "Spoon River Valley CUSD 4",
+   "nces_leaid": "1736960",
+   "page": "/il/spoon-river-valley-cusd-4-1736960/",
+   "url": "/api/v1/il/1736960.json"
+  },
+  {
+   "district": "Spring Lake CCSD 606",
+   "nces_leaid": "1737020",
+   "page": "/il/spring-lake-ccsd-606-1737020/",
+   "url": "/api/v1/il/1737020.json"
+  },
+  {
+   "district": "Spring Valley CCSD 99",
+   "nces_leaid": "1737050",
+   "page": "/il/spring-valley-ccsd-99-1737050/",
+   "url": "/api/v1/il/1737050.json"
+  },
+  {
+   "district": "Springfield SD 186",
+   "nces_leaid": "1737080",
+   "page": "/il/springfield-sd-186-1737080/",
+   "url": "/api/v1/il/1737080.json"
+  },
+  {
+   "district": "St Anne CCSD 256",
+   "nces_leaid": "1737120",
+   "page": "/il/st-anne-ccsd-256-1737120/",
+   "url": "/api/v1/il/1737120.json"
+  },
+  {
+   "district": "St Anne CHSD 302",
+   "nces_leaid": "1737140",
+   "page": "/il/st-anne-chsd-302-1737140/",
+   "url": "/api/v1/il/1737140.json"
+  },
+  {
+   "district": "St Charles CUSD 303",
+   "nces_leaid": "1737170",
+   "page": "/il/st-charles-cusd-303-1737170/",
+   "url": "/api/v1/il/1737170.json"
+  },
+  {
+   "district": "St Elmo CUSD 202",
+   "nces_leaid": "1737230",
+   "page": "/il/st-elmo-cusd-202-1737230/",
+   "url": "/api/v1/il/1737230.json"
+  },
+  {
+   "district": "St George CCSD 258",
+   "nces_leaid": "1737320",
+   "page": "/il/st-george-ccsd-258-1737320/",
+   "url": "/api/v1/il/1737320.json"
+  },
+  {
+   "district": "Triad CUSD 2",
+   "nces_leaid": "1737350",
+   "page": "/il/triad-cusd-2-1737350/",
+   "url": "/api/v1/il/1737350.json"
+  },
+  {
+   "district": "St Joseph CCSD 169",
+   "nces_leaid": "1737380",
+   "page": "/il/st-joseph-ccsd-169-1737380/",
+   "url": "/api/v1/il/1737380.json"
+  },
+  {
+   "district": "St Joseph Ogden CHSD 305",
+   "nces_leaid": "1737410",
+   "page": "/il/st-joseph-ogden-chsd-305-1737410/",
+   "url": "/api/v1/il/1737410.json"
+  },
+  {
+   "district": "St Libory Cons SD 30",
+   "nces_leaid": "1737440",
+   "page": "/il/st-libory-cons-sd-30-1737440/",
+   "url": "/api/v1/il/1737440.json"
+  },
+  {
+   "district": "St Rose SD 14-15",
+   "nces_leaid": "1737470",
+   "page": "/il/st-rose-sd-14-15-1737470/",
+   "url": "/api/v1/il/1737470.json"
+  },
+  {
+   "district": "Stark County CUSD 100",
+   "nces_leaid": "1737490",
+   "page": "/il/stark-county-cusd-100-1737490/",
+   "url": "/api/v1/il/1737490.json"
+  },
+  {
+   "district": "Staunton CUSD 6",
+   "nces_leaid": "1737590",
+   "page": "/il/staunton-cusd-6-1737590/",
+   "url": "/api/v1/il/1737590.json"
+  },
+  {
+   "district": "Steeleville CUSD 138",
+   "nces_leaid": "1737650",
+   "page": "/il/steeleville-cusd-138-1737650/",
+   "url": "/api/v1/il/1737650.json"
+  },
+  {
+   "district": "Steger SD 194",
+   "nces_leaid": "1737680",
+   "page": "/il/steger-sd-194-1737680/",
+   "url": "/api/v1/il/1737680.json"
+  },
+  {
+   "district": "Steward ESD 220",
+   "nces_leaid": "1737800",
+   "page": "/il/steward-esd-220-1737800/",
+   "url": "/api/v1/il/1737800.json"
+  },
+  {
+   "district": "Stewardson-Strasburg CUD 5A",
+   "nces_leaid": "1737830",
+   "page": "/il/stewardson-strasburg-cud-5a-1737830/",
+   "url": "/api/v1/il/1737830.json"
+  },
+  {
+   "district": "Central Stickney SD 110",
+   "nces_leaid": "1737860",
+   "page": "/il/central-stickney-sd-110-1737860/",
+   "url": "/api/v1/il/1737860.json"
+  },
+  {
+   "district": "Stockton CUSD 206",
+   "nces_leaid": "1737980",
+   "page": "/il/stockton-cusd-206-1737980/",
+   "url": "/api/v1/il/1737980.json"
+  },
+  {
+   "district": "Woodland CUSD 5",
+   "nces_leaid": "1738070",
+   "page": "/il/woodland-cusd-5-1738070/",
+   "url": "/api/v1/il/1738070.json"
+  },
+  {
+   "district": "Streator Twp HSD 40",
+   "nces_leaid": "1738100",
+   "page": "/il/streator-twp-hsd-40-1738100/",
+   "url": "/api/v1/il/1738100.json"
+  },
+  {
+   "district": "Sullivan CUSD 300",
+   "nces_leaid": "1738130",
+   "page": "/il/sullivan-cusd-300-1738130/",
+   "url": "/api/v1/il/1738130.json"
+  },
+  {
+   "district": "Summersville SD 79",
+   "nces_leaid": "1738190",
+   "page": "/il/summersville-sd-79-1738190/",
+   "url": "/api/v1/il/1738190.json"
+  },
+  {
+   "district": "Summit Hill SD 161",
+   "nces_leaid": "1738220",
+   "page": "/il/summit-hill-sd-161-1738220/",
+   "url": "/api/v1/il/1738220.json"
+  },
+  {
+   "district": "Sunnybrook SD 171",
+   "nces_leaid": "1738370",
+   "page": "/il/sunnybrook-sd-171-1738370/",
+   "url": "/api/v1/il/1738370.json"
+  },
+  {
+   "district": "Sunset Ridge SD 29",
+   "nces_leaid": "1738400",
+   "page": "/il/sunset-ridge-sd-29-1738400/",
+   "url": "/api/v1/il/1738400.json"
+  },
+  {
+   "district": "Sycamore CUSD 427",
+   "nces_leaid": "1738460",
+   "page": "/il/sycamore-cusd-427-1738460/",
+   "url": "/api/v1/il/1738460.json"
+  },
+  {
+   "district": "V I T CUSD 2",
+   "nces_leaid": "1738490",
+   "page": "/il/v-i-t-cusd-2-1738490/",
+   "url": "/api/v1/il/1738490.json"
+  },
+  {
+   "district": "Taft SD 90",
+   "nces_leaid": "1738520",
+   "page": "/il/taft-sd-90-1738520/",
+   "url": "/api/v1/il/1738520.json"
+  },
+  {
+   "district": "Tamaroa School Dist 5",
+   "nces_leaid": "1738550",
+   "page": "/il/tamaroa-school-dist-5-1738550/",
+   "url": "/api/v1/il/1738550.json"
+  },
+  {
+   "district": "Taylorville CUSD 3",
+   "nces_leaid": "1738700",
+   "page": "/il/taylorville-cusd-3-1738700/",
+   "url": "/api/v1/il/1738700.json"
+  },
+  {
+   "district": "Teutopolis CUSD 50",
+   "nces_leaid": "1738760",
+   "page": "/il/teutopolis-cusd-50-1738760/",
+   "url": "/api/v1/il/1738760.json"
+  },
+  {
+   "district": "Thomasboro CCSD 130",
+   "nces_leaid": "1738790",
+   "page": "/il/thomasboro-ccsd-130-1738790/",
+   "url": "/api/v1/il/1738790.json"
+  },
+  {
+   "district": "Thornton SD 154",
+   "nces_leaid": "1738910",
+   "page": "/il/thornton-sd-154-1738910/",
+   "url": "/api/v1/il/1738910.json"
+  },
+  {
+   "district": "Thornton Fractional Twp HSD 215",
+   "nces_leaid": "1738940",
+   "page": "/il/thornton-fractional-twp-hsd-215-1738940/",
+   "url": "/api/v1/il/1738940.json"
+  },
+  {
+   "district": "Thornton Twp HSD 205",
+   "nces_leaid": "1738970",
+   "page": "/il/thornton-twp-hsd-205-1738970/",
+   "url": "/api/v1/il/1738970.json"
+  },
+  {
+   "district": "CCSD 146",
+   "nces_leaid": "1739030",
+   "page": "/il/ccsd-146-1739030/",
+   "url": "/api/v1/il/1739030.json"
+  },
+  {
+   "district": "Cumberland CUSD 77",
+   "nces_leaid": "1739090",
+   "page": "/il/cumberland-cusd-77-1739090/",
+   "url": "/api/v1/il/1739090.json"
+  },
+  {
+   "district": "Tolono CUSD 7",
+   "nces_leaid": "1739120",
+   "page": "/il/tolono-cusd-7-1739120/",
+   "url": "/api/v1/il/1739120.json"
+  },
+  {
+   "district": "Tonica CCSD 79",
+   "nces_leaid": "1739180",
+   "page": "/il/tonica-ccsd-79-1739180/",
+   "url": "/api/v1/il/1739180.json"
+  },
+  {
+   "district": "Tremont CUSD 702",
+   "nces_leaid": "1739390",
+   "page": "/il/tremont-cusd-702-1739390/",
+   "url": "/api/v1/il/1739390.json"
+  },
+  {
+   "district": "Wesclin CUSD 3",
+   "nces_leaid": "1739420",
+   "page": "/il/wesclin-cusd-3-1739420/",
+   "url": "/api/v1/il/1739420.json"
+  },
+  {
+   "district": "Tri City CUSD 1",
+   "nces_leaid": "1739450",
+   "page": "/il/tri-city-cusd-1-1739450/",
+   "url": "/api/v1/il/1739450.json"
+  },
+  {
+   "district": "Tri Point CUSD 6-J",
+   "nces_leaid": "1739480",
+   "page": "/il/tri-point-cusd-6-j-1739480/",
+   "url": "/api/v1/il/1739480.json"
+  },
+  {
+   "district": "Troy CCSD 30C",
+   "nces_leaid": "1739510",
+   "page": "/il/troy-ccsd-30c-1739510/",
+   "url": "/api/v1/il/1739510.json"
+  },
+  {
+   "district": "Tuscola CUSD 301",
+   "nces_leaid": "1739600",
+   "page": "/il/tuscola-cusd-301-1739600/",
+   "url": "/api/v1/il/1739600.json"
+  },
+  {
+   "district": "Century CUSD 100",
+   "nces_leaid": "1739630",
+   "page": "/il/century-cusd-100-1739630/",
+   "url": "/api/v1/il/1739630.json"
+  },
+  {
+   "district": "Union SD 81",
+   "nces_leaid": "1739660",
+   "page": "/il/union-sd-81-1739660/",
+   "url": "/api/v1/il/1739660.json"
+  },
+  {
+   "district": "Union Ridge SD 86",
+   "nces_leaid": "1739780",
+   "page": "/il/union-ridge-sd-86-1739780/",
+   "url": "/api/v1/il/1739780.json"
+  },
+  {
+   "district": "United Twp HSD 30",
+   "nces_leaid": "1739870",
+   "page": "/il/united-twp-hsd-30-1739870/",
+   "url": "/api/v1/il/1739870.json"
+  },
+  {
+   "district": "Unity Point CCSD 140",
+   "nces_leaid": "1739930",
+   "page": "/il/unity-point-ccsd-140-1739930/",
+   "url": "/api/v1/il/1739930.json"
+  },
+  {
+   "district": "Urbana SD 116",
+   "nces_leaid": "1739960",
+   "page": "/il/urbana-sd-116-1739960/",
+   "url": "/api/v1/il/1739960.json"
+  },
+  {
+   "district": "Valley View CUSD 365U",
+   "nces_leaid": "1740070",
+   "page": "/il/valley-view-cusd-365u-1740070/",
+   "url": "/api/v1/il/1740070.json"
+  },
+  {
+   "district": "Valmeyer CUSD 3",
+   "nces_leaid": "1740080",
+   "page": "/il/valmeyer-cusd-3-1740080/",
+   "url": "/api/v1/il/1740080.json"
+  },
+  {
+   "district": "Vandalia CUSD 203",
+   "nces_leaid": "1740140",
+   "page": "/il/vandalia-cusd-203-1740140/",
+   "url": "/api/v1/il/1740140.json"
+  },
+  {
+   "district": "Venice CUSD 3",
+   "nces_leaid": "1740200",
+   "page": "/il/venice-cusd-3-1740200/",
+   "url": "/api/v1/il/1740200.json"
+  },
+  {
+   "district": "Vermilion Assoc for Spec Educ",
+   "nces_leaid": "1740220",
+   "page": "/il/vermilion-assoc-for-spec-educ-1740220/",
+   "url": "/api/v1/il/1740220.json"
+  },
+  {
+   "district": "Vienna SD 55",
+   "nces_leaid": "1740260",
+   "page": "/il/vienna-sd-55-1740260/",
+   "url": "/api/v1/il/1740260.json"
+  },
+  {
+   "district": "Vienna HSD 133",
+   "nces_leaid": "1740290",
+   "page": "/il/vienna-hsd-133-1740290/",
+   "url": "/api/v1/il/1740290.json"
+  },
+  {
+   "district": "Villa Grove CUSD 302",
+   "nces_leaid": "1740320",
+   "page": "/il/villa-grove-cusd-302-1740320/",
+   "url": "/api/v1/il/1740320.json"
+  },
+  {
+   "district": "SD 45 DuPage County",
+   "nces_leaid": "1740350",
+   "page": "/il/sd-45-dupage-county-1740350/",
+   "url": "/api/v1/il/1740350.json"
+  },
+  {
+   "district": "Virginia CUSD 64",
+   "nces_leaid": "1740410",
+   "page": "/il/virginia-cusd-64-1740410/",
+   "url": "/api/v1/il/1740410.json"
+  },
+  {
+   "district": "CHSD 94",
+   "nces_leaid": "1740440",
+   "page": "/il/chsd-94-1740440/",
+   "url": "/api/v1/il/1740440.json"
+  },
+  {
+   "district": "Wabash CUSD 348",
+   "nces_leaid": "1740470",
+   "page": "/il/wabash-cusd-348-1740470/",
+   "url": "/api/v1/il/1740470.json"
+  },
+  {
+   "district": "Wabash & Ohio Valley Sp Ed Dist",
+   "nces_leaid": "1740480",
+   "page": "/il/wabash-ohio-valley-sp-ed-dist-1740480/",
+   "url": "/api/v1/il/1740480.json"
+  },
+  {
+   "district": "CCSD 89",
+   "nces_leaid": "1740500",
+   "page": "/il/ccsd-89-1740500/",
+   "url": "/api/v1/il/1740500.json"
+  },
+  {
+   "district": "Wallace CCSD 195",
+   "nces_leaid": "1740530",
+   "page": "/il/wallace-ccsd-195-1740530/",
+   "url": "/api/v1/il/1740530.json"
+  },
+  {
+   "district": "Waltham CCSD 185",
+   "nces_leaid": "1740620",
+   "page": "/il/waltham-ccsd-185-1740620/",
+   "url": "/api/v1/il/1740620.json"
+  },
+  {
+   "district": "Waltonville CUSD 1",
+   "nces_leaid": "1740650",
+   "page": "/il/waltonville-cusd-1-1740650/",
+   "url": "/api/v1/il/1740650.json"
+  },
+  {
+   "district": "North Wamac SD 186",
+   "nces_leaid": "1740680",
+   "page": "/il/north-wamac-sd-186-1740680/",
+   "url": "/api/v1/il/1740680.json"
+  },
+  {
+   "district": "Warren CUSD 205",
+   "nces_leaid": "1740740",
+   "page": "/il/warren-cusd-205-1740740/",
+   "url": "/api/v1/il/1740740.json"
+  },
+  {
+   "district": "Warren Twp HSD 121",
+   "nces_leaid": "1740800",
+   "page": "/il/warren-twp-hsd-121-1740800/",
+   "url": "/api/v1/il/1740800.json"
+  },
+  {
+   "district": "Warrensburg-Latham CUSD 11",
+   "nces_leaid": "1740830",
+   "page": "/il/warrensburg-latham-cusd-11-1740830/",
+   "url": "/api/v1/il/1740830.json"
+  },
+  {
+   "district": "Warsaw CUSD 316",
+   "nces_leaid": "1740890",
+   "page": "/il/warsaw-cusd-316-1740890/",
+   "url": "/api/v1/il/1740890.json"
+  },
+  {
+   "district": "Lowpoint-Washburn CUSD 21",
+   "nces_leaid": "1740920",
+   "page": "/il/lowpoint-washburn-cusd-21-1740920/",
+   "url": "/api/v1/il/1740920.json"
+  },
+  {
+   "district": "Washington CHSD 308",
+   "nces_leaid": "1740980",
+   "page": "/il/washington-chsd-308-1740980/",
+   "url": "/api/v1/il/1740980.json"
+  },
+  {
+   "district": "District 50 Schools",
+   "nces_leaid": "1741010",
+   "page": "/il/district-50-schools-1741010/",
+   "url": "/api/v1/il/1741010.json"
+  },
+  {
+   "district": "Washington SD 52",
+   "nces_leaid": "1741040",
+   "page": "/il/washington-sd-52-1741040/",
+   "url": "/api/v1/il/1741040.json"
+  },
+  {
+   "district": "Waterloo CUSD 5",
+   "nces_leaid": "1741070",
+   "page": "/il/waterloo-cusd-5-1741070/",
+   "url": "/api/v1/il/1741070.json"
+  },
+  {
+   "district": "Wauconda CUSD 118",
+   "nces_leaid": "1741190",
+   "page": "/il/wauconda-cusd-118-1741190/",
+   "url": "/api/v1/il/1741190.json"
+  },
+  {
+   "district": "Waukegan CUSD 60",
+   "nces_leaid": "1741250",
+   "page": "/il/waukegan-cusd-60-1741250/",
+   "url": "/api/v1/il/1741250.json"
+  },
+  {
+   "district": "Waverly CUSD 6",
+   "nces_leaid": "1741280",
+   "page": "/il/waverly-cusd-6-1741280/",
+   "url": "/api/v1/il/1741280.json"
+  },
+  {
+   "district": "Wayne City CUSD 100",
+   "nces_leaid": "1741360",
+   "page": "/il/wayne-city-cusd-100-1741360/",
+   "url": "/api/v1/il/1741360.json"
+  },
+  {
+   "district": "Webber Twp HSD 204",
+   "nces_leaid": "1741370",
+   "page": "/il/webber-twp-hsd-204-1741370/",
+   "url": "/api/v1/il/1741370.json"
+  },
+  {
+   "district": "Calumet City SD 155",
+   "nces_leaid": "1741520",
+   "page": "/il/calumet-city-sd-155-1741520/",
+   "url": "/api/v1/il/1741520.json"
+  },
+  {
+   "district": "West Chicago ESD 33",
+   "nces_leaid": "1741550",
+   "page": "/il/west-chicago-esd-33-1741550/",
+   "url": "/api/v1/il/1741550.json"
+  },
+  {
+   "district": "Frankfort CUSD 168",
+   "nces_leaid": "1741580",
+   "page": "/il/frankfort-cusd-168-1741580/",
+   "url": "/api/v1/il/1741580.json"
+  },
+  {
+   "district": "West Lincoln-Broadwell ESD 92",
+   "nces_leaid": "1741600",
+   "page": "/il/west-lincoln-broadwell-esd-92-1741600/",
+   "url": "/api/v1/il/1741600.json"
+  },
+  {
+   "district": "Indian Prairie CUSD 204",
+   "nces_leaid": "1741690",
+   "page": "/il/indian-prairie-cusd-204-1741690/",
+   "url": "/api/v1/il/1741690.json"
+  },
+  {
+   "district": "West Northfield SD 31",
+   "nces_leaid": "1741700",
+   "page": "/il/west-northfield-sd-31-1741700/",
+   "url": "/api/v1/il/1741700.json"
+  },
+  {
+   "district": "West Richland CUSD 2",
+   "nces_leaid": "1741730",
+   "page": "/il/west-richland-cusd-2-1741730/",
+   "url": "/api/v1/il/1741730.json"
+  },
+  {
+   "district": "West Washington Co CUD 10",
+   "nces_leaid": "1741750",
+   "page": "/il/west-washington-co-cud-10-1741750/",
+   "url": "/api/v1/il/1741750.json"
+  },
+  {
+   "district": "Westchester SD 92-5",
+   "nces_leaid": "1741790",
+   "page": "/il/westchester-sd-92-5-1741790/",
+   "url": "/api/v1/il/1741790.json"
+  },
+  {
+   "district": "Western Springs SD 101",
+   "nces_leaid": "1741820",
+   "page": "/il/western-springs-sd-101-1741820/",
+   "url": "/api/v1/il/1741820.json"
+  },
+  {
+   "district": "CUSD 201",
+   "nces_leaid": "1741980",
+   "page": "/il/cusd-201-1741980/",
+   "url": "/api/v1/il/1741980.json"
+  },
+  {
+   "district": "Wethersfield CUSD 230",
+   "nces_leaid": "1742060",
+   "page": "/il/wethersfield-cusd-230-1742060/",
+   "url": "/api/v1/il/1742060.json"
+  },
+  {
+   "district": "CUSD 200",
+   "nces_leaid": "1742180",
+   "page": "/il/cusd-200-1742180/",
+   "url": "/api/v1/il/1742180.json"
+  },
+  {
+   "district": "Wheeling CCSD 21",
+   "nces_leaid": "1742210",
+   "page": "/il/wheeling-ccsd-21-1742210/",
+   "url": "/api/v1/il/1742210.json"
+  },
+  {
+   "district": "North Greene CUSD 3",
+   "nces_leaid": "1742240",
+   "page": "/il/north-greene-cusd-3-1742240/",
+   "url": "/api/v1/il/1742240.json"
+  },
+  {
+   "district": "Whiteside SD 115",
+   "nces_leaid": "1742300",
+   "page": "/il/whiteside-sd-115-1742300/",
+   "url": "/api/v1/il/1742300.json"
+  },
+  {
+   "district": "Sterling CUSD 5",
+   "nces_leaid": "1742310",
+   "page": "/il/sterling-cusd-5-1742310/",
+   "url": "/api/v1/il/1742310.json"
+  },
+  {
+   "district": "Williamsfield CUSD 210",
+   "nces_leaid": "1742450",
+   "page": "/il/williamsfield-cusd-210-1742450/",
+   "url": "/api/v1/il/1742450.json"
+  },
+  {
+   "district": "Williamsville CUSD 15",
+   "nces_leaid": "1742480",
+   "page": "/il/williamsville-cusd-15-1742480/",
+   "url": "/api/v1/il/1742480.json"
+  },
+  {
+   "district": "Willow Grove SD 46",
+   "nces_leaid": "1742510",
+   "page": "/il/willow-grove-sd-46-1742510/",
+   "url": "/api/v1/il/1742510.json"
+  },
+  {
+   "district": "Willow Springs SD 108",
+   "nces_leaid": "1742570",
+   "page": "/il/willow-springs-sd-108-1742570/",
+   "url": "/api/v1/il/1742570.json"
+  },
+  {
+   "district": "Wilmette SD 39",
+   "nces_leaid": "1742600",
+   "page": "/il/wilmette-sd-39-1742600/",
+   "url": "/api/v1/il/1742600.json"
+  },
+  {
+   "district": "Wilmington CUSD 209U",
+   "nces_leaid": "1742630",
+   "page": "/il/wilmington-cusd-209u-1742630/",
+   "url": "/api/v1/il/1742630.json"
+  },
+  {
+   "district": "Winchester CUSD 1",
+   "nces_leaid": "1742660",
+   "page": "/il/winchester-cusd-1-1742660/",
+   "url": "/api/v1/il/1742660.json"
+  },
+  {
+   "district": "Windsor CUSD 1",
+   "nces_leaid": "1742690",
+   "page": "/il/windsor-cusd-1-1742690/",
+   "url": "/api/v1/il/1742690.json"
+  },
+  {
+   "district": "Winfield SD 34",
+   "nces_leaid": "1742720",
+   "page": "/il/winfield-sd-34-1742720/",
+   "url": "/api/v1/il/1742720.json"
+  },
+  {
+   "district": "Winnebago CUSD 323",
+   "nces_leaid": "1742790",
+   "page": "/il/winnebago-cusd-323-1742790/",
+   "url": "/api/v1/il/1742790.json"
+  },
+  {
+   "district": "Winnebago County Spec Educ Coop",
+   "nces_leaid": "1742810",
+   "page": "/il/winnebago-county-spec-educ-coop-1742810/",
+   "url": "/api/v1/il/1742810.json"
+  },
+  {
+   "district": "Winnetka SD 36",
+   "nces_leaid": "1742840",
+   "page": "/il/winnetka-sd-36-1742840/",
+   "url": "/api/v1/il/1742840.json"
+  },
+  {
+   "district": "Winthrop Harbor SD 1",
+   "nces_leaid": "1742900",
+   "page": "/il/winthrop-harbor-sd-1-1742900/",
+   "url": "/api/v1/il/1742900.json"
+  },
+  {
+   "district": "Wolf Branch SD 113",
+   "nces_leaid": "1742960",
+   "page": "/il/wolf-branch-sd-113-1742960/",
+   "url": "/api/v1/il/1742960.json"
+  },
+  {
+   "district": "Shawnee CUSD 84",
+   "nces_leaid": "1742990",
+   "page": "/il/shawnee-cusd-84-1742990/",
+   "url": "/api/v1/il/1742990.json"
+  },
+  {
+   "district": "Wood Dale SD 7",
+   "nces_leaid": "1743020",
+   "page": "/il/wood-dale-sd-7-1743020/",
+   "url": "/api/v1/il/1743020.json"
+  },
+  {
+   "district": "Wood River-Hartford ESD 15",
+   "nces_leaid": "1743050",
+   "page": "/il/wood-river-hartford-esd-15-1743050/",
+   "url": "/api/v1/il/1743050.json"
+  },
+  {
+   "district": "Woodford County Spec Educ Assn",
+   "nces_leaid": "1743070",
+   "page": "/il/woodford-county-spec-educ-assn-1743070/",
+   "url": "/api/v1/il/1743070.json"
+  },
+  {
+   "district": "Woodland CCSD 50",
+   "nces_leaid": "1743110",
+   "page": "/il/woodland-ccsd-50-1743110/",
+   "url": "/api/v1/il/1743110.json"
+  },
+  {
+   "district": "Woodlawn CCSD 4",
+   "nces_leaid": "1743170",
+   "page": "/il/woodlawn-ccsd-4-1743170/",
+   "url": "/api/v1/il/1743170.json"
+  },
+  {
+   "district": "Woodlawn CHSD 205",
+   "nces_leaid": "1743200",
+   "page": "/il/woodlawn-chsd-205-1743200/",
+   "url": "/api/v1/il/1743200.json"
+  },
+  {
+   "district": "Woodstock CUSD 200",
+   "nces_leaid": "1743330",
+   "page": "/il/woodstock-cusd-200-1743330/",
+   "url": "/api/v1/il/1743330.json"
+  },
+  {
+   "district": "Worth SD 127",
+   "nces_leaid": "1743380",
+   "page": "/il/worth-sd-127-1743380/",
+   "url": "/api/v1/il/1743380.json"
+  },
+  {
+   "district": "Zeigler-Royalton CUSD 188",
+   "nces_leaid": "1743800",
+   "page": "/il/zeigler-royalton-cusd-188-1743800/",
+   "url": "/api/v1/il/1743800.json"
+  },
+  {
+   "district": "Zion ESD 6",
+   "nces_leaid": "1743860",
+   "page": "/il/zion-esd-6-1743860/",
+   "url": "/api/v1/il/1743860.json"
+  },
+  {
+   "district": "Zion-Benton Twp HSD 126",
+   "nces_leaid": "1743890",
+   "page": "/il/zion-benton-twp-hsd-126-1743890/",
+   "url": "/api/v1/il/1743890.json"
+  },
+  {
+   "district": "Yorkville CUSD 115",
+   "nces_leaid": "1743960",
+   "page": "/il/yorkville-cusd-115-1743960/",
+   "url": "/api/v1/il/1743960.json"
+  },
+  {
+   "district": "Midwest Central CUSD 191",
+   "nces_leaid": "1743962",
+   "page": "/il/midwest-central-cusd-191-1743962/",
+   "url": "/api/v1/il/1743962.json"
+  },
+  {
+   "district": "Belleville Area Special Services",
+   "nces_leaid": "1743963",
+   "page": "/il/belleville-area-special-services-1743963/",
+   "url": "/api/v1/il/1743963.json"
+  },
+  {
+   "district": "Exc Children Have Opportunities",
+   "nces_leaid": "1743965",
+   "page": "/il/exc-children-have-opportunities-1743965/",
+   "url": "/api/v1/il/1743965.json"
+  },
+  {
+   "district": "St. Anne Unit District 24",
+   "nces_leaid": "1743966",
+   "page": "/il/st-anne-unit-district-24-1743966/",
+   "url": "/api/v1/il/1743966.json"
+  }
+ ],
+ "license": "ISBE non-commercial terms (not relicensed by K12 Comp); see https://k12comp.com/terms/#illinois-data",
+ "self_report_note": "Self-reported by districts to ISBE. ISBE provides the data as is.",
+ "source_citation": "ISBE (DSA data)",
+ "state": "IL",
+ "terms_notice": "Illinois data on K12 Comp is derived from Illinois State Board of Education (ISBE) data. Source: ISBE (DSA data). It is subject to ISBE's non-commercial terms and is not relicensed by K12 Comp. Person names are removed; values are otherwise shown as ISBE published them. Self-reported by districts to ISBE. ISBE provides the data as is."
+}

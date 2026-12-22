@@ -1,0 +1,67 @@
+{
+ "district": "East Coloma SD 12",
+ "isbe_district_codes": [
+  {
+   "datasets": [
+    "sup"
+   ],
+   "first_school_year": "2012-13",
+   "il_rcdt": "47098012002",
+   "last_school_year": "2012-13",
+   "state_district_ids": [
+    "47-098-0120-02"
+   ]
+  }
+ ],
+ "license": "ISBE non-commercial terms (not relicensed by K12 Comp); see https://k12comp.com/terms/#illinois-data",
+ "nces_leaid": "1713020",
+ "null_label": "Not collected",
+ "page": "/il/east-coloma-sd-12-1713020/",
+ "self_report_note": "Self-reported by districts to ISBE. ISBE provides the data as is.",
+ "source_citation": "ISBE (DSA data)",
+ "sources": [
+  {
+   "dataset": "sup",
+   "label": "SY2013-2017-ATSB-Reports.xlsx",
+   "retrieved_at": "2026-10-19T15:21:58Z",
+   "sha256": "578962e416d160be43a09c3e461d5989e15534793f7f1d03dd29dc93dee9d6b1",
+   "url": "https://www.isbe.net/Documents/SY2013-2017-ATSB-Reports.xlsx"
+  }
+ ],
+ "state": "IL",
+ "superintendent_pay": {
+  "rows": [
+   {
+    "district": "East Coloma SD 12",
+    "fte_mark": null,
+    "il_annuities": "0",
+    "il_base_salary": "94554.96",
+    "il_bonus": "0",
+    "il_fte": "1",
+    "il_fte_salary": "94554.96",
+    "il_other_benefits": "24952.44",
+    "il_rcdts": "470980120020000",
+    "il_retirement_enhancements": "9810.36",
+    "il_sick_days": "15",
+    "il_vacation_days": "15",
+    "match_basis": "isbe_renumber",
+    "nces_leaid": "1713020",
+    "page_ref": "sheet '2013' row 124559",
+    "retrieved_at": "2026-10-19T15:21:58Z",
+    "school_year": "2012-13",
+    "sha256": "578962e416d160be43a09c3e461d5989e15534793f7f1d03dd29dc93dee9d6b1",
+    "source_agency": "Illinois State Board of Education, EIS Administrator and Teacher Salary and Benefits data (district self-reported; ISBE provides data AS IS)",
+    "source_doc": "ISBE EIS Salary Data Set 2013-2017 (SY2013-2017-ATSB-Reports.xlsx, sheet 2013)",
+    "source_url": "https://www.isbe.net/Documents/SY2013-2017-ATSB-Reports.xlsx",
+    "state_district_id": "47-098-0120-02",
+    "title": "District Superintendent"
+   }
+  ],
+  "status": "published"
+ },
+ "teacher_salary_study": {
+  "rows": [],
+  "status": "Not collected"
+ },
+ "terms_notice": "Illinois data on K12 Comp is derived from Illinois State Board of Education (ISBE) data. Source: ISBE (DSA data). It is subject to ISBE's non-commercial terms and is not relicensed by K12 Comp. Person names are removed; values are otherwise shown as ISBE published them. Self-reported by districts to ISBE. ISBE provides the data as is."
+}

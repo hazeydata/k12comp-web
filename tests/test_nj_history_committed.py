@@ -25,6 +25,7 @@ import nj_indexing as I
 import nj_district_summaries as S
 import k12_indexing_helpers as X
 import k12_district_summaries_helpers as Y
+import k12_il_helpers as IL  # K12-IL-SITE-001: the IL files and the IL additions to /, /terms/, llms.txt and sitemap.xml
 
 STATEWIDE = "data/nj/nj-district-staff-history.csv"
 # {committed file: (bytes in the fresh build, bytes in the committed file)}; each must occur exactly once in the build output.
@@ -76,7 +77,7 @@ def expected_indexing(rel, want):
     if rel == "nj/index.html":
         return I.rewrite_nj(text(want), indexing_model()).encode("utf-8")
     if rel == "sitemap.xml":
-        pages = {r: I.read(os.path.join(H.ROOT, *r.split("/"))) for r in I.html_files(H.ROOT)}
+        pages = {r: I.read(os.path.join(H.ROOT, *r.split("/"))) for r in I.html_files(H.ROOT) if not IL.is_il_path(r)}  # K12-IL-SITE-001 pages: tests/test_il_site.py
         return I.render_sitemap(text(want), pages).encode("utf-8")
     m = re.fullmatch(r"nj/[a-z0-9-]+-(\d{7})/index\.html", rel)
     if m:
@@ -163,7 +164,7 @@ class CommittedBuild(unittest.TestCase):
         bad = []
         for r in rels:
             p = os.path.join(H.ROOT, *r.split("/"))
-            if not os.path.isfile(p) or H.rb(p) != expected_final(r, H.rb(os.path.join(out, *r.split("/")))):
+            if not os.path.isfile(p) or IL.undo(r, H.rb(p)) != expected_final(r, H.rb(os.path.join(out, *r.split("/")))):  # K12-IL-SITE-001: llms.txt, sitemap.xml
                 bad.append(r)
         self.assertEqual(bad, [])
         self.assertTrue(set(SCOPED_EDITS) <= set(rels))
@@ -260,7 +261,7 @@ class CommittedBuild(unittest.TestCase):
         self.assertEqual(len(have), 21)
         for c in model.counties:
             self.assertEqual(H.rb(os.path.join(H.ROOT, *I.hub_rel(c).split("/"))), I.render_hub(model, c).encode("utf-8"), c)
-        self.assertEqual(H.rt(os.path.join(H.ROOT, "index.html")), I.rewrite_home(X.at_base("index.html").decode("utf-8"), model))
+        self.assertEqual(IL.undo("index.html", H.rt(os.path.join(H.ROOT, "index.html"))), I.rewrite_home(X.at_base("index.html").decode("utf-8"), model))  # K12-IL-SITE-001
         self.assertEqual(sorted(os.listdir(os.path.join(H.ROOT, "nj", "county"))), sorted(I.county_slug(c) for c in model.counties))
 
     def test_no_stale_committed_history_csv(self):

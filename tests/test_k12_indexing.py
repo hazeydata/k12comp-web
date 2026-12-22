@@ -26,6 +26,7 @@ import nj_indexing as I  # noqa: E402
 import nj_district_summaries as DSTOOL  # noqa: E402
 import k12_district_summaries_helpers as DS  # noqa: E402
 import k12_deadlink_helpers as deadlink  # noqa: E402
+import k12_il_helpers as IL  # noqa: E402  (K12-IL-SITE-001: IL pages, and the IL additions to /, /terms/, llms.txt and sitemap.xml)
 
 BASE = "7e99b60ee83a606550ce9e353fef8fcb06047996"  # web main before this ticket
 SITE = "https://k12comp.com"
@@ -376,7 +377,7 @@ class Committed(unittest.TestCase):
     def test_tool_check_passes_on_the_committed_tree(self):
         rc, out = run_tool(ROOT, "--check")
         self.assertEqual(rc, 0, out)
-        self.assertIn("21 county hubs, 586 districts, 24 disambiguated titles, 611 sitemap URLs; 0 files stale", out)
+        self.assertIn("21 county hubs, 586 districts, 24 disambiguated titles, 1581 sitemap URLs; 0 files stale", out)  # K12-IL-SITE-001: 611 + /il/ + 969
         self.assertEqual(I.RELEASE_DATE, "2026-11-24")
 
     # AC 3-5
@@ -479,13 +480,13 @@ class Committed(unittest.TestCase):
         self.assertEqual(title(self.pages["nj/franklin-twp-3405490/index.html"]), "Franklin Twp (Somerset Co) superintendent salary, 2026-27")
         # noindex pages unchanged
         for r in NOINDEX:
-            self.assertEqual(self.pages[r], self.base_pages[r], r)
+            self.assertEqual(IL.undo(r, self.pages[r]), self.base_pages[r], r)  # K12-IL-SITE-001: the /terms/ Illinois section undone
         self.assertEqual({r for r, p in self.pages.items() if noindex(p)}, NOINDEX)
 
     # AC 14-15
     def test_sitemap_and_robots(self):
         self.assertEqual(sitemap_problems(ROOT), [])
-        got = sitemap_urls(ROOT)
+        got = [(u, d) for u, d in sitemap_urls(ROOT) if not u.startswith(SITE + "/il/")]  # K12-IL-SITE-001: /il/ + 969, pinned in test_il_site
         self.assertEqual(len(got), 611)
         old = dict(sitemap_urls(self.base))
         self.assertEqual(len(old), 590)
@@ -525,7 +526,7 @@ class Committed(unittest.TestCase):
         self.assertEqual(n, 586)
         # / and /nj/: only the "By county" list and the /nj/ h1
         for rel in ("index.html", "nj/index.html"):
-            s = re.sub(r'<section(?: class="section")? aria-labelledby="by-county">.*?</section>\n', "", self.pages[rel])
+            s = re.sub(r'<section(?: class="section")? aria-labelledby="by-county">.*?</section>\n', "", IL.undo(rel, self.pages[rel]))  # K12-IL-SITE-001's / section undone
             s = s.replace("<h1>New Jersey superintendent salaries, 586 districts</h1>", "<h1>New Jersey districts (586)</h1>")
             self.assertEqual(s, self.base_pages[rel], rel)
 
@@ -533,7 +534,8 @@ class Committed(unittest.TestCase):
         out = subprocess.run(["git", "-C", ROOT, "diff", "--name-only", BASE, "--", "charts", "api", "data", "robots.txt", ".github",
                               "_config.yml", "llms.txt"], capture_output=True, check=True, text=True).stdout
         out = "".join(ln + "\n" for ln in out.splitlines() if ln != ".github/workflows/k12-link-monitor.yml"  # K12-LINK-MONITOR-001
-                      and ln not in deadlink.WWP_FILES)  # K12-UPKEEP-002: URL-only, pinned in test_k12_upkeep_002
+                      and ln not in deadlink.WWP_FILES  # K12-UPKEEP-002: URL-only, pinned in test_k12_upkeep_002
+                      and not IL.is_il_change(ln))  # K12-IL-SITE-001: api/v1/il/, data/il/ and the llms.txt IL block, pinned in test_il_site
         self.assertEqual(out, "")
         # K12-DISTRICT-SUMMARIES-001: style.css gains exactly the one summary rule (pinned in tests/test_k12_district_summaries.py), nothing else
         css = subprocess.run(["git", "-C", ROOT, "diff", "-U0", BASE, "--", "style.css"], capture_output=True, check=True, text=True).stdout
@@ -584,7 +586,12 @@ class ScratchTree(unittest.TestCase):
             committed = sha_tree(self.d)
             # K12-UPKEEP-002: the committed WW-P files differ from this rebuild by the URL only (pinned in test_k12_upkeep_002)
             def patch(d, root):
-                d = dict(d)
+                d = {k: v for k, v in d.items() if not IL.is_il_path(k.replace(os.sep, "/"))}  # K12-IL-SITE-001: IL pages (not in the 7e99b60e base)
+                for rel in IL.SHARED:  # and the IL additions to / and the sitemap, undone
+                    path = os.path.join(root, *rel.split("/"))
+                    if rel in d and os.path.exists(path):
+                        with open(path, "rb") as fh:
+                            d[rel] = hashlib.sha256(IL.undo(rel, fh.read())).hexdigest()
                 for rel in deadlink.WWP_FILES:
                     if rel not in d:
                         continue
