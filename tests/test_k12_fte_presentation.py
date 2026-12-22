@@ -20,6 +20,7 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 import k12_deadlink_helpers as deadlink  # noqa: E402
 import k12_upkeep_helpers as upkeep  # noqa: E402  (K12-NJ-UPKEEP-001: chart3 mobile label)
 import k12_indexing_helpers as X  # noqa: E402  (K12-INDEXING-001: breadcrumb, peers, titles, /nj/ h1 and county list)
+import k12_il_helpers as IL  # noqa: E402  (K12-IL-SITE-001: the IL block at the top of llms.txt)
 import nj_fte_marks as N  # noqa: E402
 import nj_mobile_chart_fit as F  # noqa: E402
 import nj_chart_label_edge as E  # noqa: E402  (K12-CHART-LABEL-EDGE-001: header and axis rule)
@@ -204,7 +205,7 @@ class Strings(unittest.TestCase):
     @needs_git
     def test_about_and_llms_change_only_by_the_insert(self):
         self.assertEqual(rt("about/index.html").replace(N.ABOUT_BLOCK, ""), at_base("about/index.html"))
-        self.assertEqual(rt("llms.txt"), at_base("llms.txt") + N.LLMS_LINE + "\n")
+        self.assertEqual(IL.undo("llms.txt", rt("llms.txt")), at_base("llms.txt") + N.LLMS_LINE + "\n")  # K12-IL-SITE-001's block at the top undone
 
     def test_copy_packet_when_present(self):
         packet = os.environ.get("K12_FTE_COPY_PACKET", "")  # path to the approved writing copy-packet.md (sha256 abd37602...), if available
@@ -750,7 +751,7 @@ class Fixtures(unittest.TestCase):
                 got = rdf(os.path.join(tmp, rel))
                 if rel.endswith(".svg"):
                     got = E.convert(rel, got)  # K12-CHART-LABEL-EDGE-001: the chain's last step (headroom header, axis rule)
-                self.assertEqual(got, X.undo(rel.replace(os.sep, "/"), rt(rel.replace(os.sep, "/"))), rel)  # K12-INDEXING-001 markup undone
+                self.assertEqual(got, IL.undo(rel.replace(os.sep, "/"), X.undo(rel.replace(os.sep, "/"), rt(rel.replace(os.sep, "/")))), rel)  # K12-INDEXING-001 markup and K12-IL-SITE-001's llms.txt block undone
 
 
 class Docs(unittest.TestCase):

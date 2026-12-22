@@ -16,6 +16,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import k12_deadlink_helpers as deadlink  # noqa: E402
 import k12_indexing_helpers as X  # noqa: E402  (K12-INDEXING-001: hubs, /, sitemap)
+import k12_il_helpers as IL  # noqa: E402  (K12-IL-SITE-001: IL files and the IL additions to /, /terms/, llms.txt, sitemap.xml)
 import nj_fte_marks as N  # noqa: E402  (K12-FTE-PRESENTATION-001, see Scope)
 import nj_mobile_chart_fit as F  # noqa: E402
 import nj_chart_label_edge as E  # noqa: E402  (K12-CHART-LABEL-EDGE-001: header)
@@ -377,6 +378,7 @@ class Scope(unittest.TestCase):
                                           or ln == "M\tindex.html" and X.is_this_tickets_page_change("index.html")
                                           or ln == "M\thistory.css" and X.history_css_change_is_this_tickets_block_only())]  # K12-INDEXING-001: Ann's .hist-panels block only
         site = [ln for ln in site if ln.split("\t", 1)[1] != ".github/workflows/k12-link-monitor.yml"]  # K12-LINK-MONITOR-001
+        site = [ln for ln in site if not IL.is_il_change(ln.split("\t", 1)[1])]  # K12-IL-SITE-001 (pinned in test_il_site)
         for ln in site:
             # K12-FTE-PRESENTATION-001 also changes the part-time districts' desktop charts and pages, /nj/, /about/, llms.txt, style.css
             self.assertRegex(ln, r"^M\t(charts/d/\d{7}-(mobile|desktop)\.svg|charts/chart3-nj-salary-distribution-mobile\.svg"

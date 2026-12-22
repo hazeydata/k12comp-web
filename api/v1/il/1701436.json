@@ -1,0 +1,67 @@
+{
+ "district": "Urban Prep West Charter School",
+ "isbe_district_codes": [
+  {
+   "datasets": [
+    "sup"
+   ],
+   "first_school_year": "2020-21",
+   "il_rcdt": "15016906025",
+   "last_school_year": "2020-21",
+   "state_district_ids": [
+    "15-016-9060-25"
+   ]
+  }
+ ],
+ "license": "ISBE non-commercial terms (not relicensed by K12 Comp); see https://k12comp.com/terms/#illinois-data",
+ "nces_leaid": "1701436",
+ "null_label": "Not collected",
+ "page": "/il/urban-prep-west-charter-school-1701436/",
+ "self_report_note": "Self-reported by districts to ISBE. ISBE provides the data as is.",
+ "source_citation": "ISBE (DSA data)",
+ "sources": [
+  {
+   "dataset": "sup",
+   "label": "2021-EIS-Salary-Public-Data-Set.xlsx",
+   "retrieved_at": "2026-10-19T15:29:25Z",
+   "sha256": "cd5ee3c4e4748851f02485b9f0a4b33b846c3b5ab4ff575aaa35a35585aa2ed7",
+   "url": "https://www.isbe.net/Documents/2021-EIS-Salary-Public-Data-Set.xlsx"
+  }
+ ],
+ "state": "IL",
+ "superintendent_pay": {
+  "rows": [
+   {
+    "district": "Urban Prep West Charter School",
+    "fte_mark": "Part-time · 0.5 FTE",
+    "il_annuities": null,
+    "il_base_salary": null,
+    "il_bonus": null,
+    "il_fte": "0.5",
+    "il_fte_salary": null,
+    "il_other_benefits": null,
+    "il_rcdts": "150169060250000",
+    "il_retirement_enhancements": null,
+    "il_sick_days": null,
+    "il_vacation_days": null,
+    "match_basis": "st_leaid_exact",
+    "nces_leaid": "1701436",
+    "page_ref": "sheet 'Sheet1' row 69868",
+    "retrieved_at": "2026-10-19T15:29:25Z",
+    "school_year": "2020-21",
+    "sha256": "cd5ee3c4e4748851f02485b9f0a4b33b846c3b5ab4ff575aaa35a35585aa2ed7",
+    "source_agency": "Illinois State Board of Education, EIS Administrator and Teacher Salary and Benefits data (district self-reported; ISBE provides data AS IS)",
+    "source_doc": "ISBE EIS Salary Data Set 2021 (2021-EIS-Salary-Public-Data-Set.xlsx, sheet Sheet1)",
+    "source_url": "https://www.isbe.net/Documents/2021-EIS-Salary-Public-Data-Set.xlsx",
+    "state_district_id": "15-016-9060-25",
+    "title": "District Superintendent"
+   }
+  ],
+  "status": "published"
+ },
+ "teacher_salary_study": {
+  "rows": [],
+  "status": "Not collected"
+ },
+ "terms_notice": "Illinois data on K12 Comp is derived from Illinois State Board of Education (ISBE) data. Source: ISBE (DSA data). It is subject to ISBE's non-commercial terms and is not relicensed by K12 Comp. Person names are removed; values are otherwise shown as ISBE published them. Self-reported by districts to ISBE. ISBE provides the data as is."
+}

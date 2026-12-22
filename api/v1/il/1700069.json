@@ -1,0 +1,96 @@
+{
+ "district": "Macon-Piatt Spec Educ Jnt Agr",
+ "isbe_district_codes": [
+  {
+   "datasets": [
+    "tss"
+   ],
+   "first_school_year": "2018-19",
+   "il_rcdt": "39055061061",
+   "last_school_year": "2018-19",
+   "state_district_ids": [
+    "39-055-0610-61"
+   ]
+  }
+ ],
+ "license": "ISBE non-commercial terms (not relicensed by K12 Comp); see https://k12comp.com/terms/#illinois-data",
+ "nces_leaid": "1700069",
+ "null_label": "Not collected",
+ "page": "/il/macon-piatt-spec-educ-jnt-agr-1700069/",
+ "self_report_note": "Self-reported by districts to ISBE. ISBE provides the data as is.",
+ "source_citation": "ISBE (DSA data)",
+ "sources": [
+  {
+   "dataset": "tss",
+   "label": "TSS-2019.xlsx",
+   "retrieved_at": "2026-10-19T15:23:03Z",
+   "sha256": "5cf1ffedab534d80f547d84f9d4ec0390d38b8151d80867165e218e65448afe4",
+   "url": "https://www.isbe.net/Documents/TSS-2019.xlsx"
+  }
+ ],
+ "state": "IL",
+ "superintendent_pay": {
+  "rows": [],
+  "status": "Not collected"
+ },
+ "teacher_salary_study": {
+  "rows": [
+   {
+    "ba_begin": "42032",
+    "ba_max": "62186",
+    "ba_years_to_max": "23",
+    "board_paid_trs_pct": "9.9",
+    "contract_expiration_month": "2022-06",
+    "contract_expiration_raw": "2022-06-01 (Excel date)",
+    "district": "Macon-Piatt Spec Educ Jnt Agr",
+    "early_retirement_program": null,
+    "enrollment_range": "Under 500",
+    "extraction_method": "state_xlsx",
+    "fact_check_status": "unchecked",
+    "fips_county": null,
+    "highest_additional_hours": "32",
+    "highest_education_level": "Master's",
+    "highest_scheduled_salary": "75131",
+    "il_leaid_ccd_source_url": null,
+    "il_leaid_ccd_st_leaid": null,
+    "il_rcdt": "39055061061",
+    "il_school_year_raw": "2019",
+    "leaid_na_reason": null,
+    "local_affiliation": "IEA-NEA",
+    "longevity_highest_max": "82527",
+    "longevity_provided": "1",
+    "ma30_begin": "46978",
+    "ma30_max": "75131",
+    "ma30_years_to_max": "23",
+    "ma_10th_year_salary": "50021",
+    "ma_begin": "44780",
+    "ma_max": "67813",
+    "ma_years_to_max": "23",
+    "match_basis": "st_leaid_exact",
+    "merit_performance_program": null,
+    "month_schedule_adopted": "August",
+    "nces_leaid": "1700069",
+    "nces_leaid_method": "st_leaid",
+    "nces_leaid_ref_year": "2025-26",
+    "page_ref": "sheet 'TSS 2019' row 668",
+    "personal_leave_days": "4",
+    "retrieved_at": "2026-10-19T15:23:03Z",
+    "salary_program": "Salary Schedule",
+    "schedule_name": "teacher salary schedule (district summary, ISBE Teacher Salary Study)",
+    "school_year": "2018-19",
+    "severance_pay": null,
+    "sha256": "5cf1ffedab534d80f547d84f9d4ec0390d38b8151d80867165e218e65448afe4",
+    "sick_leave_bank": "Yes",
+    "signed_written_agreement": "Yes",
+    "source_agency": "Illinois State Board of Education, Teacher Salary Study (district self-reported survey; ISBE provides data AS IS)",
+    "source_doc_type": "state_file",
+    "source_url": "https://www.isbe.net/Documents/TSS-2019.xlsx",
+    "state": "IL",
+    "state_district_id": "39-055-0610-61",
+    "years_to_highest": "23"
+   }
+  ],
+  "status": "published"
+ },
+ "terms_notice": "Illinois data on K12 Comp is derived from Illinois State Board of Education (ISBE) data. Source: ISBE (DSA data). It is subject to ISBE's non-commercial terms and is not relicensed by K12 Comp. Person names are removed; values are otherwise shown as ISBE published them. Self-reported by districts to ISBE. ISBE provides the data as is."
+}

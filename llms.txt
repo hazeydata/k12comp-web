@@ -1,3 +1,14 @@
+# K12 Comp (Illinois)
+Illinois pages: /il/ (hub, 969 districts) and /il/<slug>-<nces_leaid>/ (one page per NCES LEAID). No county hubs.
+JSON per district: /api/v1/il/<nces_leaid>.json = {district, nces_leaid, state, page, isbe_district_codes:[...], superintendent_pay:{status, rows:[...]}, teacher_salary_study:{status, rows:[...]}, sources:[...], terms_notice, license, source_citation, self_report_note, null_label}. Index: /api/v1/il/index.json.
+CSV downloads: /data/il/il-superintendent-contract.csv and /data/il/il-teacher-salary-study.csv: every ISBE-derived column verbatim except the four person-name columns, plus il_terms_notice on every row.
+Terms: Illinois data on K12 Comp is derived from Illinois State Board of Education (ISBE) data. Source: ISBE (DSA data). It is subject to ISBE's non-commercial terms and is not relicensed by K12 Comp. Person names are removed; values are otherwise shown as ISBE published them.
+Self-report: Self-reported by districts to ISBE. ISBE provides the data as is.
+No names: superintendents appear by title only. The source file's four person-name columns are never published, in any form.
+Values: strings as published. A blank is "Not collected" (null in JSON); a published 0 stays 0. No totals, averages, changes, scaling by FTE or filled gaps. Rows with il_fte below 1 are marked "Part-time · {fte} FTE" ("Reported as {fte} FTE" at 0).
+Longevity: longevity_provided keeps ISBE's codes; ISBE's key is Y = 1, N = 2.
+(End of Illinois section.)
+
 # K12 Comp (New Jersey)
 JSON per district: /api/v1/nj/<nces_leaid>.json = {district, nces_leaid, superintendent_contracts:[rows], salary_cells:[rows], contract_terms:[rows], sources:[{label, url|null, sha256, agency, retrieved_at|received_at}]}. Row fields are verbatim allowlisted source columns (no person names, no free text) plus display fields salary_not_reported, term_ends_before_year, null_label, grid_table and label.
 No estimates: values are as reported; nothing is imputed, rounded or computed.
