@@ -85,8 +85,8 @@ def cell(col, v, i, money=False, numeric=True):
         mark = f' <span class="badge">{esc(badge(v))}</span>' if D.is_part_time(v) else ""
         return f"<td{num} {attrs}>{esc(v)}{mark}</td>"
     if col == "longevity_provided":
-        key = C.LONGEVITY_CELL.get(v)
-        return f'<td {attrs}>{esc(v)}' + (f' <span class="muted">{esc(key)}</span>' if key else "") + "</td>"
+        letter = C.LONGEVITY_CELL.get(v)
+        return f'<td {attrs}>{esc(v)}' + (f' <span class="muted">{esc(letter)}</span>' if letter else "") + "</td>"
     if D.NUMERIC.fullmatch(v):
         shown = D.money(v) if money else D.group_thousands(v)
         zero = f' <span class="muted">({esc(C.ZERO_MARK)})</span>' if D.is_zero(v) else ""

@@ -1,7 +1,7 @@
 """Build the Illinois pages into the site tree (K12-IL-SITE-001). See docs/il-site.md.
 
     python3 -m tools.il_site.build --data-dir .il-inputs              # the two pinned CSVs in a directory
-    python3 -m tools.il_site.build --k12comp-repo /workspace/.cache/k12comp   # git show <pinned commit>:data/<file>
+    python3 -m tools.il_site.build --k12comp-repo <k12comp-clone>   # git show <pinned commit>:data/<file>
     add --check to write nothing and exit 1 if any IL output or shared-file edit is missing or stale.
 
 Writes (and owns) every file under il/, api/v1/il/ and data/il/; files there that the build no longer produces are removed. In the shared

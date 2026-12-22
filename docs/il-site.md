@@ -36,8 +36,8 @@ header. No other k12comp file is read; a path under a `raw/` directory is refuse
 
 ```
 python3 -m tools.il_site.build --data-dir .il-inputs
-python3 -m tools.il_site.build --k12comp-repo /workspace/.cache/k12comp
-python3 -m tools.il_site.build --k12comp-repo /workspace/.cache/k12comp --check   # exit 1 if anything is stale
+python3 -m tools.il_site.build --k12comp-repo <k12comp-clone>
+python3 -m tools.il_site.build --k12comp-repo <k12comp-clone> --check   # exit 1 if anything is stale
 ```
 
 Output, all deterministic (a second run changes no byte):
@@ -92,7 +92,7 @@ Creative Commons licence URL.
 
 ```
 python3 tools/il_release_guard.py --data-dir .il-inputs
-python3 tools/il_release_guard.py --k12comp-repo /workspace/.cache/k12comp
+python3 tools/il_release_guard.py --k12comp-repo <k12comp-clone>
 ```
 
 Exit 0 = every check ran with 0 hits; 1 = hits; 2 = a check could not run (missing input, hash mismatch, no base commit), which is a
@@ -109,7 +109,7 @@ path (GitHub Pages from `main`). If it is ever run on this tree, it needs the IL
 ## Tests
 
 ```
-QRUN_OWNER=implement /workspace/tools/boxtest/qrun pytest tests/test_il_site.py tests/test_il_release_guard.py
+QRUN_OWNER=implement <qrun> pytest tests/test_il_site.py tests/test_il_release_guard.py
 ```
 
 Inputs come from `$K12_IL_DATA_DIR`, else `.il-inputs/`, else `$K12_DATA_REPO` (its `data/` files, sha-checked, or `git show` at the

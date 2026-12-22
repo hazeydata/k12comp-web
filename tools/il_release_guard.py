@@ -1,7 +1,7 @@
 """Fail-closed publish guard and leak check for the Illinois pages (K12-IL-SITE-001, AC 19). It never deploys.
 
     python3 tools/il_release_guard.py --data-dir .il-inputs [--site .]
-    python3 tools/il_release_guard.py --k12comp-repo /workspace/.cache/k12comp [--site .]
+    python3 tools/il_release_guard.py --k12comp-repo <k12comp-clone> [--site .]
 
 Exit 0 only when every check ran and found nothing; 1 on any hit; 2 when a check could not run (that is a failure too).
 Checks, all on the published tree (what GitHub Pages serves: dot/underscore paths and the Jekyll excludes are skipped):
