@@ -38,15 +38,16 @@ class Committed(unittest.TestCase):
         rc, out = run_guard(ROOT)
         self.assertEqual(rc, 0, out[-3000:])
         self.assertIn("il_release_guard: 0 hit(s): PASS", out)
-        self.assertIn("1943 IL files", out)
+        self.assertIn("1944 IL files", out)  # 1943 + il/il.css
         self.assertIn("2960 base files checked", out)
         self.assertIn("11385 superintendent rows", out)
 
     def test_allowlist_is_explicit_and_narrow(self):
-        ok = ["il/index.html", "il/payson-cusd-1-1730990/index.html", "api/v1/il/1730990.json", "api/v1/il/index.json",
+        ok = ["il/index.html", "il/il.css", "il/payson-cusd-1-1730990/index.html", "api/v1/il/1730990.json", "api/v1/il/index.json",
               "api/v1/il/index.html", "data/il/il-superintendent-contract.csv", "data/il/il-teacher-salary-study.csv"]
         bad = ["il/raw/x.csv", "il/x.html", "il/Payson-1730990/index.html", "api/v1/il/1730990.csv", "api/v1/il/17309900.json",
-               "data/il/il-superintendent_contract.csv", "data/il/names.csv", "il/county/cook/index.html", "api/v1/il/x/index.json"]
+               "data/il/il-superintendent_contract.csv", "data/il/names.csv", "il/county/cook/index.html", "api/v1/il/x/index.json",
+               "il/style.css", "il/il.js", "il/payson-cusd-1-1730990/il.css", "api/v1/il/il.css", "data/il/il.css"]
         self.assertTrue(all(G.IL_PATHS.fullmatch(p) for p in ok))
         self.assertFalse(any(G.IL_PATHS.fullmatch(p) for p in bad))
 
@@ -169,6 +170,15 @@ class Planted(unittest.TestCase):
     def test_planted_raw_directory_fails(self):
         self.add("raw/il_eis_2024.csv", b"a,b\n")
         self.assertHit("raw/: raw file or raw/ directory in the tree")
+
+    def test_planted_cc_by_in_the_il_stylesheet_fails(self):
+        self.plant("il/il.css", lambda t: t + "/* CC BY 4.0 */\n")
+        self.assertHit("il/il.css: CC BY claim on an IL output")
+
+    def test_planted_name_in_the_il_stylesheet_fails(self):
+        r = self.sup[0]
+        self.plant("il/il.css", lambda t: t + f'.x::before{{content:"{r["il_first_name"]} {r["il_last_name"]}"}}\n')
+        self.assertHit("il/il.css: superintendent person name in output")
 
     def test_planted_cc_by_fails(self):
         self.plant(self.page, lambda t: t.replace("</main>", "<p>License: CC BY 4.0</p></main>", 1))

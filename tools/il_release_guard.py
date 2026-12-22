@@ -7,7 +7,7 @@ Exit 0 only when every check ran and found nothing; 1 on any hit; 2 when a check
 Checks, all on the published tree (what GitHub Pages serves: dot/underscore paths and the Jekyll excludes are skipped):
   pin        both IL inputs match pin.json sha256 before anything else is read (AC 1);
   build      the IL files and the four shared-file edits equal a fresh build from the pinned inputs (AC 2-8, 13-14);
-  paths      IL paths are explicitly allowlisted (il/, api/v1/il/, data/il/); every other published file must exist in the base
+  paths      IL paths are explicitly allowlisted (il/ including the IL-only stylesheet il/il.css, api/v1/il/, data/il/); every other published file must exist in the base
              commit; any raw/ path or spreadsheet (.xlsx/.xls/.xlsm/.xlsb) anywhere in the tree is a hit (AC 19);
   nj         every base-commit file is still there and byte-identical, except the four shared files, which must equal the base once the
              IL additions are stripped (AC 11-12);
@@ -42,7 +42,7 @@ from tools.il_site import data as D  # noqa: E402
 BASE = "91e6dc350ed82dd1334f7995983a33bb2d75af04"  # k12comp-web main before K12-IL-SITE-001
 SHARED = ("index.html", "terms/index.html", "llms.txt", "sitemap.xml")
 JEKYLL_EXCLUDE = {"docs", "tests", "tools", "Gemfile", "Gemfile.lock", "node_modules", "vendor"}
-IL_PATHS = re.compile(r"il/index\.html|il/[a-z0-9-]+-\d{7}/index\.html|api/v1/il/\d{7}\.json|api/v1/il/index\.json"
+IL_PATHS = re.compile(r"il/index\.html|il/il\.css|il/[a-z0-9-]+-\d{7}/index\.html|api/v1/il/\d{7}\.json|api/v1/il/index\.json"
                       r"|api/v1/il/index\.html|data/il/il-superintendent-contract\.csv|data/il/il-teacher-salary-study\.csv")
 IL_ROOTS = ("il/", "api/v1/il/", "data/il/")
 RAW_EXT = (".xlsx", ".xls", ".xlsm", ".xlsb")
@@ -365,6 +365,10 @@ def run(site=ROOT, data_dir=None, k12comp_repo=None, repo=ROOT, base=BASE, log=p
             if CC_BY.search(text):
                 hits.append(f"{rel}: CC BY claim on an IL output")
             scan = "\n".join(json_strings(doc))
+        elif rel == "il/il.css":  # the IL-only stylesheet: no notice needed, but scanned for names, name columns, CC BY and unknown words
+            if CC_BY.search(text):
+                hits.append(f"{rel}: CC BY claim on an IL output")
+            scan = text
         else:
             scan = page_text(text)
             # the notice must be visible page text (not only inside JSON-LD or an attribute)

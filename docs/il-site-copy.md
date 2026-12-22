@@ -48,6 +48,15 @@ fields (for example `board_paid_trs_pct` 3,388 zeros, `ma30_begin` 996), so the 
 - Cell: the code as published plus ISBE's letter, **1 (Y)** / **2 (N)**.
 - Note under the TSS table: "Longevity provided is shown as the code ISBE published, with ISBE's key: Y = 1, N = 2."
 
+## Swipe cue (`SWIPE_CUE`, dataviz AC 16 edit 3)
+
+> Swipe sideways to see all columns.
+
+Where: a `p.il-cue` (`aria-hidden`) directly above the superintendent and Teacher Salary Study tables on every district page that has
+them. `il/il.css` shows it at 640 px and narrower only, as NJ's `.guide-cue` does. The `/il/` hub has no cue: on mobile its rows stack
+into cards labelled with `HUB_COLS` ("NCES LEAID", "Superintendent pay (EIS)", "Teacher Salary Study"), which `il/il.css` takes from
+`copy.py` at build time.
+
 ## Other draft strings (lower risk, same file)
 
 Hub and page titles and descriptions, the h2s, table column labels (`SUP_LABELS`, `TSS_LABELS`), the part-time note (`FTE_NOTE`; the

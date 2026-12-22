@@ -22,6 +22,9 @@ NJ_LICENCE_P = ("<p>CC BY 4.0. Attribution: NJDOE, NCES, district source documen
 SUP_CSV_URL = "/data/il/il-superintendent-contract.csv"
 TSS_CSV_URL = "/data/il/il-teacher-salary-study.csv"
 API_INDEX_URL = "/api/v1/il/index.json"
+CSS_PATH = "/il/il.css"
+STYLE_LINK = '<link rel="stylesheet" href="/style.css">'
+IL_STYLE_LINK = f'<link rel="stylesheet" href="{CSS_PATH}">'
 
 
 # ---------- chrome ----------
@@ -42,8 +45,12 @@ class Chrome:
         if C.FOOTER_CREDIT not in self.foot:
             raise D.BuildError("/nj/ footer credit line not found")
 
-    def page(self, path, title, desc, main, jsonld=(), robots=None):
+    def page(self, path, title, desc, main, jsonld=(), robots=None, il_css=False):
         head = self.head
+        if il_css:  # /il/ and the district pages: il/il.css after style.css (style.css itself is never changed, AC 11)
+            if head.count(STYLE_LINK) != 1:
+                raise D.BuildError("/nj/ head does not link /style.css exactly once")
+            head = head.replace(STYLE_LINK, STYLE_LINK + IL_STYLE_LINK, 1)
         url = C.SITE + path
         for pat, val in ((r"<title>[^<]*</title>", f"<title>{esc(title)}</title>"),
                          (r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{esc(desc)}">'),
@@ -103,6 +110,61 @@ def years_text(years):
     return C.YEARS.format(first=years[0], last=years[-1])
 
 
+def cue():
+    return f'<p class="il-cue" aria-hidden="true">{esc(C.SWIPE_CUE)}</p>'
+
+
+# ---------- il/il.css ----------
+CSS_HEAD = ("/* K12-IL-SITE-001: the IL-only stylesheet (dataviz AC 16 edits 1-4). Written by tools/il_site/build.py from "
+            "tools/il_site/render.py; do not edit by hand. Linked from /il/ and every /il/<slug>-<leaid>/ page after /style.css, "
+            "which is never changed. See docs/il-site-layout-notes.md. */\n")
+CSS_RULES = (
+    # 1. no mid-word or mid-number breaks in any IL table (style.css sets body{overflow-wrap:anywhere})
+    "table.il-sup th,table.il-sup td,table.il-tss th,table.il-tss td,table.il-codes th,table.il-codes td,"
+    "table.il-districts th,table.il-districts td{overflow-wrap:normal;word-break:normal}",
+    # 2. the wide tables are as wide as their content and scroll inside their box at every width; numbers, years and codes stay on one line
+    "table.il-sup,table.il-tss{width:max-content}",
+    "table.il-sup tbody th,table.il-sup td.num,table.il-tss thead th,table.il-tss td.num,table.il-codes td.mono,table.il-codes td:nth-of-type(3)"
+    "{white-space:nowrap}",
+    # text cells (title, source link, published text values) wrap between words inside a set width; a nowrap number sets its own width
+    "table.il-sup td,table.il-tss td,table.il-sup thead th{width:8em}",
+    'table.il-sup td[data-col="source"]{width:18em}',
+    "table.il-tss tbody th{width:12em;min-width:12em}",
+    ".table-wrap.il-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}",
+    # 3. sticky first column (School year / Field), as NJ's guide tables (.grid tr>th:first-child); the corner cell sits above both
+    "table.il-sup tr>th:first-child,table.il-tss tr>th:first-child{position:sticky;left:0;z-index:1;background:var(--white);"
+    "box-shadow:inset -1px 0 0 var(--line)}",
+    "table.il-sup thead th,table.il-tss thead th{z-index:2}",
+    "table.il-sup thead tr>th:first-child,table.il-tss thead tr>th:first-child{z-index:3;background:var(--surface)}",
+    "table.il-sup tbody tr:hover>th:first-child,table.il-tss tbody tr:hover>th:first-child{background:var(--surface)}",
+    ".il-cue{display:none}",
+)
+
+
+def css_mobile():
+    """<=640 px: the scrolling box keeps overflow-x:auto (style.css sets .table-wrap{overflow:visible} there), the swipe cue shows, and
+    the /il/ hub rows stack into labelled cards (labels from copy.HUB_COLS; no id="districts")."""
+    lab = "".join(f'table.il-districts td:nth-of-type({i})::before{{content:"{c}"}}' for i, c in enumerate(C.HUB_COLS[1:], 1))
+    return ("@media (max-width:640px){"
+            ".table-wrap.il-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:16px}"
+            ".il-cue{display:block;margin:0 0 8px;font-size:14px;font-weight:500;color:var(--muted)}"
+            "table.il-tss tbody th{width:9em;min-width:9em;font-size:14px}"
+            "table.il-sup th,table.il-sup td,table.il-tss th,table.il-tss td{padding:12px}"
+            "table.il-districts,table.il-districts tbody,table.il-districts tr,table.il-districts th,table.il-districts td{display:block;width:auto}"
+            "table.il-districts thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}"
+            "table.il-districts caption{display:block;padding:0 0 16px}"
+            "table.il-districts tr{border:1px solid var(--line);border-radius:16px;margin:0 0 12px;padding:16px}"
+            "table.il-districts th,table.il-districts td{border:0;padding:0;text-align:left}"
+            "table.il-districts td+td{padding-top:8px}"
+            "table.il-districts th a{font-size:18px}"
+            "table.il-districts td::before{color:var(--muted);font-family:var(--mono);font-size:12px;text-transform:uppercase;display:block}"
+            + lab + "}")
+
+
+def il_css():
+    return CSS_HEAD + "\n".join(CSS_RULES) + "\n" + css_mobile() + "\n"
+
+
 # ---------- district page ----------
 def codes_section(d):
     rows = []
@@ -112,7 +174,7 @@ def codes_section(d):
                     f'<td>{esc(C.YEARS.format(first=e["first_school_year"], last=e["last_school_year"]))}</td><td>{esc(files)}</td></tr>')
     head = "".join(f'<th scope="col">{esc(c)}</th>' for c in C.CODES_COLS)
     return (f'<section aria-labelledby="codes"><h2 id="codes">{esc(C.CODES_H2)}</h2><p class="note">{esc(C.CODES_SUB)}</p>'
-            f'<div class="table-wrap" tabindex="0" role="region" aria-label="{esc(C.CODES_H2)}"><table class="il-codes">'
+            f'<div class="table-wrap il-scroll" tabindex="0" role="region" aria-label="{esc(C.CODES_H2)}"><table class="il-codes">'
             f'<caption class="sr-only">{esc(C.CODES_H2)}</caption><thead><tr>{head}</tr></thead><tbody>{"".join(rows)}</tbody>'
             "</table></div></section>")
 
@@ -140,7 +202,7 @@ def sup_section(d):
     if any(D.is_part_time(r["il_fte"]) for _, r in d.sup):
         notes += f'<p class="note" id="il-fte-note">{esc(C.FTE_NOTE)}</p>'
     return (h + f'<p class="note">{esc(C.SUP_SUB)}</p>'
-            f'<div class="table-wrap" tabindex="0" role="region" aria-label="{esc(C.SUP_H2)}"><table class="il-sup">'
+            + cue() + f'<div class="table-wrap il-scroll" tabindex="0" role="region" aria-label="{esc(C.SUP_H2)}"><table class="il-sup">'
             f'<caption class="sr-only">{esc(C.SUP_H2)}</caption><thead><tr>{head}</tr></thead><tbody>{"".join(body)}</tbody></table></div>'
             + notes + "</section>")
 
@@ -159,7 +221,7 @@ def tss_section(d):
     body.append(f'<tr><th scope="row">{esc(C.TSS_SOURCE_LABEL)}</th>'
                 + "".join(f'<td data-col="source" data-row="{i}">{source_link(r)}</td>' for i, r in cols) + "</tr>")
     return (h + f'<p class="note">{esc(C.TSS_SUB)}</p>'
-            f'<div class="table-wrap" tabindex="0" role="region" aria-label="{esc(C.TSS_H2)}"><table class="il-tss">'
+            + cue() + f'<div class="table-wrap il-scroll" tabindex="0" role="region" aria-label="{esc(C.TSS_H2)}"><table class="il-tss">'
             f'<caption class="sr-only">{esc(C.TSS_H2)}</caption><thead><tr>{head}</tr></thead><tbody>{"".join(body)}</tbody></table></div>'
             f'<p class="note">{esc(C.ZERO_NOTE)}</p><p class="note" id="il-longevity-note">{esc(C.LONGEVITY_NOTE)}</p></section>')
 
@@ -202,7 +264,7 @@ def district_page(chrome, d, dup_names):
             f'<span aria-current="page">{esc(d.name)}</span></nav><h1>{esc(d.name)}</h1>'
             f'<p class="meta mono">{esc(C.DISTRICT_META.format(leaid=d.leaid))}</p>' + notice_block()
             + codes_section(d) + sup_section(d) + tss_section(d) + sources_section(d) + dl_section(d))
-    return chrome.page(d.path, title, desc, main, [ld(ds, "ld-il"), ld(crumbs, "ld-il-crumbs")])
+    return chrome.page(d.path, title, desc, main, [ld(ds, "ld-il"), ld(crumbs, "ld-il-crumbs")], il_css=True)
 
 
 # ---------- hub ----------
@@ -232,7 +294,7 @@ def hub_page(chrome, model):
           "distribution": [{"@type": "DataDownload", "contentUrl": API_INDEX_URL, "encodingFormat": "application/json"},
                            {"@type": "DataDownload", "contentUrl": SUP_CSV_URL, "encodingFormat": "text/csv"},
                            {"@type": "DataDownload", "contentUrl": TSS_CSV_URL, "encodingFormat": "text/csv"}]}
-    return chrome.page(C.HUB_PATH, C.HUB_TITLE, C.HUB_DESC.format(n=n), main, [ld(ds, "ld-il")])
+    return chrome.page(C.HUB_PATH, C.HUB_TITLE, C.HUB_DESC.format(n=n), main, [ld(ds, "ld-il")], il_css=True)
 
 
 # ---------- API ----------

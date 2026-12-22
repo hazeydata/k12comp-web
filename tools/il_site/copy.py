@@ -70,6 +70,9 @@ TSS_LABELS = {
     "personal_leave_days": "Personal leave days", "board_paid_trs_pct": "Board-paid TRS (%)",
 }
 TSS_SOURCE_LABEL = "Source"
+# Mobile-only cue above each wide table (shown at <=640 px by il/il.css, like NJ's .guide-cue; aria-hidden, the table region is
+# keyboard-scrollable). The /il/ hub cards on mobile label each value with HUB_COLS.
+SWIPE_CUE = "Swipe sideways to see all columns."
 CODES_COLS = ("RCDT", "State district ID", "School years", "Files")
 DATASET_SHORT = {"sup": "EIS superintendent", "tss": "Teacher Salary Study"}
 YEARS = "{first} to {last}"

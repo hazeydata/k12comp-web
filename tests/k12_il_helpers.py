@@ -11,7 +11,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from tools.il_site import build as B  # noqa: E402
 
-IL_PATH = re.compile(r"il/index\.html|il/[a-z0-9-]+-\d{7}/index\.html|api/v1/il/(?:\d{7}|index)\.json|api/v1/il/index\.html"
+IL_PATH = re.compile(r"il/index\.html|il/il\.css|il/[a-z0-9-]+-\d{7}/index\.html|api/v1/il/(?:\d{7}|index)\.json|api/v1/il/index\.html"
                      r"|data/il/il-superintendent-contract\.csv|data/il/il-teacher-salary-study\.csv")
 SHARED = ("index.html", "terms/index.html", "llms.txt", "sitemap.xml")
 # this ticket's tools, tests and docs (the tools/ tests/ docs/ prefixes are already allowed by the scope tests that check them)

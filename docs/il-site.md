@@ -43,6 +43,10 @@ python3 -m tools.il_site.build --k12comp-repo <k12comp-clone> --check   # exit 1
 Output, all deterministic (a second run changes no byte):
 
 - `il/index.html`: hub listing all 969 districts (one row per NCES LEAID; superintendent and TSS year ranges, or "Not collected").
+- `il/il.css`: the IL-only stylesheet (dataviz AC 16 edits 1-4), generated from `tools/il_site/render.py` (`il_css()`, labels from
+  `copy.py`). Linked after `/style.css` from `/il/` and every district page (not from `/api/v1/il/`, whose `.api-files` table is styled
+  by `style.css`). `style.css` is never changed (AC 11). `--check` compares it like every other IL output, and stale removal keeps it
+  because the build produces it. See `docs/il-site-layout-notes.md`.
 - `il/<slug>-<leaid>/index.html`: 969 district pages (859 in both files, 21 superintendent-only, 89 TSS-only). Slug = the display
   name, ASCII-folded, lowercased, runs of anything but `a-z0-9` as `-`.
 - `api/v1/il/<leaid>.json` (969), `api/v1/il/index.json`, `api/v1/il/index.html`: same structure as `/api/v1/nj/`.
@@ -96,12 +100,14 @@ python3 tools/il_release_guard.py --k12comp-repo <k12comp-clone>
 ```
 
 Exit 0 = every check ran with 0 hits; 1 = hits; 2 = a check could not run (missing input, hash mismatch, no base commit), which is a
-failure too. It never deploys. Checks: pinned hashes; the tree equals a fresh build; explicit IL path allowlist (`il/`, `api/v1/il/`,
-`data/il/`) and no other new published path; no `raw/` path or spreadsheet anywhere; every base-commit (`91e6dc35`) file present and
+failure too. It never deploys. Checks: pinned hashes; the tree equals a fresh build (including `il/il.css`); explicit IL path
+allowlist (`il/` pages, `il/il.css` by name, `api/v1/il/`, `data/il/`) and no other new published path; no `raw/` path or spreadsheet anywhere; every base-commit (`91e6dc35`) file present and
 byte-identical, the four shared files once the IL additions are stripped; IL JSON key allowlist; CSV headers, per-row notice and
 verbatim cells; 0 superintendent name variants (full name, first last, first middle last, last first, last first middle) in any IL
 file, file path or shared file; 0 name-column identifiers in published files; every word on an IL page or in IL JSON is a word of the
 published source values or the build's copy (so a made-up planted name fails too); ISBE notice present and 0 CC BY claims.
+`il/il.css` carries no notice (it is a stylesheet) but is scanned like the pages for names, name-column identifiers, unknown words and
+CC BY.
 
 The original `k12comp-site` leak check (`k12site/publish/leakcheck.py`) allowlists NJ paths only and is not used by this repo's publish
 path (GitHub Pages from `main`). If it is ever run on this tree, it needs the IL paths added the same way; that is outside this repo.

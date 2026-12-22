@@ -4,7 +4,7 @@
     python3 -m tools.il_site.build --k12comp-repo <k12comp-clone>   # git show <pinned commit>:data/<file>
     add --check to write nothing and exit 1 if any IL output or shared-file edit is missing or stale.
 
-Writes (and owns) every file under il/, api/v1/il/ and data/il/; files there that the build no longer produces are removed. In the shared
+Writes (and owns) every file under il/ (including the IL-only stylesheet il/il.css), api/v1/il/ and data/il/; files there that the build no longer produces are removed. In the shared
 files it adds only: an Illinois link section on / (before "How it works"), an "Illinois data" section on /terms/ (after "Use of the
 data"), an Illinois block at the top of llms.txt, and the IL URLs in sitemap.xml. Each shared edit is stripped and re-inserted, so a
 second run changes no byte and the NJ text around it is never touched (AC 11). Nothing under nj/ is read except /nj/'s page chrome.
@@ -27,6 +27,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 OWNED_DIRS = ("il", "api/v1/il", "data/il")
 SUP_CSV = "data/il/il-superintendent-contract.csv"
 TSS_CSV = "data/il/il-teacher-salary-study.csv"
+CSS_REL = "il/il.css"  # the IL-only stylesheet (render.il_css); owned and checked like every other IL output, so stale removal keeps it
 HOME_ANCHOR = '<section class="section" aria-labelledby="how">'
 HOME_RE = re.compile(r'<section class="section" aria-labelledby="illinois">.*?</section>\n', re.S)
 TERMS_ANCHOR_RE = re.compile(r"<h2>Use of the data</h2><p>.*?</p>", re.S)
@@ -121,7 +122,7 @@ def outputs(site_root, model, pin):
     n = len(model.districts)
     names = [d.name for d in model.districts.values()]
     dups = {x for x in names if names.count(x) > 1}
-    out = {"il/index.html": R.hub_page(chrome, model)}
+    out = {"il/index.html": R.hub_page(chrome, model), CSS_REL: R.il_css()}
     for d in model.order:
         out[d.rel] = R.district_page(chrome, d, dups)
         out[f"api/v1/il/{d.leaid}.json"] = R.district_json(d)

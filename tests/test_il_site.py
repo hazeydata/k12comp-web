@@ -154,9 +154,10 @@ class AC2to3Pages(Fixture):
 
     def test_one_page_per_leaid_and_none_extra(self):
         self.assertEqual(set(self.pages), self.union)
-        dirs = [d for d in os.listdir(os.path.join(ROOT, "il")) if d != "index.html"]
+        dirs = [d for d in os.listdir(os.path.join(ROOT, "il")) if d not in ("index.html", "il.css")]  # il.css: the IL-only stylesheet
         self.assertEqual(len(dirs), 969)
-        self.assertEqual(sorted(os.listdir(os.path.join(ROOT, "il"))), sorted(dirs + ["index.html"]))
+        self.assertTrue(all(os.path.isdir(os.path.join(ROOT, "il", d)) for d in dirs))
+        self.assertEqual(sorted(os.listdir(os.path.join(ROOT, "il"))), sorted(dirs + ["index.html", "il.css"]))
 
     def test_single_file_districts_say_not_collected(self):
         self.assertEqual((len(self.sup_leaids & self.tss_leaids), len(self.sup_leaids - self.tss_leaids),
@@ -386,7 +387,7 @@ class AC9NoNames(Fixture):
         names = G.Names(H.raw_inputs()[D.SUP])
         self.assertGreater(len(names.keys), 8000)
         files = [rel for rel in G.published(ROOT) if G.IL_PATHS.fullmatch(rel)]
-        self.assertEqual(len(files), 1 + 969 + 969 + 2 + 2)
+        self.assertEqual(len(files), 1 + 1 + 969 + 969 + 2 + 2)  # hub, il/il.css, pages, JSON, API index json/html, CSVs
         for rel in files + list(G.SHARED):
             t = H.rd(rel)
             scan = G.page_text(t) if rel.endswith((".html", ".xml")) else t
@@ -545,6 +546,93 @@ class AC11to14SiteWide(Fixture):
             for rel in ["il/index.html", "api/v1/il/index.json", "data/il/il-teacher-salary-study.csv", *G.SHARED,
                         *list(self.pages.values())[:25]]:
                 self.assertEqual(H.rb(rel, site), H.rb(rel), rel)
+
+
+class AC16Layout(Fixture):
+    """Dataviz AC 16 edits 1-4: the IL-only stylesheet il/il.css (style.css is never changed, AC 11)."""
+    LINK = '<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/il/il.css">'
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.css = H.rd("il/il.css")
+        css = re.sub(r"/\*.*?\*/", "", cls.css, flags=re.S)
+        i = css.index("@media (max-width:640px){")
+        cls.desktop, cls.mobile = css[:i], css[i + len("@media (max-width:640px){"):]
+
+    def rule(self, part, selector):
+        """The declarations of the rule whose selector list contains `selector` exactly (one rule, or the test fails)."""
+        found = [decl for sel, decl in re.findall(r"([^{}]+)\{([^{}]*)\}", part) if selector in [x.strip() for x in sel.split(",")]]
+        self.assertTrue(found, selector)
+        return ";".join(found)
+
+    def test_css_is_built_checked_and_kept(self):
+        self.assertEqual(B.CSS_REL, "il/il.css")
+        self.assertTrue(G.IL_PATHS.fullmatch("il/il.css"))
+        from tools.il_site import render as R
+        self.assertEqual(self.css, R.il_css())
+        self.assertIn("il/il.css", B.existing_owned(ROOT))  # owned, so --check compares it and stale removal keeps it (it is in outputs)
+        self.assertEqual(H.at_base("style.css"), H.rb("style.css"))
+
+    def test_linked_from_the_hub_and_every_district_page_once_after_style_css(self):
+        for rel, t in [("il/index.html", H.rd("il/index.html"))] + [(self.pages[k], v) for k, v in self.html.items()]:
+            self.assertEqual(t.count(self.LINK), 1, rel)
+            self.assertEqual(t.count("/il/il.css"), 1, rel)
+        self.assertNotIn("/il/il.css", H.rd("api/v1/il/index.html"))  # its table is .api-files, styled by style.css
+        for rel in ("index.html", "terms/index.html", "nj/index.html"):
+            self.assertNotIn("il.css", H.rd(rel), rel)
+
+    def test_edit1_no_mid_word_breaks(self):
+        for t in ("il-sup", "il-tss", "il-codes", "il-districts"):
+            for c in ("th", "td"):
+                d = self.rule(self.desktop, f"table.{t} {c}")
+                self.assertIn("overflow-wrap:normal", d)
+                self.assertIn("word-break:normal", d)
+
+    def test_edit2_wide_tables_scroll_inside_their_box_at_every_width(self):
+        self.assertIn("width:max-content", self.rule(self.desktop, "table.il-sup"))
+        self.assertIn("width:max-content", self.rule(self.desktop, "table.il-tss"))
+        for sel in ("table.il-sup td.num", "table.il-tss td.num", "table.il-sup tbody th", "table.il-tss thead th", "table.il-codes td.mono"):
+            self.assertIn("white-space:nowrap", self.rule(self.desktop, sel), sel)
+        for part in (self.desktop, self.mobile):  # style.css sets .table-wrap{overflow:visible} at <=640 px; .il-scroll overrides it
+            d = self.rule(part, ".table-wrap.il-scroll")
+            self.assertIn("overflow-x:auto", d)
+            self.assertIn("-webkit-overflow-scrolling:touch", d)
+        for leaid, t in self.html.items():
+            for tbl in re.findall(r'<table class="(il-sup|il-tss)">', t):
+                self.assertIn(f'<div class="table-wrap il-scroll" tabindex="0" role="region" aria-label="'
+                              f'{html.escape(C.SUP_H2 if tbl == "il-sup" else C.TSS_H2)}"><table class="{tbl}">', t, leaid)
+
+    def test_edit3_sticky_first_column_and_corner(self):
+        for t in ("il-sup", "il-tss"):
+            d = self.rule(self.desktop, f"table.{t} tr>th:first-child")
+            for decl in ("position:sticky", "left:0", "z-index:1", "background:var(--white)"):
+                self.assertIn(decl, d)
+            corner = self.rule(self.desktop, f"table.{t} thead tr>th:first-child")
+            self.assertIn("z-index:3", corner)
+            self.assertIn("background:var(--surface)", corner)
+            self.assertIn("z-index:2", self.rule(self.desktop, f"table.{t} thead th"))
+        self.assertIn("--white:#fff", H.rd("style.css"))
+        self.assertIn("--surface:", H.rd("style.css"))
+
+    def test_edit3_swipe_cue_above_each_wide_table_on_mobile_only(self):
+        self.assertEqual(C.SWIPE_CUE, "Swipe sideways to see all columns.")
+        cue = f'<p class="il-cue" aria-hidden="true">{html.escape(C.SWIPE_CUE)}</p>'
+        self.assertIn("display:none", self.rule(self.desktop, ".il-cue"))
+        self.assertIn("display:block", self.rule(self.mobile, ".il-cue"))
+        for leaid, t in self.html.items():
+            wide = len(re.findall(r'<table class="il-(?:sup|tss)">', t))
+            self.assertEqual(t.count(cue), wide, leaid)
+            self.assertEqual(len(re.findall(re.escape(cue) + r'<div class="table-wrap il-scroll"[^>]*><table class="il-(?:sup|tss)">', t)), wide, leaid)
+        self.assertNotIn("il-cue\"", H.rd("il/index.html"))
+
+    def test_edit4_hub_rows_stack_into_labelled_cards_on_mobile_without_id_districts(self):
+        hub = H.rd("il/index.html")
+        self.assertNotIn('id="districts"', hub)
+        self.assertNotIn("#districts", self.css)
+        self.assertIn("display:block", self.rule(self.mobile, "table.il-districts tr"))
+        for i, label in enumerate(C.HUB_COLS[1:], 1):
+            self.assertIn(f'content:"{label}"', self.rule(self.mobile, f"table.il-districts td:nth-of-type({i})::before"))
 
 
 if __name__ == "__main__":
