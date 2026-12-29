@@ -1,0 +1,96 @@
+{
+ "district": "Evanston Dists 65/202 Jnt Agr",
+ "isbe_district_codes": [
+  {
+   "datasets": [
+    "tss"
+   ],
+   "first_school_year": "2016-17",
+   "il_rcdt": "05016065061",
+   "last_school_year": "2016-17",
+   "state_district_ids": [
+    "05-016-0650-61"
+   ]
+  }
+ ],
+ "license": "ISBE non-commercial terms (not relicensed by K12 Comp); see https://k12comp.com/terms/#illinois-data",
+ "nces_leaid": "1700246",
+ "null_label": "Not collected",
+ "page": "/il/evanston-dists-65-202-jnt-agr-1700246/",
+ "self_report_note": "Self-reported by districts to ISBE. ISBE provides the data as is.",
+ "source_citation": "ISBE (DSA data)",
+ "sources": [
+  {
+   "dataset": "tss",
+   "label": "TSS_2017_FINAL.xlsx",
+   "retrieved_at": "2026-10-19T15:23:16Z",
+   "sha256": "aa6319adfe2b803ef004ae1dd78872f2d34bb3fd92759cfac45cd930e4f93ade",
+   "url": "https://www.isbe.net/Documents/TSS_2017_FINAL.xlsx"
+  }
+ ],
+ "state": "IL",
+ "superintendent_pay": {
+  "rows": [],
+  "status": "Not collected"
+ },
+ "teacher_salary_study": {
+  "rows": [
+   {
+    "ba_begin": "47161",
+    "ba_max": "80173",
+    "ba_years_to_max": "15",
+    "board_paid_trs_pct": "8.7",
+    "contract_expiration_month": "2019-08",
+    "contract_expiration_raw": "2019-08-01 (Excel date)",
+    "district": "Evanston Dists 65/202 Jnt Agr",
+    "early_retirement_program": null,
+    "enrollment_range": "Under 500",
+    "extraction_method": "state_xlsx",
+    "fact_check_status": "unchecked",
+    "fips_county": null,
+    "highest_additional_hours": "9",
+    "highest_education_level": "Master's",
+    "highest_scheduled_salary": "106583",
+    "il_leaid_ccd_source_url": null,
+    "il_leaid_ccd_st_leaid": null,
+    "il_rcdt": "05016065061",
+    "il_school_year_raw": null,
+    "leaid_na_reason": null,
+    "local_affiliation": "IEA-NEA",
+    "longevity_highest_max": null,
+    "longevity_provided": "2",
+    "ma30_begin": null,
+    "ma30_max": null,
+    "ma30_years_to_max": null,
+    "ma_10th_year_salary": "73099",
+    "ma_begin": "51405",
+    "ma_max": "88662",
+    "ma_years_to_max": "17",
+    "match_basis": "st_leaid_exact",
+    "merit_performance_program": "Yes",
+    "month_schedule_adopted": "January or before",
+    "nces_leaid": "1700246",
+    "nces_leaid_method": "st_leaid",
+    "nces_leaid_ref_year": "2025-26",
+    "page_ref": "sheet 'Sheet1' row 75",
+    "personal_leave_days": "2",
+    "retrieved_at": "2026-10-19T15:23:16Z",
+    "salary_program": "Salary Schedule",
+    "schedule_name": "teacher salary schedule (district summary, ISBE Teacher Salary Study)",
+    "school_year": "2016-17",
+    "severance_pay": null,
+    "sha256": "aa6319adfe2b803ef004ae1dd78872f2d34bb3fd92759cfac45cd930e4f93ade",
+    "sick_leave_bank": "Yes",
+    "signed_written_agreement": "Yes",
+    "source_agency": "Illinois State Board of Education, Teacher Salary Study (district self-reported survey; ISBE provides data AS IS)",
+    "source_doc_type": "state_file",
+    "source_url": "https://www.isbe.net/Documents/TSS_2017_FINAL.xlsx",
+    "state": "IL",
+    "state_district_id": "05-016-0650-61",
+    "years_to_highest": "21"
+   }
+  ],
+  "status": "published"
+ },
+ "terms_notice": "Illinois data on K12 Comp is derived from Illinois State Board of Education (ISBE) data. Source: ISBE (DSA data). It is subject to ISBE's non-commercial terms and is not relicensed by K12 Comp. Person names are removed; values are otherwise shown as ISBE published them. Self-reported by districts to ISBE. ISBE provides the data as is."
+}

@@ -20,6 +20,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import jsonld_content_urls as J  # noqa: E402
 import nj_api_index as A  # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import k12_il_helpers as IL  # noqa: E402  (K12-IL-SITE-001: the IL pages carry their own Dataset blocks, pinned in test_il_site)
 
 HOST = "example.test"
 
@@ -54,16 +56,25 @@ class CommittedTree(NoNetwork):
 
     def test_every_jsonld_block_of_every_page_is_walked(self):
         pages = J.html_pages(ROOT, J.jekyll_excludes(ROOT))
-        self.assertEqual(len(pages), 615)  # K12-INDEXING-001: 594 + the 21 county hubs
-        n = 0
+        il = [p for p in pages if IL.is_il_path(p)]  # K12-IL-SITE-001: /il/, 969 district pages, /api/v1/il/
+        pages = [p for p in pages if not IL.is_il_path(p)]
+        self.assertEqual((len(pages), len(il)), (615, 971))  # K12-INDEXING-001: 594 + the 21 county hubs
+        n = n_il = 0
         for rel in pages:
             with open(os.path.join(ROOT, *rel.split("/")), encoding="utf-8") as f:
                 n += f.read().count("application/ld+json")
-        self.assertEqual((n, self.blocks), (1780, 1780))  # K12-INDEXING-001: 1173 + one BreadcrumbList on each of 586 districts and 21 hubs
+        for rel in il:
+            with open(os.path.join(ROOT, *rel.split("/")), encoding="utf-8") as f:
+                n_il += f.read().count("application/ld+json")
+        self.assertEqual(n_il, 1 + 2 * 969)  # K12-IL-SITE-001: the /il/ Dataset; a Dataset and a BreadcrumbList on each district page
+        self.assertEqual((n, self.blocks - n_il), (1780, 1780))  # K12-INDEXING-001: 1173 + one BreadcrumbList on each of 586 districts and 21 hubs
 
     def test_the_one_json_claim_is_the_nj_dataset_and_its_target_is_json(self):
-        js = [c for c in self.checked if c[2] == "application/json"]
+        js = [c for c in self.checked if c[2] == "application/json" and not IL.is_il_path(c[0])]  # K12-IL-SITE-001's 970 IL claims: below
         self.assertEqual(js, [("nj/index.html", "/api/v1/nj/index.json", "application/json", "api/v1/nj/index.json")])
+        il = [c for c in self.checked if c[2] == "application/json" and IL.is_il_path(c[0])]
+        self.assertEqual(len(il), 970)
+        self.assertTrue(all(c[3].startswith("api/v1/il/") and c[3].endswith(".json") for c in il))
         with open(os.path.join(ROOT, "api", "v1", "nj", "index.json"), "rb") as f:  # read again here, not through the tool
             doc = json.loads(f.read().decode("utf-8"))
         self.assertIsInstance(doc, dict)
@@ -71,16 +82,22 @@ class CommittedTree(NoNetwork):
 
     def test_no_json_claim_is_missed_by_the_walker(self):
         """A plain text count of application/json encodingFormats over all pages equals what the walker checked."""
-        n = 0
+        n = n_il = 0
         for rel in J.html_pages(ROOT, J.jekyll_excludes(ROOT)):
             with open(os.path.join(ROOT, *rel.split("/")), encoding="utf-8") as f:
-                n += f.read().count('"encodingFormat": "application/json"')
-        self.assertEqual(n, 1)
-        self.assertEqual(sum(c[2] == "application/json" for c in self.checked), n)
+                k = f.read().count('"encodingFormat": "application/json"')
+            if IL.is_il_path(rel):  # K12-IL-SITE-001
+                n_il += k
+            else:
+                n += k
+        self.assertEqual((n, n_il), (1, 970))
+        self.assertEqual(sum(c[2] == "application/json" for c in self.checked), n + n_il)
 
     def test_csv_claims_are_checked_too(self):
-        cs = [c for c in self.checked if c[2] == "text/csv"]
+        cs = [c for c in self.checked if c[2] == "text/csv" and not IL.is_il_path(c[0])]
         self.assertEqual(len(cs), 586)  # 585 district history files and the statewide file
+        il = sorted(c[3] for c in self.checked if c[2] == "text/csv" and IL.is_il_path(c[0]))  # K12-IL-SITE-001: the two statewide IL CSVs on /il/
+        self.assertEqual(il, ["data/il/il-superintendent-contract.csv", "data/il/il-teacher-salary-study.csv"])
         self.assertTrue(all(c[1].startswith("https://k12comp.com/data/nj/") and c[3].startswith("data/nj/") for c in cs))
 
     def test_html_index_is_not_called_json_by_any_page(self):
@@ -94,7 +111,7 @@ class CommittedTree(NoNetwork):
     def test_cli_passes_on_the_committed_tree(self):
         rc, out = cli(ROOT)
         self.assertEqual(rc, 0)
-        self.assertIn("1 application/json, 586 text/csv; 0 problems", out)
+        self.assertIn("971 application/json, 588 text/csv; 0 problems", out)  # K12-IL-SITE-001: + 970 JSON and 2 CSV claims on IL pages
 
 
 class Fixture(NoNetwork):

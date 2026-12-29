@@ -31,6 +31,8 @@ SECRET = "K12_DATA_READ_TOKEN"
 MAX_TRACKED = 1024 * 1024
 STATEWIDE_CSV = "data/nj/nj-district-staff-history.csv"
 MAX_STATEWIDE = 50 * 1024 * 1024  # GitHub's file-size warning threshold
+# K12-IL-SITE-001: the two statewide IL downloads (names removed, ISBE notice per row) are committed for GitHub Pages like the NJ one.
+IL_STATEWIDE = ("data/il/il-superintendent-contract.csv", "data/il/il-teacher-salary-study.csv")
 HEAD_RE = re.compile(r"[0-9a-f]{40}")
 REQUIRED = (("test_run", "status", "PASS"), ("weatherman", "status", "SHIP"), ("pre_deploy_check", "status", "PASS"),
             ("fred_go", "status", "GO"), ("prepush_scan", "findings", 0))
@@ -116,7 +118,7 @@ def check_repo(repo, head=None):
         if not os.path.isfile(fp):
             continue
         size = os.path.getsize(fp)
-        if t == STATEWIDE_CSV:
+        if t == STATEWIDE_CSV or t in IL_STATEWIDE:
             if size > MAX_STATEWIDE:
                 raise GuardError(f"tracked file over 50 MB: {t}")
         elif size > MAX_TRACKED:

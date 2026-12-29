@@ -18,6 +18,7 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 import nj_api_index as A  # noqa: E402
 import nj_fte_marks as N  # noqa: E402  (K12-FTE-PRESENTATION-001: the one allowed further edit, see FTE_PAGES)
 import k12_indexing_helpers as X  # noqa: E402  (K12-INDEXING-001: undo / is_this_tickets_page_change)
+import k12_il_helpers as IL  # noqa: E402  (K12-IL-SITE-001)
 import nj_mobile_chart_fit as F  # noqa: E402
 from chart_header_helpers import content_changes  # noqa: E402
 from nj_history import render as R  # noqa: E402
@@ -40,7 +41,8 @@ SITE_ADDED = {"api/v1/nj/index.html", "api/v1/nj/index.json"}
 OTHER_MODIFIED = {"docs/nj-history.md", "tests/test_nj_history_committed.py",
                   "docs/nj-history-copy.md", "tools/nj_history/data.py", "tools/nj_history/build.py",  # K12-NJ-DEADLINK-001
                   "tests/test_nj_history.py", "tests/test_nj_history_copy.py",
-                  "tools/nj_history/history.css"}  # K12-INDEXING-001: Ann's .hist-panels block (pinned by X.history_css_change_is_this_tickets_block_only)
+                  "tools/nj_history/history.css",  # K12-INDEXING-001: Ann's .hist-panels block (pinned by X.history_css_change_is_this_tickets_block_only)
+                  "tools/nj_history_release_guard.py"}  # K12-IL-SITE-001: the two IL statewide CSVs may exceed 1 MB (test_il_release_guard)
 OTHER_ADDED = {"tools/nj_chart_label_edge.py", "tests/chart_header_helpers.py", "tests/test_k12_chart_label_edge.py",  # K12-CHART-LABEL-EDGE-001
                "tests/test_k12_chart_label_edge_browser.py", "tests/test_k12_nj_year_wrap.py",
                "tests/test_jsonld_content_urls.py", "tests/test_nj_leftovers_7_10.py", "tools/jsonld_content_urls.py",
@@ -267,6 +269,10 @@ class Leftover10ApiIndex(unittest.TestCase):
         self.assertEqual([ln for ln in out if ln[0] not in "MA"], [])  # nothing deleted, renamed or retyped
         modified = set(content_changes(FIX_BASE, [ln.split("\t", 1)[1] for ln in out if ln.startswith("M")]))  # K12-CHART-LABEL-EDGE-001: not counting the header
         added = {ln.split("\t", 1)[1] for ln in out if ln.startswith("A")}
+        # K12-IL-SITE-001: the IL files, this ticket's own tools/tests/docs, and the shared files whose only change since 91e6dc35 is the IL
+        # addition (undo gives 91e6dc35 back; pinned in test_il_site) are set aside, so every other assertion below stays as it was
+        added = {p for p in added if not IL.is_il_path(p) and p not in IL.OWN}
+        modified = {p for p in modified if not (p in IL.SHARED and IL.is_il_change(p))}
         unpublished = ("docs/", "tests/", "tools/")
         # K12-INDEXING-001: every district page and / differ from 7e99b60e by that ticket's markup only (undo gives 7e99b60e back); the
         # sitemap is regenerated and 21 county hubs are added (all pinned in test_k12_indexing)

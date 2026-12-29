@@ -104,7 +104,7 @@ class SitemapExcludesApi(unittest.TestCase):
         root = ET.parse(os.path.join(ROOT, "sitemap.xml")).getroot()
         ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
         locs = [u.find("s:loc", ns).text for u in root.findall("s:url", ns)]
-        self.assertEqual(len(locs), 611)
+        self.assertEqual(len([u for u in locs if not u.startswith("https://k12comp.com/il/")]), 611)  # K12-IL-SITE-001 adds /il/ + 969 (tests/test_il_site.py)
         self.assertEqual([u for u in locs if "/api/" in u or u.endswith(".json")], [])
         pages = {rel: I.read(os.path.join(ROOT, rel)) for rel in I.html_files(ROOT)}
         self.assertEqual(locs, [I.url_of(r) for r in I.sitemap_rels(pages)])

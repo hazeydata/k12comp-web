@@ -1,0 +1,10 @@
+{
+  "build_date": "2026-12-22",
+  "files": {
+    "data/il-superintendent_contract.csv": "f2a6a0a227dd1e8305809ee7bbcd10338f6661bea2933059bce50fc73be489d4",
+    "data/il-teacher_salary_study.csv": "a41b8bd3ada09a128624fe18b74c936a7d3f5b43a9b332f1a72f093b10550a58"
+  },
+  "k12comp_commit": "42bfc2c3715734533b330ae3f43e2ff2f4fd1d18",
+  "k12comp_repo": "hazeydata/k12comp",
+  "spec_sha256": "64ddac68202d486c53fa11fec292dd878e95bbdc534425567832649767835c41"
+}
