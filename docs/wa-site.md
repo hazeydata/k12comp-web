@@ -37,7 +37,7 @@ Published row fields: `school_year`, `district`, `nces_leaid`, `state_district_i
 
 Dropped at ingest: `Name`, `Last Name`, `First Name`, the unnamed initial column, `cert`, `Sex`, `Hispanic`, `Race`, `Highest Degree`, `Cert Yrs Exp`, the separator column, `Location Code` and `Building Location Name`.
 
-A blank numeric cell is "Not collected" on the page, `null` in JSON and empty in CSV. A published 0 stays 0. The staged zero wording is a flagged writing-desk slot.
+A blank numeric cell is "Not collected" on the page, `null` in JSON and empty in CSV. A published 0 stays 0, and a published $0 stays $0. Each district table containing a published zero has one note below it, taken from `ZERO_NOTE` in `tools/wa_site/copy.py`. The staged zero wording is a flagged writing-desk slot.
 
 Current build: 277 superintendent rows, 271 districts or agencies. 241 districts (247 rows) match automatically. 28 districts (28 rows) have verified manual matches. 2 districts (2 rows) have no published LEAID.
 
@@ -52,7 +52,7 @@ Current status: 28 `verified` manual matches publish their LEAIDs with `match_ba
 ## Outputs
 
 - `/wa/` hub, one link per district or agency. At widths up to 640 px, each district is a labelled card with the district link first; explicit ARIA roles retain the table structure. Unmatched districts show their match reason only in the Match column.
-- `/wa/wa.css`, the Washington-only stylesheet, linked after `/style.css` by the hub, every Washington district page and `/api/v1/wa/`. District `table.wa-sup` tables list each field as a labelled row and each superintendent record as a column. Its `.table-wrap.wa-scroll` wrappers scroll horizontally when needed, and `.wa-money` keeps money amounts on one line, with any zero-value note displayed below the amount. The shared `/style.css` is unchanged.
+- `/wa/wa.css`, the Washington-only stylesheet, linked after `/style.css` by the hub, every Washington district page and `/api/v1/wa/`. District `table.wa-sup` tables list each field as a labelled row and each superintendent record as a column. Its `.table-wrap.wa-scroll` wrappers scroll horizontally when needed, and `.wa-money` keeps money amounts on one line. Numeric column headers and values are right-aligned. The shared `/style.css` is unchanged.
 - Matched district page `/wa/<slug>-<leaid>/` and JSON `/api/v1/wa/<leaid>.json`.
 - Unmatched district page `/wa/<slug>-unmatched/` and JSON `/api/v1/wa/unmatched/<slug>.json`.
 - `/api/v1/wa/index.json` and `/api/v1/wa/index.html`.

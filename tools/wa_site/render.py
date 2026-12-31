@@ -41,7 +41,8 @@ WA_CSS = """/* K12-WA-SITE-001: Washington-only stylesheet, written by tools/wa_
 .wa-scroll>table th,.wa-scroll>table td{overflow-wrap:normal;word-break:normal;hyphens:manual}
 .wa-scroll table.wa-sup td.wa-money{white-space:nowrap;overflow-wrap:normal;word-break:normal}
 .wa-scroll table.wa-sup td.num{white-space:nowrap}
-.wa-scroll table.wa-sup td .muted{display:block;white-space:normal;min-width:8em;max-width:10em}
+p.meta.mono .wa-nowrap{white-space:nowrap}
+.wa-scroll table.wa-districts th.num{font-family:inherit}
 @media (max-width:640px){.wa-scroll>table th,.wa-scroll>table td{padding:10px 8px}}
 @media (max-width:640px){.table-wrap.wa-scroll{overflow-x:auto;overflow-y:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:16px}}
 """ + css_mobile()
@@ -124,8 +125,6 @@ def display(field, v):
     shown = group(s)
     if field in C.MONEY:
         shown = "$" + shown
-    if v == 0:
-        shown += f' <span class="muted">({esc(C.ZERO_MARK)})</span>'
     return shown, "num"
 
 
@@ -139,6 +138,10 @@ def basis_text(d):
 
 def reason_text(d):
     return C.NA_REASON_LABELS.get(d.na_reason, d.na_reason)
+
+
+def nowrap(m):
+    return '<span class="wa-nowrap">' + m.group(0) + "</span>"
 
 
 def notices():
@@ -177,9 +180,11 @@ def sup_table(d):
         else:
             cells = "".join(cell(r, c) for r in d.rows)
         body.append(f'<tr><th scope="row">{esc(label)}</th>{cells}</tr>')
+    has_zero = any(row[c] == 0 for row in d.rows for c in C.SHOWN if c != "title")
+    note = f'<p class="note wa-zero-note">{esc(C.ZERO_NOTE)}</p>' if has_zero else ""
     return (f'<div class="table-wrap wa-scroll" tabindex="0" role="region" aria-label="{esc(C.SUP_H2)}"><table class="wa-sup">'
             f'<caption class="sr-only">{esc(C.SUP_H2)}</caption><thead><tr>{head}</tr></thead><tbody>{"".join(body)}</tbody>'
-            "</table></div>")
+            "</table></div>" + note)
 
 
 def district_page(chrome, d):
@@ -190,7 +195,7 @@ def district_page(chrome, d):
     dl = C.DL_LINE.format(json=f'<a href="{d.json_path}">JSON</a>', csv=f'<a href="{CSV_URL}">CSV</a>')
     main = (f'<nav aria-label="Breadcrumb" class="crumbs"><a href="{C.HUB_PATH}">{esc(C.CRUMB_ROOT)}</a> / '
             f'<span aria-current="page">{esc(d.name)}</span></nav><h1>{esc(d.name)}</h1>'
-            f'<p class="meta mono">{esc(meta)}</p>' + notices()
+            f'<p class="meta mono">{re.sub(r"WA-[0-9]+", nowrap, esc(meta))}</p>' + notices()
             + f'<section aria-labelledby="sup"><h2 id="sup">{esc(C.SUP_H2)}</h2>' + sup_table(d) + attribution_html() + "</section>"
             + f'<section aria-labelledby="dl"><h2 id="dl">{esc(C.DL_H2)}</h2><p>{dl}</p></section>'
             + f'<p><a href="{C.HUB_PATH}">{esc(C.BACK)}</a></p>')
@@ -211,7 +216,11 @@ def hub_page(chrome, model):
         + (f'<td role="cell" class="mono">{esc(d.leaid)}</td>' if d.matched
            else f'<td role="cell" class="mono wa-none">{esc(C.HUB_NO_LEAID)}</td>')
         + f'<td role="cell" class="num">{len(d.rows)}</td><td role="cell">{esc(basis_text(d))}</td></tr>' for d in model.order)
-    head = "".join(f'<th role="columnheader" scope="col">{esc(h)}</th>' for h in C.HUB_COLS)
+    heads = []
+    for i, h in enumerate(C.HUB_COLS):
+        numeric = ' class="num"' if i in C.HUB_NUMERIC_COLS else ""
+        heads.append(f'<th role="columnheader" scope="col"{numeric}>{esc(h)}</th>')
+    head = "".join(heads)
     dl = C.DL_LINE.format(json='<a href="/api/v1/wa/">/api/v1/wa/</a>', csv=f'<a href="{CSV_URL}">CSV</a>')
     main = (f"<h1>{esc(C.HUB_H1)}</h1><p class=\"sub\">{esc(C.HUB_SUB)}</p>" + notices()
             + f'<p class="note">{esc(C.HUB_COUNTS.format(n=c["districts"], rows=c["rows"], matched=matched, unmatched=c["unmatched_districts"]))}</p>'

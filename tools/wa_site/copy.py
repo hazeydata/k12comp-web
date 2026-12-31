@@ -14,12 +14,13 @@ SLOT = "[Copy slot: writing desk]"
 COVERAGE_NOTICE = (SLOT + " Pay and benefits only; no contract terms. OSPI omits a very limited number of protected "
                    "personnel records.")
 NOT_COLLECTED = "Not collected"
-ZERO_MARK = SLOT + " 0 as published"
+ZERO_NOTE = SLOT + " 0 as published"
 HUB_H1 = "K12Comp Washington: superintendent pay and benefits, 2025-26"
 HUB_SUB = SLOT
 HUB_TITLE = "K12Comp Washington superintendent pay and benefits, 2025-26"
 HUB_DESC = "K12Comp Washington 2025-26 superintendent pay and benefits from OSPI S-275, by district or agency, title only."
 HUB_COLS = ("District or agency", "NCES LEAID", "Superintendent rows", "Match")
+HUB_NUMERIC_COLS = (2,)
 HUB_COUNTS = "{n} districts and agencies, {rows} superintendent rows: {matched} with an NCES LEAID, {unmatched} without one."
 MATCH_AUTO = "NCES CCD name match"
 MATCH_MANUAL = "Reviewed manual match"

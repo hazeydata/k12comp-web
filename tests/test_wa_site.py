@@ -198,7 +198,13 @@ class Rows(unittest.TestCase):
         self.assertEqual(z["wa_base_salary"], 1)
         self.assertEqual(z["wa_total_salary"], 2)
         self.assertEqual(z["wa_clas_fte"], 277)
-        self.assertIn(">0 <span", rd("wa/index.html") + "".join(rd(d.rel) for d in m.order))
+        for d in m.order:
+            page = rd(d.rel)
+            zeros = [row[c] for row in d.rows for c in D.NUMERIC if row[c] == 0]
+            self.assertEqual(page.count('<p class="note wa-zero-note">' + html.escape(C.ZERO_NOTE) + "</p>"), 1 if zeros else 0, d.rel)
+            self.assertEqual(page.count("0 as published"), 1 if zeros else 0, d.rel)
+            self.assertNotIn('<span class="muted">', page, d.rel)
+        self.assertIn(">0</td>", "".join(rd(d.rel) for d in m.order))
 
     def test_two_row_districts(self):
         m = model()
@@ -280,6 +286,23 @@ class Pages(unittest.TestCase):
             self.assertEqual(main.count(R.attribution_html()), 1, rel)
             self.assertLess(main.index('class="disclaimer wa-coverage"'), main.index("<table"), rel)
             self.assertLess(main.index("</table>"), main.index(R.attribution_html()), rel)
+
+    def test_district_tables_are_transposed(self):
+        m = model()
+        for d in m.order:
+            page = rd(d.rel)
+            table = page[page.index('<table class="wa-sup">'):]
+            table = table[:table.index("</table>")]
+            labels = re.findall(r'<th scope="row">(.*?)</th>', table)
+            self.assertEqual(labels, [C.LABELS[c] for c in C.SHOWN] + [C.SOURCE_LABEL], d.rel)
+            if len(d.rows) == 1:
+                self.assertIn(f'<th scope="col" class="num">{d.rows[0]["school_year"]}</th>', table)
+            else:
+                for i in range(1, len(d.rows) + 1):
+                    self.assertIn(f'<th scope="col" class="num">{C.RECORD_LABEL.format(n=i)}</th>', table)
+            for row in d.rows:
+                self.assertIn(f'<td data-col="page_ref" data-row="{html.escape(row["page_ref"])}">', table)
+        self.assertIn(f'<th role="columnheader" scope="col" class="num">{C.HUB_COLS[2]}</th>', rd("wa/index.html"))
 
     def test_attribution_everywhere(self):
         m = model()
