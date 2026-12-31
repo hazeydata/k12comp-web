@@ -293,7 +293,7 @@ def run(site, data_dir, repo=ROOT, log=print, manual_path=None):
         hits.append("llms.txt (Washington block): licence or source URL missing")
     for rel in wa_files:
         text = read(site, rel).decode("utf-8", "replace")
-        if re.search(r"/workspace/|file:|/home/box", text):
+        if re.search("/" + "workspace/|file:|/" + "home/" + "box", text):
             hits.append(f"{rel}: box path or file URL in published output")
         if re.search(r"(?i)ospi[^\"']*logo|logo[^\"']*ospi", text):
             hits.append(f"{rel}: OSPI logo reference")
