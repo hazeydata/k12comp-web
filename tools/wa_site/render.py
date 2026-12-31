@@ -15,12 +15,15 @@ CSV_URL = "/data/wa/wa-superintendent-2025-26.csv"
 STYLE_LINK = '<link rel="stylesheet" href="/style.css">'
 WA_CSS = """/* K12-WA-SITE-001: Washington-only stylesheet, written by tools/wa_site/build.py. */
 .table-wrap.wa-scroll{box-sizing:border-box;max-width:100%;overflow-x:auto;overflow-y:auto;-webkit-overflow-scrolling:touch}
-.wa-scroll>table{width:max-content;min-width:100%}
+.wa-scroll>table{width:100%}
+.wa-scroll>table.wa-sup{width:max-content;min-width:100%}
 .wa-scroll>table th,.wa-scroll>table td{overflow-wrap:normal;word-break:normal;hyphens:manual}
 .wa-scroll table.wa-sup th{min-width:8em}
 .wa-scroll table.wa-sup td.wa-money{white-space:nowrap;overflow-wrap:normal;word-break:normal}
 .wa-scroll table.wa-sup td.num{white-space:nowrap}
+.wa-scroll table.wa-sup td .muted{display:block;white-space:normal;min-width:8em;max-width:10em}
 .wa-scroll table.wa-sup td.na{min-width:8em}
+@media (max-width:640px){.wa-scroll>table th,.wa-scroll>table td{padding:10px 8px}}
 @media (max-width:640px){.table-wrap.wa-scroll{overflow-x:auto;overflow-y:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:16px}}
 """
 
@@ -202,8 +205,13 @@ def api_index_json(model):
     return dumps({"count": len(files), "files": files, "state": "WA", "coverage_notice": C.COVERAGE_NOTICE, **licence_fields()})
 
 
+def api_file_label(d):
+    name = d.json_path.rsplit("/", 1)[-1] if d.matched else "unmatched/" + d.slug + ".json"
+    return re.sub(r"([/-])", r"\1<wbr>", esc(name))
+
+
 def api_index_page(chrome, model):
-    rows = "".join(f'<tr><td><a href="{d.json_path}">{esc(d.json_path.rsplit("/", 1)[-1] if d.matched else "unmatched/" + d.slug + ".json")}</a></td>'
+    rows = "".join(f'<tr><td><a href="{d.json_path}">{api_file_label(d)}</a></td>'
                    f'<td>{esc(d.name)}</td><td><a href="{d.path}">{esc(C.API_PAGE_LINK)}</a></td></tr>' for d in model.order)
     head = "".join(f'<th scope="col">{esc(c)}</th>' for c in C.API_COLS)
     main = (f"<h1>{esc(C.API_H1)}</h1>" + notices()

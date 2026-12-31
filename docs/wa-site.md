@@ -52,7 +52,7 @@ Staged status: 28 `pending` proposals and 2 `unresolved` (`not_in_current_ccd`: 
 ## Outputs
 
 - `/wa/` hub, one link per district or agency.
-- `/wa/wa.css`, the Washington-only stylesheet, linked after `/style.css` by the hub, every Washington district page and `/api/v1/wa/`. Its `.table-wrap.wa-scroll` wrappers scroll horizontally at every width, and `.wa-money` keeps money cells on one line. The shared `/style.css` is unchanged.
+- `/wa/wa.css`, the Washington-only stylesheet, linked after `/style.css` by the hub, every Washington district page and `/api/v1/wa/`. Its `.table-wrap.wa-scroll` wrappers scroll horizontally at every width, and `.wa-money` keeps money amounts on one line, with any zero-value note displayed below the amount. The shared `/style.css` is unchanged.
 - Matched district page `/wa/<slug>-<leaid>/` and JSON `/api/v1/wa/<leaid>.json`.
 - Unmatched district page `/wa/<slug>-unmatched/` and JSON `/api/v1/wa/unmatched/<slug>.json`.
 - `/api/v1/wa/index.json` and `/api/v1/wa/index.html`.
