@@ -1,0 +1,42 @@
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+from tools.wa_site import build as B  # noqa: E402
+
+WA_PATH = re.compile(r"wa/index\.html|wa/wa\.css|wa/[a-z0-9-]+-(?:\d{7}|unmatched)/index\.html"
+                     r"|api/v1/wa/(?:\d{7}|index)\.json|api/v1/wa/unmatched/[a-z0-9-]+\.json|api/v1/wa/index\.html"
+                     r"|data/wa/wa-superintendent-2025-26\.csv")
+SHARED = B.SHARED
+BASE = "a82910e2c0bbe55e13b349e886e64b451d4d0376"
+OWN = {"tools/wa_site/__init__.py", "tools/wa_site/pin.json", "tools/wa_site/data.py", "tools/wa_site/copy.py",
+       "tools/wa_site/render.py", "tools/wa_site/build.py", "tools/wa_site/leaid_manual.csv", "tools/wa_release_guard.py",
+       "tools/il_release_guard.py", "tests/test_wa_site.py", "tests/test_wa_release_guard.py", "tests/k12_wa_helpers.py",
+       "tests/test_wa_fixtures.py", "docs/il-site.md", "docs/nj-history.md", ".github/workflows/release-build.yml", "docs/wa-site.md", ".github/workflows/ci.yml"}
+
+
+def is_wa_path(rel):
+    return WA_PATH.fullmatch(rel) is not None
+
+
+def undo(rel, text):
+    if rel not in SHARED:
+        return text
+    raw = isinstance(text, bytes)
+    t = text.decode("utf-8") if raw else text
+    t = B.strip_shared(rel, t)
+    return t.encode("utf-8") if raw else t
+
+
+def is_wa_change(rel, root=ROOT):
+    if is_wa_path(rel) or rel in OWN:
+        return True
+    if rel in SHARED:
+        import subprocess
+        with open(os.path.join(root, *rel.split("/")), "rb") as f:
+            now = f.read()
+        base = subprocess.run(["git", "-C", ROOT, "show", f"{BASE}:{rel}"], capture_output=True, check=True).stdout
+        return undo(rel, now) == base and now != base
+    return False

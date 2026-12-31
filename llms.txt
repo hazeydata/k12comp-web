@@ -9,6 +9,16 @@ Values: strings as published. A blank is "Not collected" (null in JSON); a publi
 Longevity: longevity_provided keeps ISBE's codes; ISBE's key is Y = 1, N = 2.
 (End of Illinois section.)
 
+# K12 Comp (Washington)
+Washington pages: /wa/ (hub, 271 districts and agencies) and /wa/<slug>-<nces_leaid>/ or /wa/<slug>-unmatched/.
+JSON per district: /api/v1/wa/<nces_leaid>.json, or /api/v1/wa/unmatched/<slug>.json without an NCES LEAID. Index: /api/v1/wa/index.json.
+CSV download: /data/wa/wa-superintendent-2025-26.csv, all 277 superintendent rows, with wa_attribution on every row.
+Licence: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/ . Source: https://ospi.k12.wa.us/sites/default/files/2026-02/washington_state_school_personnel_-_school_year_2025-2026.xlsx
+Attribution: This resource was adapted from original materials provided by the Office of Superintendent of Public Instruction available under a Creative Commons Attribution License (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Original materials may be accessed for free on the OSPI website. K12Comp Washington 2025-26 superintendent pay and benefits: filtered from OSPI S-275 2025-26 (https://ospi.k12.wa.us/sites/default/files/2026-02/washington_state_school_personnel_-_school_year_2025-2026.xlsx) to Superintendent rows; personal, demographic and unused columns removed; NCES CCD 2025-26 LEAIDs added.
+No names: superintendents appear by title only.
+[Copy slot: writing desk] Pay and benefits only; no contract terms. OSPI omits a very limited number of protected personnel records.
+(End of Washington section.)
+
 # K12 Comp (New Jersey)
 JSON per district: /api/v1/nj/<nces_leaid>.json = {district, nces_leaid, superintendent_contracts:[rows], salary_cells:[rows], contract_terms:[rows], sources:[{label, url|null, sha256, agency, retrieved_at|received_at}]}. Row fields are verbatim allowlisted source columns (no person names, no free text) plus display fields salary_not_reported, term_ends_before_year, null_label, grid_table and label.
 No estimates: values are as reported; nothing is imputed, rounded or computed.

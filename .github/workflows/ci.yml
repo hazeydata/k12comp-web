@@ -37,9 +37,20 @@ jobs:
         env:
           K12_DATA_REPO: ${{ runner.temp }}/k12comp-data
         run: python3 tools/nj_history_release_guard.py preflight
+      - name: Fetch pinned Washington inputs (public OSPI and NCES files; hash-checked; kept outside the repo)
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/wa-inputs"
+          mkdir -p "$d"
+          curl -fsSL -o "$d/washington_state_school_personnel_-_school_year_2025-2026.xlsx" "https://ospi.k12.wa.us/sites/default/files/2026-02/washington_state_school_personnel_-_school_year_2025-2026.xlsx"
+          curl -fsSL -o "$d/ccd_lea_029_2526_w_0a_050626.zip" "https://nces.ed.gov/ccd/data/zip/ccd_lea_029_2526_w_0a_050626.zip"
+          echo "a56cb432b11c66b51106f37c5c77653d1dddd0e88c305473e55547a568b4ad65  $d/washington_state_school_personnel_-_school_year_2025-2026.xlsx" | sha256sum -c -
+          echo "376539484b400c0c6d72d100766dc7acacc8725f464556062e2920b3a9b6a64c  $d/ccd_lea_029_2526_w_0a_050626.zip" | sha256sum -c -
+          echo "K12_WA_DATA_DIR=$d" >> "$GITHUB_ENV"
       - name: Tests (ResourceWarning is an error)
         env:
           K12_DATA_REPO: ${{ runner.temp }}/k12comp-data
+          K12_WA_DATA_DIR: ${{ runner.temp }}/wa-inputs
         run: python3 -X dev -W error::ResourceWarning -m unittest discover -s tests -p 'test_*.py'
       - name: Newsletter script test
         run: node tests/newsletter.test.js
@@ -50,6 +61,22 @@ jobs:
           mkdir "$RUNNER_TEMP/base"
           git archive 3b50ce10b88e80188e6c8265634b68b482c1a81f | tar -x -C "$RUNNER_TEMP/base"
           python3 tools/nj_history_postbuild.py --site "$RUNNER_TEMP/base" --out "$RUNNER_TEMP/site"
+      - name: Washington release guard on the checked-out tree
+        run: python3 tools/wa_release_guard.py --data-dir "$K12_WA_DATA_DIR"
+      - name: Washington build check
+        run: python3 -m tools.wa_site.build --data-dir "$K12_WA_DATA_DIR" --check
+      - name: Add the committed Washington files to the artifact
+        run: |
+          set -euo pipefail
+          test -d "$RUNNER_TEMP/site"
+          cp -a wa "$RUNNER_TEMP/site/"
+          mkdir -p "$RUNNER_TEMP/site/api/v1" "$RUNNER_TEMP/site/data"
+          cp -a api/v1/wa "$RUNNER_TEMP/site/api/v1/"
+          cp -a data/wa "$RUNNER_TEMP/site/data/"
+          cp index.html llms.txt sitemap.xml "$RUNNER_TEMP/site/"
+          cp terms/index.html "$RUNNER_TEMP/site/terms/index.html"
+          test -f "$RUNNER_TEMP/site/wa/index.html"
+          test -f "$RUNNER_TEMP/site/data/wa/wa-superintendent-2025-26.csv"
       - uses: actions/upload-artifact@v4
         with:
           name: k12comp-site-with-history

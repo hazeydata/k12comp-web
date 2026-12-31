@@ -19,6 +19,7 @@ import nj_api_index as A  # noqa: E402
 import nj_fte_marks as N  # noqa: E402  (K12-FTE-PRESENTATION-001: the one allowed further edit, see FTE_PAGES)
 import k12_indexing_helpers as X  # noqa: E402  (K12-INDEXING-001: undo / is_this_tickets_page_change)
 import k12_il_helpers as IL  # noqa: E402  (K12-IL-SITE-001)
+import k12_wa_helpers as WA  # noqa: E402  (K12-WA-SITE-001: WA files and the WA additions to /, /terms/, llms.txt and sitemap.xml)
 import nj_mobile_chart_fit as F  # noqa: E402
 from chart_header_helpers import content_changes  # noqa: E402
 from nj_history import render as R  # noqa: E402
@@ -271,8 +272,8 @@ class Leftover10ApiIndex(unittest.TestCase):
         added = {ln.split("\t", 1)[1] for ln in out if ln.startswith("A")}
         # K12-IL-SITE-001: the IL files, this ticket's own tools/tests/docs, and the shared files whose only change since 91e6dc35 is the IL
         # addition (undo gives 91e6dc35 back; pinned in test_il_site) are set aside, so every other assertion below stays as it was
-        added = {p for p in added if not IL.is_il_path(p) and p not in IL.OWN}
-        modified = {p for p in modified if not (p in IL.SHARED and IL.is_il_change(p))}
+        added = {p for p in added if not IL.is_il_path(p) and p not in IL.OWN and not WA.is_wa_path(p)}  # K12-WA-SITE-001
+        modified = {p for p in modified if not (p in IL.SHARED and IL.is_il_change(p)) and not (p in WA.SHARED and WA.is_wa_change(p))}  # K12-WA-SITE-001
         unpublished = ("docs/", "tests/", "tools/")
         # K12-INDEXING-001: every district page and / differ from 7e99b60e by that ticket's markup only (undo gives 7e99b60e back); the
         # sitemap is regenerated and 21 county hubs are added (all pinned in test_k12_indexing)

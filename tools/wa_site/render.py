@@ -1,0 +1,206 @@
+import csv
+import html
+import io
+import json
+import os
+import re
+
+from . import copy as C
+from . import data as D
+
+esc = html.escape
+NJ_LICENCE_P = ("<p>CC BY 4.0. Attribution: NJDOE, NCES, district source documents. UFB source files are published by NJ.gov "
+                "under NJ.gov terms.</p>")
+CSV_URL = "/data/wa/wa-superintendent-2025-26.csv"
+
+
+def attribution_html():
+    t = esc(C.ATTRIBUTION)
+    t = t.replace("Creative Commons Attribution License (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/)",
+                  f'<a href="{C.CC_URL}">Creative Commons Attribution License (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/)</a>', 1)
+    t = t.replace(f"({C.OSPI_URL})", f'(<a href="{C.OSPI_URL}">{C.OSPI_URL}</a>)', 1)
+    return f'<p class="note wa-attribution">{t}</p>'
+
+
+class Chrome:
+    def __init__(self, site_root):
+        with open(os.path.join(site_root, "nj", "index.html"), encoding="utf-8", newline="") as f:
+            nj = f.read()
+        head = nj[:nj.index("</head>")]
+        head, n = re.subn(r'<script type="application/ld\+json"[^>]*>.*?</script>', "", head, flags=re.S)
+        if n != 1:
+            raise D.BuildError("/nj/ head does not have exactly one JSON-LD block")
+        self.head = head
+        self.body = nj[nj.index("</head>") + len("</head>"):nj.index('<main id="main">')]
+        foot = nj[nj.index('<footer class="site-footer">'):]
+        if foot.count(NJ_LICENCE_P) != 1:
+            raise D.BuildError("/nj/ footer licence paragraph not found")
+        self.foot = foot.replace(NJ_LICENCE_P, attribution_html(), 1)
+
+    def page(self, path, title, desc, main, jsonld=()):
+        head = self.head
+        url = C.SITE + path
+        for pat, val in ((r"<title>[^<]*</title>", f"<title>{esc(title)}</title>"),
+                         (r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{esc(desc)}">'),
+                         (r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{url}">'),
+                         (r'<meta property="og:title" content="[^"]*">', f'<meta property="og:title" content="{esc(title)}">'),
+                         (r'<meta property="og:description" content="[^"]*">', f'<meta property="og:description" content="{esc(desc)}">'),
+                         (r'<meta property="og:url" content="[^"]*">', f'<meta property="og:url" content="{url}">'),
+                         (r'<meta property="og:image:alt" content="[^"]*">', f'<meta property="og:image:alt" content="{esc(C.OG_ALT)}">')):
+            head, n = re.subn(pat, lambda _m, v=val: v, head, count=1)
+            if n != 1:
+                raise D.BuildError(f"/nj/ head lacks {pat[:30]}")
+        head += "".join(jsonld)
+        return head + "</head>" + self.body + '<main id="main">' + main + "</main>" + self.foot
+
+
+def ld(obj, id_):
+    return f'<script type="application/ld+json" id="{id_}">{json.dumps(obj, sort_keys=True).replace("</", "<\\/")}</script>'
+
+
+def dumps(doc):
+    return json.dumps(doc, indent=1, sort_keys=True, ensure_ascii=False) + "\n"
+
+
+def plain(v):
+    if v is None:
+        return ""
+    if isinstance(v, float):
+        return repr(v)
+    return str(v)
+
+
+def group(s):
+    neg = s.startswith("-")
+    s = s[1:] if neg else s
+    whole, _, frac = s.partition(".")
+    parts = []
+    while len(whole) > 3:
+        whole, parts = whole[:-3], [whole[-3:]] + parts
+    return ("-" if neg else "") + ",".join([whole] + parts) + ("." + frac if frac else "")
+
+
+def display(field, v):
+    if v is None:
+        return esc(C.NOT_COLLECTED), "na"
+    s = plain(v)
+    if field == "title":
+        return esc(s), ""
+    shown = group(s)
+    if field in C.MONEY:
+        shown = "$" + shown
+    if v == 0:
+        shown += f' <span class="muted">({esc(C.ZERO_MARK)})</span>'
+    return shown, "num"
+
+
+def basis_text(d):
+    if d.match_basis == "ccd_normalized_name":
+        return C.MATCH_AUTO
+    if d.match_basis == "manual_reviewed":
+        return C.MATCH_MANUAL
+    return C.MATCH_NONE.format(reason=d.na_reason)
+
+
+def notices():
+    return f'<p class="disclaimer wa-coverage">{esc(C.COVERAGE_NOTICE)}</p>' + attribution_html()
+
+
+def dataset_ld(name, dist):
+    return {"@context": "https://schema.org", "@type": "Dataset", "name": name, "description": C.ATTRIBUTION,
+            "creator": {"@type": "Organization", "name": "K12 Comp (hazeydata)"}, "license": C.CC_URL,
+            "isBasedOn": [C.OSPI_URL, C.CCD_URL], "temporalCoverage": "2025-26", "creditText": C.ATTRIBUTION,
+            "distribution": dist}
+
+
+def sup_table(d):
+    head = "".join(f'<th scope="col">{esc(C.LABELS[c])}</th>' for c in C.SHOWN) + f'<th scope="col">{esc(C.SOURCE_LABEL)}</th>'
+    body = []
+    for r in d.rows:
+        ref = r["page_ref"]
+        cells = []
+        for c in C.SHOWN:
+            shown, cls = display(c, r[c])
+            attr = f' class="{cls}"' if cls else ""
+            cells.append(f'<td{attr} data-col="{c}" data-row="{esc(ref)}" data-value="{esc(plain(r[c]))}">{shown}</td>')
+        cells.append(f'<td data-col="page_ref" data-row="{esc(ref)}">{esc(ref)}</td>')
+        body.append(f'<tr data-row="{esc(ref)}">' + "".join(cells) + "</tr>")
+    return (f'<div class="table-wrap" tabindex="0" role="region" aria-label="{esc(C.SUP_H2)}"><table class="wa-sup">'
+            f'<caption class="sr-only">{esc(C.SUP_H2)}</caption><thead><tr>{head}</tr></thead><tbody>{"".join(body)}</tbody>'
+            "</table></div>")
+
+
+def district_page(chrome, d):
+    if d.matched:
+        meta = C.DISTRICT_META_LEAID.format(leaid=d.leaid, state_id=d.state_id, basis=basis_text(d))
+    else:
+        meta = C.DISTRICT_META_NONE.format(reason=d.na_reason)
+    dl = C.DL_LINE.format(json=f'<a href="{d.json_path}">JSON</a>', csv=f'<a href="{CSV_URL}">CSV</a>')
+    main = (f'<nav aria-label="Breadcrumb" class="crumbs"><a href="{C.HUB_PATH}">{esc(C.CRUMB_ROOT)}</a> / '
+            f'<span aria-current="page">{esc(d.name)}</span></nav><h1>{esc(d.name)}</h1>'
+            f'<p class="meta mono">{esc(meta)}</p>' + notices()
+            + f'<section aria-labelledby="sup"><h2 id="sup">{esc(C.SUP_H2)}</h2>' + sup_table(d) + "</section>"
+            + f'<section aria-labelledby="dl"><h2 id="dl">{esc(C.DL_H2)}</h2><p>{dl}</p></section>'
+            + f'<p><a href="{C.HUB_PATH}">{esc(C.BACK)}</a></p>')
+    ds = dataset_ld(f"{d.name}: {C.DATASET_NAME}",
+                    {"@type": "DataDownload", "contentUrl": d.json_path, "encodingFormat": "application/json"})
+    crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": C.CRUMB_ROOT, "item": C.SITE + C.HUB_PATH},
+        {"@type": "ListItem", "position": 2, "name": d.name, "item": C.SITE + d.path}]}
+    return chrome.page(d.path, C.DISTRICT_TITLE.format(name=d.name), C.DISTRICT_DESC.format(name=d.name), main,
+                       [ld(ds, "ld-wa"), ld(crumbs, "ld-wa-crumbs")])
+
+
+def hub_page(chrome, model):
+    c = model.counts()
+    matched = c["districts"] - c["unmatched_districts"]
+    rows = "".join(
+        f'<tr><th scope="row"><a href="{d.path}">{esc(d.name)}</a></th>'
+        f'<td class="mono">{esc(d.leaid) if d.matched else esc(C.MATCH_NONE.format(reason=d.na_reason))}</td>'
+        f'<td class="num">{len(d.rows)}</td><td>{esc(basis_text(d))}</td></tr>' for d in model.order)
+    head = "".join(f'<th scope="col">{esc(h)}</th>' for h in C.HUB_COLS)
+    dl = C.DL_LINE.format(json='<a href="/api/v1/wa/">/api/v1/wa/</a>', csv=f'<a href="{CSV_URL}">CSV</a>')
+    main = (f"<h1>{esc(C.HUB_H1)}</h1><p class=\"sub\">{esc(C.HUB_SUB)}</p>" + notices()
+            + f'<p class="note">{esc(C.HUB_COUNTS.format(n=c["districts"], rows=c["rows"], matched=matched, unmatched=c["unmatched_districts"]))}</p>'
+            + f'<div class="table-wrap" tabindex="0" role="region" aria-label="Washington districts and agencies"><table class="wa-districts">'
+            f"<thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>"
+            + f'<section aria-labelledby="dl"><h2 id="dl">{esc(C.DL_H2)}</h2><p>{dl}</p></section>')
+    ds = dataset_ld(C.DATASET_NAME, [
+        {"@type": "DataDownload", "contentUrl": "/api/v1/wa/index.json", "encodingFormat": "application/json"},
+        {"@type": "DataDownload", "contentUrl": CSV_URL, "encodingFormat": "text/csv"}])
+    return chrome.page(C.HUB_PATH, C.HUB_TITLE, C.HUB_DESC, main, [ld(ds, "ld-wa")])
+
+
+def licence_fields():
+    return {"wa_attribution": C.ATTRIBUTION, "license": C.CC_URL, "source_url": C.OSPI_URL}
+
+
+def district_json(d, pin):
+    doc = {"district": d.name, "nces_leaid": d.leaid, "state_district_id": d.state_id, "state": "WA", "page": d.path,
+           "match_basis": d.match_basis, "leaid_na_reason": d.na_reason, "rows": list(d.rows),
+           "coverage_notice": C.COVERAGE_NOTICE, **licence_fields()}
+    return dumps(doc)
+
+
+def api_index_json(model):
+    files = [{"district": d.name, "nces_leaid": d.leaid, "page": d.path, "url": d.json_path} for d in model.order]
+    return dumps({"count": len(files), "files": files, "state": "WA", "coverage_notice": C.COVERAGE_NOTICE, **licence_fields()})
+
+
+def api_index_page(chrome, model):
+    rows = "".join(f'<tr><td><a href="{d.json_path}">{esc(d.json_path.rsplit("/", 1)[-1] if d.matched else "unmatched/" + d.slug + ".json")}</a></td>'
+                   f'<td>{esc(d.name)}</td><td><a href="{d.path}">{esc(C.API_PAGE_LINK)}</a></td></tr>' for d in model.order)
+    head = "".join(f'<th scope="col">{esc(c)}</th>' for c in C.API_COLS)
+    main = (f"<h1>{esc(C.API_H1)}</h1>" + notices()
+            + f'<div class="table-wrap" tabindex="0" role="region" aria-label="{esc(C.API_H1)}"><table class="api-files">'
+            f"<thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>")
+    return chrome.page("/api/v1/wa/", C.API_TITLE, C.API_DESC, main)
+
+
+def csv_text(rows):
+    buf = io.StringIO(newline="")
+    w = csv.writer(buf, lineterminator="\r\n")
+    w.writerow(D.CSV_FIELDS)
+    for r in rows:
+        w.writerow([C.ATTRIBUTION if c == "wa_attribution" else plain(r[c]) for c in D.CSV_FIELDS])
+    return buf.getvalue()

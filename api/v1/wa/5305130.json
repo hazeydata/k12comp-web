@@ -1,0 +1,37 @@
+{
+ "coverage_notice": "[Copy slot: writing desk] Pay and benefits only; no contract terms. OSPI omits a very limited number of protected personnel records.",
+ "district": "Monroe",
+ "leaid_na_reason": null,
+ "license": "https://creativecommons.org/licenses/by/4.0/",
+ "match_basis": "ccd_normalized_name",
+ "nces_leaid": "5305130",
+ "page": "/wa/monroe-5305130/",
+ "rows": [
+  {
+   "district": "Monroe",
+   "leaid_na_reason": null,
+   "match_basis": "ccd_normalized_name",
+   "nces_leaid": "5305130",
+   "page_ref": "Districts H-P!27718",
+   "retrieved_at": "2026-12-31T15:47:00Z",
+   "school_year": "2025-26",
+   "sha256": "sha256:a56cb432b11c66b51106f37c5c77653d1dddd0e88c305473e55547a568b4ad65",
+   "source_agency": "Washington Office of Superintendent of Public Instruction (OSPI)",
+   "source_url": "https://ospi.k12.wa.us/sites/default/files/2026-02/washington_state_school_personnel_-_school_year_2025-2026.xlsx",
+   "state_district_id": "WA-31103",
+   "title": "Superintendent",
+   "wa_base_salary": 294871,
+   "wa_cert_base_salary": 294871,
+   "wa_cert_fte": 1,
+   "wa_clas_base_salary": 0,
+   "wa_clas_fte": 0,
+   "wa_insurance_benefits": 16524,
+   "wa_mandatory_benefits": 39420,
+   "wa_total_salary": 320934
+  }
+ ],
+ "source_url": "https://ospi.k12.wa.us/sites/default/files/2026-02/washington_state_school_personnel_-_school_year_2025-2026.xlsx",
+ "state": "WA",
+ "state_district_id": "WA-31103",
+ "wa_attribution": "This resource was adapted from original materials provided by the Office of Superintendent of Public Instruction available under a Creative Commons Attribution License (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Original materials may be accessed for free on the OSPI website. K12Comp Washington 2025-26 superintendent pay and benefits: filtered from OSPI S-275 2025-26 (https://ospi.k12.wa.us/sites/default/files/2026-02/washington_state_school_personnel_-_school_year_2025-2026.xlsx) to Superintendent rows; personal, demographic and unused columns removed; NCES CCD 2025-26 LEAIDs added."
+}

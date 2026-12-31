@@ -137,6 +137,9 @@ pre-deploy-check PASS and Fred's go relayed by chief. Before that the work exist
   `.github/workflows/release-build.yml` (manual) runs the release guard and uploads the artifact. Neither has a deploy step. Both fail at the first
   step if `K12_DATA_READ_TOKEN` (and, for the release build, `K12_RELEASE_GATES`) is not set. `K12_DATA_READ_TOKEN` is now a repo secret; `K12_RELEASE_GATES` is still filled by chief at release time.
 - On the box, `guard.sh` (`guarded_push`) and `prepush-scan --base origin/main` still apply to every push.
+
+K12-WA-SITE-001: CI and the release build still start the history artifact from `3b50ce10`. After that build they run `tools/wa_release_guard.py` on the checked-out tree and copy the committed Washington files and the four shared files into the artifact, so the artifact includes Washington. Neither workflow deploys.
+
 - A merge to `main` publishes the committed tree to k12comp.com via GitHub Pages (legacy Jekyll). `release-build.yml` only builds an artifact and does not publish. Merge and publish still need the gates above and Fred's go.
 
 ## Follow-up fixes outside the history build (leftovers 7 and 10, 2026-11-11)

@@ -1,0 +1,14 @@
+{
+  "build_date": "2026-12-31",
+  "files": {
+    "washington_state_school_personnel_-_school_year_2025-2026.xlsx": "a56cb432b11c66b51106f37c5c77653d1dddd0e88c305473e55547a568b4ad65",
+    "ccd_lea_029_2526_w_0a_050626.zip": "376539484b400c0c6d72d100766dc7acacc8725f464556062e2920b3a9b6a64c"
+  },
+  "retrieved_at": "2026-12-31T15:47:00Z",
+  "school_year": "2025-26",
+  "sources": {
+    "ccd_lea_029_2526_w_0a_050626.zip": "https://nces.ed.gov/ccd/data/zip/ccd_lea_029_2526_w_0a_050626.zip",
+    "washington_state_school_personnel_-_school_year_2025-2026.xlsx": "https://ospi.k12.wa.us/sites/default/files/2026-02/washington_state_school_personnel_-_school_year_2025-2026.xlsx"
+  },
+  "spec_sha256": "7512df2b5f6e3fe5708b71fb43fd653d0cf741d2c4059f886c36bebef29eb571"
+}

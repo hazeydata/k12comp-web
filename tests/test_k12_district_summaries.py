@@ -28,6 +28,7 @@ import nj_district_summaries as S  # noqa: E402
 import k12_district_summaries_helpers as Y  # noqa: E402
 import k12_indexing_helpers as X  # noqa: E402
 import k12_il_helpers as IL  # noqa: E402  (K12-IL-SITE-001)
+import k12_wa_helpers as WA  # noqa: E402  (K12-WA-SITE-001: WA files and the WA additions to /, /terms/, llms.txt and sitemap.xml)
 import k12_deadlink_helpers as deadlink  # noqa: E402
 
 BASE = "bd37e392b94cd7f692e6a61886053cd9d4ed119d"  # web main before this ticket
@@ -564,10 +565,11 @@ class Committed(unittest.TestCase):
                                                                or f == "style.css"
                                                                or f == ".github/workflows/k12-link-monitor.yml"  # K12-LINK-MONITOR-001
                                                                or f in deadlink.WWP_FILES  # K12-UPKEEP-002: URL-only, pinned in test_k12_upkeep_002
-                                                               or IL.is_il_change(f))]  # K12-IL-SITE-001: IL files and IL-only additions, pinned in test_il_site
+                                                               or IL.is_il_change(f)
+                                                               or WA.is_wa_change(f))]  # K12-WA-SITE-001  # K12-IL-SITE-001: IL files and IL-only additions, pinned in test_il_site
         self.assertEqual(bad, [])
         for f in ch:
-            if f in deadlink.WWP_FILES or IL.is_il_path(f):
+            if f in deadlink.WWP_FILES or IL.is_il_path(f) or WA.is_wa_path(f):
                 continue
             self.assertFalse(f.startswith(("api/", "data/", "charts/")), f)
 
@@ -607,7 +609,7 @@ class Committed(unittest.TestCase):
         self.assertEqual(new.count(".district-summary"), 2)
 
     def test_sitemap_still_611_urls_with_the_release_date(self):
-        sm = IL.undo("sitemap.xml", rd(ROOT, "sitemap.xml"))  # K12-IL-SITE-001's 970 IL URLs are pinned in test_il_site
+        sm = IL.undo("sitemap.xml", WA.undo("sitemap.xml", rd(ROOT, "sitemap.xml")))  # K12-IL-SITE-001's 970 IL URLs are pinned in test_il_site
         self.assertEqual(sm.count("<url>"), 611)
         base = subprocess.run(["git", "-C", ROOT, "show", f"{BASE}:sitemap.xml"], capture_output=True, check=True).stdout.decode()
         self.assertEqual(re.findall(r"<loc>[^<]*</loc>", sm), re.findall(r"<loc>[^<]*</loc>", base))
