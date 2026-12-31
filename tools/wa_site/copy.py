@@ -24,6 +24,7 @@ HUB_COUNTS = "{n} districts and agencies, {rows} superintendent rows: {matched} 
 MATCH_AUTO = "NCES CCD name match"
 MATCH_MANUAL = "Reviewed manual match"
 MATCH_NONE = "No NCES LEAID ({reason})"
+HUB_NO_LEAID = "—"
 DISTRICT_TITLE = "{name}: K12Comp Washington superintendent pay and benefits, 2025-26"
 DISTRICT_DESC = "{name}: K12Comp Washington 2025-26 superintendent pay and benefits from OSPI S-275, title only."
 DISTRICT_META_LEAID = "NCES LEAID {leaid} · state district ID {state_id} · {basis}"

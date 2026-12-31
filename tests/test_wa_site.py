@@ -258,6 +258,19 @@ class Pages(unittest.TestCase):
             money = [c for row in d.rows for c in C.MONEY if row[c] is not None]
             self.assertEqual(page.count('<td class="num wa-money"'), len(money), d.rel)
 
+    def test_hub_mobile_cards_and_unmatched_reasons(self):
+        m = model()
+        page = rd("wa/index.html")
+        self.assertIn(".wa-scroll>table.wa-districts tbody tr{border:", rd("wa/wa.css"))
+        self.assertIn('<table class="wa-districts" role="table"', page)
+        rows = re.findall(r'<tr role="row"><th role="rowheader".*?</tr>', page)
+        self.assertEqual(len(rows), len(m.order))
+        for d, row in zip(m.order, rows):
+            self.assertTrue(row.startswith(f'<tr role="row"><th role="rowheader" scope="row"><a href="{d.path}">'))
+            if not d.matched:
+                self.assertEqual(flat(row).count(d.na_reason), 1)
+                self.assertIn(C.MATCH_NONE.format(reason=d.na_reason), flat(row))
+
     def test_attribution_everywhere(self):
         m = model()
         rels = ["wa/index.html", "api/v1/wa/index.html"] + [d.rel for d in m.order]

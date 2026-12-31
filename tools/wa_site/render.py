@@ -13,6 +13,24 @@ NJ_LICENCE_P = ("<p>CC BY 4.0. Attribution: NJDOE, NCES, district source documen
                 "under NJ.gov terms.</p>")
 CSV_URL = "/data/wa/wa-superintendent-2025-26.csv"
 STYLE_LINK = '<link rel="stylesheet" href="/style.css">'
+def css_mobile():
+    labels = "".join(
+        f'.wa-scroll>table.wa-districts tbody td:nth-of-type({i})::before{{content:"{c}"}}'
+        for i, c in enumerate(C.HUB_COLS[1:], 1))
+    t = ".wa-scroll>table.wa-districts"
+    return ("@media (max-width:640px){"
+            ".wa-scroll:has(>table.wa-districts){max-height:none;overflow:visible;border:0;border-radius:0}"
+            f"{t},{t} tbody,{t} tr,{t} th,{t} td{{display:block;width:auto;box-sizing:border-box}}"
+            f"{t} thead{{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}"
+            f"{t} tbody tr{{border:1px solid var(--line);border-radius:16px;margin:0 0 12px;padding:12px 16px}}"
+            f"{t} th,{t} td,{t} td.num{{display:block;border:0;padding:0;text-align:left}}"
+            f"{t} td{{padding-top:6px}}"
+            f"{t} td.wa-none{{display:none}}"
+            f"{t} th a{{font-size:18px}}"
+            f"{t} td::before{{color:var(--muted);font-family:var(--mono);font-size:12px;text-transform:uppercase;display:block}}"
+            + labels + "}")
+
+
 WA_CSS = """/* K12-WA-SITE-001: Washington-only stylesheet, written by tools/wa_site/build.py. */
 .table-wrap.wa-scroll{box-sizing:border-box;max-width:100%;overflow-x:auto;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .wa-scroll>table{width:100%}
@@ -26,7 +44,7 @@ WA_CSS = """/* K12-WA-SITE-001: Washington-only stylesheet, written by tools/wa_
 .wa-scroll table.wa-sup td .muted{display:block;white-space:normal;min-width:8em;max-width:10em}
 @media (max-width:640px){.wa-scroll>table th,.wa-scroll>table td{padding:10px 8px}}
 @media (max-width:640px){.table-wrap.wa-scroll{overflow-x:auto;overflow-y:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:16px}}
-"""
+""" + css_mobile()
 
 
 def attribution_html():
@@ -189,15 +207,16 @@ def hub_page(chrome, model):
     c = model.counts()
     matched = c["districts"] - c["unmatched_districts"]
     rows = "".join(
-        f'<tr><th scope="row"><a href="{d.path}">{esc(d.name)}</a></th>'
-        f'<td class="mono">{esc(d.leaid) if d.matched else esc(C.MATCH_NONE.format(reason=reason_text(d)))}</td>'
-        f'<td class="num">{len(d.rows)}</td><td>{esc(basis_text(d))}</td></tr>' for d in model.order)
-    head = "".join(f'<th scope="col">{esc(h)}</th>' for h in C.HUB_COLS)
+        f'<tr role="row"><th role="rowheader" scope="row"><a href="{d.path}">{esc(d.name)}</a></th>'
+        + (f'<td role="cell" class="mono">{esc(d.leaid)}</td>' if d.matched
+           else f'<td role="cell" class="mono wa-none">{esc(C.HUB_NO_LEAID)}</td>')
+        + f'<td role="cell" class="num">{len(d.rows)}</td><td role="cell">{esc(basis_text(d))}</td></tr>' for d in model.order)
+    head = "".join(f'<th role="columnheader" scope="col">{esc(h)}</th>' for h in C.HUB_COLS)
     dl = C.DL_LINE.format(json='<a href="/api/v1/wa/">/api/v1/wa/</a>', csv=f'<a href="{CSV_URL}">CSV</a>')
     main = (f"<h1>{esc(C.HUB_H1)}</h1><p class=\"sub\">{esc(C.HUB_SUB)}</p>" + notices()
             + f'<p class="note">{esc(C.HUB_COUNTS.format(n=c["districts"], rows=c["rows"], matched=matched, unmatched=c["unmatched_districts"]))}</p>'
-            + f'<div class="table-wrap wa-scroll" tabindex="0" role="region" aria-label="Washington districts and agencies"><table class="wa-districts">'
-            f"<thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>"
+            + f'<div class="table-wrap wa-scroll" tabindex="0" role="region" aria-label="Washington districts and agencies"><table class="wa-districts" role="table" aria-label="Washington districts and agencies">'
+            f'<thead role="rowgroup"><tr role="row">{head}</tr></thead><tbody role="rowgroup">{rows}</tbody></table></div>'
             + f'<section aria-labelledby="dl"><h2 id="dl">{esc(C.DL_H2)}</h2><p>{dl}</p></section>')
     ds = dataset_ld(C.DATASET_NAME, [
         {"@type": "DataDownload", "contentUrl": "/api/v1/wa/index.json", "encodingFormat": "application/json"},
