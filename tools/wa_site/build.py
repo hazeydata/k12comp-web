@@ -29,7 +29,7 @@ def read(path):
 
 def home_section(n):
     return (f'<section class="section" aria-labelledby="washington"><h2 id="washington">{R.esc(C.HOME_H2)}</h2>'
-            f'<p>{R.esc(C.HOME_TEXT)}<a href="/wa/">{R.esc(C.HOME_LINK)}</a></p></section>\n')
+            f'<p>{R.credit_html(C.HOME_TEXT)}<a href="/wa/">{R.esc(C.HOME_LINK)}</a></p></section>\n')
 
 
 def strip_home(t):
@@ -47,7 +47,7 @@ def terms_section():
     lic = f'<a href="{C.CC_URL}">Creative Commons Attribution License (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/)</a>'
     attr = R.attribution_html().replace('<p class="note wa-attribution">', "<p>", 1)
     return (f'<section class="wa-terms" aria-labelledby="{C.TERMS_ANCHOR}"><h2 id="{C.TERMS_ANCHOR}">{R.esc(C.TERMS_H2)}</h2>'
-            + attr + f"<p>{R.esc(C.COVERAGE_NOTICE)}</p></section>")
+            + attr + f"<p>{R.credit_html(C.COVERAGE_NOTICE)}</p></section>")
 
 
 def strip_terms(t):

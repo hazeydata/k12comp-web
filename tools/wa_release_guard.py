@@ -281,7 +281,7 @@ def run(site, data_dir, repo=ROOT, log=print, manual_path=None):
             hits.append(f"{rel}: attribution line missing")
         if rel.endswith(".html") and (C.CC_URL not in text or C.OSPI_URL not in text):
             hits.append(f"{rel}: licence or source link missing")
-        if rel.endswith(".html") and C.COVERAGE_NOTICE not in body:
+        if rel.endswith(".html") and flat(B.R.credit_html(C.COVERAGE_NOTICE)) not in body:
             hits.append(f"{rel}: pay-and-benefits notice missing")
         if re.search(r'"@type":\s*"Person"', text):
             hits.append(f"{rel}: Person object in output")

@@ -25,7 +25,6 @@ def css_mobile():
             f"{t} tbody tr{{border:1px solid var(--line);border-radius:16px;margin:0 0 12px;padding:12px 16px}}"
             f"{t} th,{t} td,{t} td.num{{display:block;border:0;padding:0;text-align:left}}"
             f"{t} td{{padding-top:6px}}"
-            f"{t} td.wa-none{{display:none}}"
             f"{t} th a{{font-size:18px}}"
             f"{t} td::before{{color:var(--muted);font-family:var(--mono);font-size:12px;text-transform:uppercase;display:block}}"
             + labels + "}")
@@ -35,7 +34,7 @@ WA_CSS = """/* K12-WA-SITE-001: Washington-only stylesheet, written by tools/wa_
 .table-wrap.wa-scroll{box-sizing:border-box;max-width:100%;overflow-x:auto;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .wa-scroll>table{width:100%}
 .wa-scroll>table.wa-sup{width:100%;table-layout:fixed}
-.wa-scroll table.wa-sup th[scope="row"]{width:38%;text-align:left;font-weight:600}
+.wa-scroll table.wa-sup th[scope="row"]{width:40%;text-align:left;font-weight:600}
 .wa-scroll table.wa-sup thead th,.wa-scroll table.wa-sup td{text-align:right}
 .wa-scroll th.num,.wa-scroll table.wa-districts td.num{text-align:right}
 .wa-scroll>table th,.wa-scroll>table td{overflow-wrap:normal;word-break:normal;hyphens:manual}
@@ -129,15 +128,20 @@ def display(field, v):
 
 
 def basis_text(d):
-    if d.match_basis == "ccd_normalized_name":
-        return C.MATCH_AUTO
-    if d.match_basis == "manual_reviewed":
-        return C.MATCH_MANUAL
-    return C.MATCH_NONE.format(reason=reason_text(d))
+    if d.match_basis in C.MATCH_LABELS:
+        return C.MATCH_LABELS[d.match_basis]
+    return reason_text(d)
 
 
 def reason_text(d):
-    return C.NA_REASON_LABELS.get(d.na_reason, d.na_reason)
+    return C.NA_REASON_LABELS.get(d.na_reason, C.NO_FEDERAL_ID)
+
+
+def credit_html(text):
+    before, found, after = text.partition(C.CREDIT_PLAIN)
+    if not found:
+        raise D.BuildError("Washington copy is missing the OSPI credit")
+    return esc(before) + f'<a href="{esc(C.OSPI_HOME_URL)}">{esc(C.CREDIT_TEXT)}</a>' + esc(after)
 
 
 def nowrap(m):
@@ -145,7 +149,7 @@ def nowrap(m):
 
 
 def notices():
-    return f'<p class="disclaimer wa-coverage">{esc(C.COVERAGE_NOTICE)}</p>'
+    return f'<p class="disclaimer wa-coverage">{credit_html(C.COVERAGE_NOTICE)}</p>'
 
 
 def dataset_ld(name, dist):
@@ -155,11 +159,24 @@ def dataset_ld(name, dist):
             "distribution": dist}
 
 
+def record_letter(i):
+    letters = ""
+    i += 1
+    while i:
+        i, rem = divmod(i - 1, 26)
+        letters = chr(ord("A") + rem) + letters
+    return letters
+
+
 def sup_table(d):
     multi = len(d.rows) > 1
-    head = '<th scope="col"><span class="sr-only">' + esc(C.FIELD_LABEL) + "</span></th>"
-    for i, r in enumerate(d.rows, 1):
-        label = C.RECORD_LABEL.format(n=i) if multi else r["school_year"]
+    titles = list(dict.fromkeys(plain(r["title"]) for r in d.rows))
+    intro = f'<p class="wa-title">{esc(C.SUP_TITLE_LINE.format(title=", ".join(titles)))}</p>'
+    if multi:
+        intro += f'<p class="note wa-multi-note">{esc(C.SUP_MULTI_NOTE)}</p>'
+    head = f'<th scope="col">{esc(C.SUP_FIELD_H)}</th>'
+    for i, r in enumerate(d.rows):
+        label = C.SUP_MULTI_H.format(letter=record_letter(i)) if multi else C.SUP_SINGLE_H
         head += f'<th scope="col" class="num">{esc(label)}</th>'
 
     def cell(r, c):
@@ -172,17 +189,16 @@ def sup_table(d):
         return f'<td{attr} data-col="{c}" data-row="{esc(r["page_ref"])}" data-value="{esc(plain(r[c]))}">{shown}</td>'
 
     body = []
-    for c in (*C.SHOWN, "page_ref"):
-        label = C.SOURCE_LABEL if c == "page_ref" else C.LABELS[c]
-        if c == "title" and multi and len({r["title"] for r in d.rows}) == 1:
-            shown = esc(plain(d.rows[0]["title"]))
-            cells = f'<td colspan="{len(d.rows)}" data-col="title">{shown}</td>'
-        else:
-            cells = "".join(cell(r, c) for r in d.rows)
-        body.append(f'<tr><th scope="row">{esc(label)}</th>{cells}</tr>')
+    for c in (*[f for f in C.SHOWN if f != "title"], "page_ref"):
+        label = C.SUP_COLS_END if c == "page_ref" else C.LABELS[c]
+        tip = f' title="{esc(C.LABEL_TIPS[c])}"' if c in C.LABEL_TIPS else ""
+        cells = "".join(cell(r, c) for r in d.rows)
+        body.append(f'<tr><th scope="row"{tip}>{esc(label)}</th>{cells}</tr>')
     has_zero = any(row[c] == 0 for row in d.rows for c in C.SHOWN if c != "title")
-    note = f'<p class="note wa-zero-note">{esc(C.ZERO_NOTE)}</p>' if has_zero else ""
-    return (f'<div class="table-wrap wa-scroll" tabindex="0" role="region" aria-label="{esc(C.SUP_H2)}"><table class="wa-sup">'
+    note = f'<p class="note wa-fte-note">{esc(C.FTE_NOTE)}</p>'
+    if has_zero:
+        note += f'<p class="note wa-zero-note">{esc(C.ZERO_NOTE)}</p>'
+    return (intro + f'<div class="table-wrap wa-scroll" tabindex="0" role="region" aria-label="{esc(C.SUP_H2)}"><table class="wa-sup">'
             f'<caption class="sr-only">{esc(C.SUP_H2)}</caption><thead><tr>{head}</tr></thead><tbody>{"".join(body)}</tbody>'
             "</table></div>" + note)
 
@@ -214,7 +230,7 @@ def hub_page(chrome, model):
     rows = "".join(
         f'<tr role="row"><th role="rowheader" scope="row"><a href="{d.path}">{esc(d.name)}</a></th>'
         + (f'<td role="cell" class="mono">{esc(d.leaid)}</td>' if d.matched
-           else f'<td role="cell" class="mono wa-none">{esc(C.HUB_NO_LEAID)}</td>')
+           else f'<td role="cell">{esc(C.HUB_NO_LEAID)}</td>')
         + f'<td role="cell" class="num">{len(d.rows)}</td><td role="cell">{esc(basis_text(d))}</td></tr>' for d in model.order)
     heads = []
     for i, h in enumerate(C.HUB_COLS):

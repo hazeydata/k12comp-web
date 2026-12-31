@@ -202,7 +202,7 @@ class Rows(unittest.TestCase):
             page = rd(d.rel)
             zeros = [row[c] for row in d.rows for c in D.NUMERIC if row[c] == 0]
             self.assertEqual(page.count('<p class="note wa-zero-note">' + html.escape(C.ZERO_NOTE) + "</p>"), 1 if zeros else 0, d.rel)
-            self.assertEqual(page.count("0 as published"), 1 if zeros else 0, d.rel)
+            self.assertEqual(page.count(html.escape(C.ZERO_NOTE)), 1 if zeros else 0, d.rel)
             self.assertNotIn('<span class="muted">', page, d.rel)
         self.assertIn(">0</td>", "".join(rd(d.rel) for d in m.order))
 
@@ -274,8 +274,10 @@ class Pages(unittest.TestCase):
         for d, row in zip(m.order, rows):
             self.assertTrue(row.startswith(f'<tr role="row"><th role="rowheader" scope="row"><a href="{d.path}">'))
             if not d.matched:
-                self.assertEqual(flat(row).count(d.na_reason), 1)
-                self.assertIn(C.MATCH_NONE.format(reason=d.na_reason), flat(row))
+                label = C.NA_REASON_LABELS[d.na_reason]
+                self.assertEqual(flat(row).count(label), 1)
+                self.assertNotIn(d.na_reason, flat(row))
+                self.assertEqual(flat(row).count(C.HUB_NO_LEAID), 1)
 
     def test_attribution_follows_data(self):
         from tools.wa_site import render as R
@@ -293,16 +295,34 @@ class Pages(unittest.TestCase):
             page = rd(d.rel)
             table = page[page.index('<table class="wa-sup">'):]
             table = table[:table.index("</table>")]
-            labels = re.findall(r'<th scope="row">(.*?)</th>', table)
-            self.assertEqual(labels, [C.LABELS[c] for c in C.SHOWN] + [C.SOURCE_LABEL], d.rel)
+            labels = re.findall(r'<th scope="row"(?: title="[^"]*")?>(.*?)</th>', table)
+            self.assertEqual(labels, [C.LABELS[c] for c in C.SHOWN if c != "title"] + [C.SUP_COLS_END], d.rel)
+            title = f'<p class="wa-title">{html.escape(C.SUP_TITLE_LINE.format(title=d.rows[0]["title"]))}</p>'
+            self.assertEqual(page.count(title), 1, d.rel)
+            self.assertLess(page.index(title), page.index('<table class="wa-sup">'), d.rel)
+            self.assertEqual(page.count(html.escape(C.FTE_NOTE)), 1, d.rel)
             if len(d.rows) == 1:
-                self.assertIn(f'<th scope="col" class="num">{d.rows[0]["school_year"]}</th>', table)
+                self.assertIn(f'<th scope="col" class="num">{C.SUP_SINGLE_H}</th>', table)
+                self.assertNotIn(html.escape(C.SUP_MULTI_NOTE), page)
             else:
                 for i in range(1, len(d.rows) + 1):
-                    self.assertIn(f'<th scope="col" class="num">{C.RECORD_LABEL.format(n=i)}</th>', table)
+                    self.assertIn(f'<th scope="col" class="num">OSPI record {chr(64 + i)}</th>', table)
+                self.assertLess(page.index(html.escape(C.SUP_MULTI_NOTE)), page.index('<table class="wa-sup">'))
             for row in d.rows:
                 self.assertIn(f'<td data-col="page_ref" data-row="{html.escape(row["page_ref"])}">', table)
         self.assertIn(f'<th role="columnheader" scope="col" class="num">{C.HUB_COLS[2]}</th>', rd("wa/index.html"))
+
+    def test_final_copy_has_no_placeholders(self):
+        from tools.wa_site import render as R
+        listed = subprocess.check_output(["git", "-C", ROOT, "ls-files", "-z"]).decode().split(chr(0))
+        for rel in filter(None, listed):
+            p = os.path.join(ROOT, rel)
+            if os.path.isfile(p):
+                with open(p, "rb") as f:
+                    self.assertNotIn(b"[Copy" + b" slot", f.read(), rel)
+        self.assertIn(R.credit_html(C.HOME_TEXT), rd("index.html"))
+        self.assertIn(R.credit_html(C.COVERAGE_NOTICE), rd("terms/index.html"))
+        self.assertIn(C.COVERAGE_NOTICE, rd("llms.txt"))
 
     def test_attribution_everywhere(self):
         m = model()
@@ -313,7 +333,8 @@ class Pages(unittest.TestCase):
         self.assertIn(C.ATTRIBUTION, flat(rd("terms/index.html")))
         self.assertIn(C.ATTRIBUTION, rd("llms.txt"))
         for rel in ["wa/index.html"] + [d.rel for d in m.order]:
-            self.assertIn(C.COVERAGE_NOTICE, flat(rd(rel)), rel)
+            from tools.wa_site import render as R
+            self.assertIn(R.credit_html(C.COVERAGE_NOTICE), rd(rel), rel)
             self.assertIn('"license": "https://creativecommons.org/licenses/by/4.0/"', rd(rel))
             self.assertNotIn('"Person"', rd(rel))
 

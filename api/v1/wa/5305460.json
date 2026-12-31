@@ -1,5 +1,5 @@
 {
- "coverage_notice": "[Copy slot: writing desk] Pay and benefits only; no contract terms. OSPI omits a very limited number of protected personnel records.",
+ "coverage_notice": "This data covers pay and benefits only and does not include contract terms. OSPI omits a very limited number of protected personnel records. 2 districts or agencies have no federal district ID (LEAID) because they aren't in the current federal directory; their pay and benefits are still listed. Source: OSPI S-275, CC BY 4.0 (https://ospi.k12.wa.us).",
  "district": "Naches Valley",
  "leaid_na_reason": null,
  "license": "https://creativecommons.org/licenses/by/4.0/",
