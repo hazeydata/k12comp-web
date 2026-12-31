@@ -16,13 +16,14 @@ STYLE_LINK = '<link rel="stylesheet" href="/style.css">'
 WA_CSS = """/* K12-WA-SITE-001: Washington-only stylesheet, written by tools/wa_site/build.py. */
 .table-wrap.wa-scroll{box-sizing:border-box;max-width:100%;overflow-x:auto;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .wa-scroll>table{width:100%}
-.wa-scroll>table.wa-sup{width:max-content;min-width:100%}
+.wa-scroll>table.wa-sup{width:100%;table-layout:fixed}
+.wa-scroll table.wa-sup th[scope="row"]{width:38%;text-align:left;font-weight:600}
+.wa-scroll table.wa-sup thead th,.wa-scroll table.wa-sup td{text-align:right}
+.wa-scroll th.num,.wa-scroll table.wa-districts td.num{text-align:right}
 .wa-scroll>table th,.wa-scroll>table td{overflow-wrap:normal;word-break:normal;hyphens:manual}
-.wa-scroll table.wa-sup th{min-width:8em}
 .wa-scroll table.wa-sup td.wa-money{white-space:nowrap;overflow-wrap:normal;word-break:normal}
 .wa-scroll table.wa-sup td.num{white-space:nowrap}
 .wa-scroll table.wa-sup td .muted{display:block;white-space:normal;min-width:8em;max-width:10em}
-.wa-scroll table.wa-sup td.na{min-width:8em}
 @media (max-width:640px){.wa-scroll>table th,.wa-scroll>table td{padding:10px 8px}}
 @media (max-width:640px){.table-wrap.wa-scroll{overflow-x:auto;overflow-y:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:16px}}
 """
@@ -115,7 +116,11 @@ def basis_text(d):
         return C.MATCH_AUTO
     if d.match_basis == "manual_reviewed":
         return C.MATCH_MANUAL
-    return C.MATCH_NONE.format(reason=d.na_reason)
+    return C.MATCH_NONE.format(reason=reason_text(d))
+
+
+def reason_text(d):
+    return C.NA_REASON_LABELS.get(d.na_reason, d.na_reason)
 
 
 def notices():
@@ -130,19 +135,30 @@ def dataset_ld(name, dist):
 
 
 def sup_table(d):
-    head = "".join(f'<th scope="col">{esc(C.LABELS[c])}</th>' for c in C.SHOWN) + f'<th scope="col">{esc(C.SOURCE_LABEL)}</th>'
+    multi = len(d.rows) > 1
+    head = '<th scope="col"><span class="sr-only">' + esc(C.FIELD_LABEL) + "</span></th>"
+    for i, r in enumerate(d.rows, 1):
+        label = C.RECORD_LABEL.format(n=i) if multi else r["school_year"]
+        head += f'<th scope="col" class="num">{esc(label)}</th>'
+
+    def cell(r, c):
+        if c == "page_ref":
+            return f'<td data-col="page_ref" data-row="{esc(r["page_ref"])}">{esc(r["page_ref"])}</td>'
+        shown, cls = display(c, r[c])
+        if c in C.MONEY and r[c] is not None:
+            cls += " wa-money"
+        attr = f' class="{cls}"' if cls else ""
+        return f'<td{attr} data-col="{c}" data-row="{esc(r["page_ref"])}" data-value="{esc(plain(r[c]))}">{shown}</td>'
+
     body = []
-    for r in d.rows:
-        ref = r["page_ref"]
-        cells = []
-        for c in C.SHOWN:
-            shown, cls = display(c, r[c])
-            if c in C.MONEY and r[c] is not None:
-                cls += " wa-money"
-            attr = f' class="{cls}"' if cls else ""
-            cells.append(f'<td{attr} data-col="{c}" data-row="{esc(ref)}" data-value="{esc(plain(r[c]))}">{shown}</td>')
-        cells.append(f'<td data-col="page_ref" data-row="{esc(ref)}">{esc(ref)}</td>')
-        body.append(f'<tr data-row="{esc(ref)}">' + "".join(cells) + "</tr>")
+    for c in (*C.SHOWN, "page_ref"):
+        label = C.SOURCE_LABEL if c == "page_ref" else C.LABELS[c]
+        if c == "title" and multi and len({r["title"] for r in d.rows}) == 1:
+            shown = esc(plain(d.rows[0]["title"]))
+            cells = f'<td colspan="{len(d.rows)}" data-col="title">{shown}</td>'
+        else:
+            cells = "".join(cell(r, c) for r in d.rows)
+        body.append(f'<tr><th scope="row">{esc(label)}</th>{cells}</tr>')
     return (f'<div class="table-wrap wa-scroll" tabindex="0" role="region" aria-label="{esc(C.SUP_H2)}"><table class="wa-sup">'
             f'<caption class="sr-only">{esc(C.SUP_H2)}</caption><thead><tr>{head}</tr></thead><tbody>{"".join(body)}</tbody>'
             "</table></div>")
@@ -152,7 +168,7 @@ def district_page(chrome, d):
     if d.matched:
         meta = C.DISTRICT_META_LEAID.format(leaid=d.leaid, state_id=d.state_id, basis=basis_text(d))
     else:
-        meta = C.DISTRICT_META_NONE.format(reason=d.na_reason)
+        meta = C.DISTRICT_META_NONE.format(reason=reason_text(d))
     dl = C.DL_LINE.format(json=f'<a href="{d.json_path}">JSON</a>', csv=f'<a href="{CSV_URL}">CSV</a>')
     main = (f'<nav aria-label="Breadcrumb" class="crumbs"><a href="{C.HUB_PATH}">{esc(C.CRUMB_ROOT)}</a> / '
             f'<span aria-current="page">{esc(d.name)}</span></nav><h1>{esc(d.name)}</h1>'
@@ -174,7 +190,7 @@ def hub_page(chrome, model):
     matched = c["districts"] - c["unmatched_districts"]
     rows = "".join(
         f'<tr><th scope="row"><a href="{d.path}">{esc(d.name)}</a></th>'
-        f'<td class="mono">{esc(d.leaid) if d.matched else esc(C.MATCH_NONE.format(reason=d.na_reason))}</td>'
+        f'<td class="mono">{esc(d.leaid) if d.matched else esc(C.MATCH_NONE.format(reason=reason_text(d)))}</td>'
         f'<td class="num">{len(d.rows)}</td><td>{esc(basis_text(d))}</td></tr>' for d in model.order)
     head = "".join(f'<th scope="col">{esc(h)}</th>' for h in C.HUB_COLS)
     dl = C.DL_LINE.format(json='<a href="/api/v1/wa/">/api/v1/wa/</a>', csv=f'<a href="{CSV_URL}">CSV</a>')

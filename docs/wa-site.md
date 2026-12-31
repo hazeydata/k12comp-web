@@ -52,7 +52,7 @@ Current status: 28 `verified` manual matches publish their LEAIDs with `match_ba
 ## Outputs
 
 - `/wa/` hub, one link per district or agency.
-- `/wa/wa.css`, the Washington-only stylesheet, linked after `/style.css` by the hub, every Washington district page and `/api/v1/wa/`. Its `.table-wrap.wa-scroll` wrappers scroll horizontally at every width, and `.wa-money` keeps money amounts on one line, with any zero-value note displayed below the amount. The shared `/style.css` is unchanged.
+- `/wa/wa.css`, the Washington-only stylesheet, linked after `/style.css` by the hub, every Washington district page and `/api/v1/wa/`. District `table.wa-sup` tables list each field as a labelled row and each superintendent record as a column. Its `.table-wrap.wa-scroll` wrappers scroll horizontally when needed, and `.wa-money` keeps money amounts on one line, with any zero-value note displayed below the amount. The shared `/style.css` is unchanged.
 - Matched district page `/wa/<slug>-<leaid>/` and JSON `/api/v1/wa/<leaid>.json`.
 - Unmatched district page `/wa/<slug>-unmatched/` and JSON `/api/v1/wa/unmatched/<slug>.json`.
 - `/api/v1/wa/index.json` and `/api/v1/wa/index.html`.
@@ -76,3 +76,7 @@ The manual .github/workflows/release-build.yml still runs the existing release g
 ## Not done here
 
 Writing and dataviz sign-off (AC 22) and publication approval (AC 23). The PR stays unmerged.
+
+## Wording
+
+All visible Washington wording, including field labels, record headings and the reasons shown for missing LEAIDs (`NA_REASON_LABELS`), comes from `tools/wa_site/copy.py`. Rebuild after changing it.

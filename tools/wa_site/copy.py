@@ -41,6 +41,14 @@ SHOWN = ("title", "wa_cert_fte", "wa_clas_fte", "wa_base_salary", "wa_total_sala
 MONEY = ("wa_base_salary", "wa_total_salary", "wa_insurance_benefits", "wa_mandatory_benefits", "wa_cert_base_salary",
          "wa_clas_base_salary")
 SOURCE_LABEL = "Source"
+FIELD_LABEL = "Field"
+RECORD_LABEL = "Record {n}"
+NA_REASON_LABELS = {
+    "pending_review": "pending_review",
+    "not_in_current_ccd": "not_in_current_ccd",
+    "ambiguous": "ambiguous",
+    "insufficient_evidence": "insufficient_evidence",
+}
 SOURCES_H2 = "Sources"
 DL_H2 = "Downloads"
 DL_LINE = "{json} · {csv}"
