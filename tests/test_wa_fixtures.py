@@ -9,6 +9,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import k12_wa_helpers as WA
 import zipfile
 import xml.etree.ElementTree as ET
 
@@ -52,10 +53,7 @@ NUMERIC_COLS = {
 
 
 def data_dir():
-    d = os.environ.get("K12_WA_DATA_DIR")
-    if d and all(os.path.isfile(os.path.join(d, n)) for n in D.INPUTS):
-        return d
-    raise RuntimeError("no WA inputs: set K12_WA_DATA_DIR; the WA tests do not skip")
+    return WA.ensure_inputs()
 
 
 def col_letter(n):

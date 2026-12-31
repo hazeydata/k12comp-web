@@ -272,7 +272,7 @@ class Leftover10ApiIndex(unittest.TestCase):
         added = {ln.split("\t", 1)[1] for ln in out if ln.startswith("A")}
         # K12-IL-SITE-001: the IL files, this ticket's own tools/tests/docs, and the shared files whose only change since 91e6dc35 is the IL
         # addition (undo gives 91e6dc35 back; pinned in test_il_site) are set aside, so every other assertion below stays as it was
-        added = {p for p in added if not IL.is_il_path(p) and p not in IL.OWN and not WA.is_wa_path(p)}  # K12-WA-SITE-001
+        added = {p for p in added if not IL.is_il_path(p) and p not in IL.OWN and not WA.is_wa_path(p) and p not in WA.OWN}  # K12-WA-SITE-001
         modified = {p for p in modified if not (p in IL.SHARED and IL.is_il_change(p)) and not (p in WA.SHARED and WA.is_wa_change(p))}  # K12-WA-SITE-001
         unpublished = ("docs/", "tests/", "tools/")
         # K12-INDEXING-001: every district page and / differ from 7e99b60e by that ticket's markup only (undo gives 7e99b60e back); the

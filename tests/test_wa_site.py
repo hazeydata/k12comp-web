@@ -10,6 +10,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import k12_wa_helpers as WA
 import zipfile
 import xml.etree.ElementTree as ET
 
@@ -23,10 +24,7 @@ BASE = "a82910e2c0bbe55e13b349e886e64b451d4d0376"
 
 
 def data_dir():
-    d = os.environ.get("K12_WA_DATA_DIR")
-    if d and all(os.path.isfile(os.path.join(d, n)) for n in D.INPUTS):
-        return d
-    raise RuntimeError("no WA inputs: set K12_WA_DATA_DIR to a directory holding the pinned OSPI workbook and CCD zip; the WA tests do not skip")
+    return WA.ensure_inputs()
 
 
 def rd(rel, root=ROOT):

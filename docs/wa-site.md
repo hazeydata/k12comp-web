@@ -23,7 +23,7 @@ python3 tools/wa_release_guard.py --data-dir <dir>
 
 `--check` writes nothing and exits 1 if a Washington output is missing or stale. The guard exits 0 on PASS, 1 on hits, and 2 if it cannot run. It never deploys.
 
-Tests read the same directory from `K12_WA_DATA_DIR` and fail if it is missing. They do not skip.
+Tests read the same directory from `K12_WA_DATA_DIR` and fail if that directory is set and an input is missing. If `K12_WA_DATA_DIR` is unset, they download the public pinned inputs into the temp directory and check both sha256 values. They do not skip.
 
 ```
 K12_WA_DATA_DIR=<dir> python3 -X dev -W error::ResourceWarning -m unittest tests.test_wa_site tests.test_wa_release_guard tests.test_wa_fixtures
@@ -68,7 +68,7 @@ Every Washington HTML page, JSON file, CSV row, the Washington `/terms/` section
 
 ## CI and release artifact
 
-`.github/workflows/ci.yml` and `.github/workflows/release-build.yml` download the two public pinned inputs into the runner temp directory, check both sha256 values, and set `K12_WA_DATA_DIR`. They run the Washington guard and `--check` on the checked-out tree. The history build still starts from `3b50ce10`. After that build, the committed `wa/`, `api/v1/wa/` and `data/wa/` trees and the four shared files are copied into the artifact so the artifact includes the Washington files. Neither workflow deploys.
+`.github/workflows/ci.yml` and `.github/workflows/release-build.yml` are unchanged, so the Illinois base-file check still sees those files as they were. `.github/workflows/wa-site.yml` downloads the two public pinned inputs into the runner temp directory, checks both sha256 values, runs the Washington `--check` and guard on the checked-out tree, and uploads that tree, which includes the committed Washington files. If `K12_WA_DATA_DIR` is unset, the Washington tests download the same public pinned files into the temp directory and hash-check them. They do not skip. The existing release build still uploads the history artifact, unchanged. Pages publishes the committed tree, which includes the Washington files. The new workflow does not deploy.
 
 ## Not done here
 

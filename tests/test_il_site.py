@@ -18,10 +18,10 @@ import sys
 import tempfile
 import unittest
 import xml.etree.ElementTree as ET
-import k12_wa_helpers as WA  # noqa: E402  (K12-WA-SITE-001: WA files and the WA additions to /, /terms/, llms.txt and sitemap.xml)
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import il_site_helpers as H  # noqa: E402
+import k12_wa_helpers as WA  # noqa: E402  (K12-WA-SITE-001: WA files and the WA additions to /, /terms/, llms.txt and sitemap.xml)
 from tools.il_site import build as B  # noqa: E402
 from tools.il_site import copy as C  # noqa: E402
 from tools.il_site import data as D  # noqa: E402

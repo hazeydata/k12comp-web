@@ -537,7 +537,7 @@ class Committed(unittest.TestCase):
         out = "".join(ln + "\n" for ln in out.splitlines() if ln != ".github/workflows/k12-link-monitor.yml"  # K12-LINK-MONITOR-001
                       and ln not in deadlink.WWP_FILES  # K12-UPKEEP-002: URL-only, pinned in test_k12_upkeep_002
                       and not IL.is_il_change(ln)
-                      and not (ln.startswith(("api/v1/wa/", "data/wa/")) and WA.is_wa_path(ln)) and not (ln == "llms.txt" and WA.is_wa_change(ln)))  # K12-WA-SITE-001  # K12-IL-SITE-001: api/v1/il/, data/il/ and the llms.txt IL block, pinned in test_il_site
+                      and not (ln.startswith(("api/v1/wa/", "data/wa/")) and WA.is_wa_path(ln)) and not (ln == "llms.txt" and WA.is_wa_change(ln)) and ln != ".github/workflows/wa-site.yml")  # K12-WA-SITE-001  # K12-IL-SITE-001: api/v1/il/, data/il/ and the llms.txt IL block, pinned in test_il_site
         self.assertEqual(out, "")
         # K12-DISTRICT-SUMMARIES-001: style.css gains exactly the one summary rule (pinned in tests/test_k12_district_summaries.py), nothing else
         css = subprocess.run(["git", "-C", ROOT, "diff", "-U0", BASE, "--", "style.css"], capture_output=True, check=True, text=True).stdout

@@ -13,8 +13,8 @@ SHARED = B.SHARED
 BASE = "a82910e2c0bbe55e13b349e886e64b451d4d0376"
 OWN = {"tools/wa_site/__init__.py", "tools/wa_site/pin.json", "tools/wa_site/data.py", "tools/wa_site/copy.py",
        "tools/wa_site/render.py", "tools/wa_site/build.py", "tools/wa_site/leaid_manual.csv", "tools/wa_release_guard.py",
-       "tools/il_release_guard.py", "tests/test_wa_site.py", "tests/test_wa_release_guard.py", "tests/k12_wa_helpers.py",
-       "tests/test_wa_fixtures.py", "docs/il-site.md", "docs/nj-history.md", ".github/workflows/release-build.yml", "docs/wa-site.md", ".github/workflows/ci.yml"}
+       "tests/test_wa_site.py", "tests/test_wa_release_guard.py", "tests/k12_wa_helpers.py",
+       "tests/test_wa_fixtures.py", ".github/workflows/wa-site.yml", "docs/wa-site.md"}
 
 
 def is_wa_path(rel):
@@ -40,3 +40,31 @@ def is_wa_change(rel, root=ROOT):
         base = subprocess.run(["git", "-C", ROOT, "show", f"{BASE}:{rel}"], capture_output=True, check=True).stdout
         return undo(rel, now) == base and now != base
     return False
+
+
+def ensure_inputs():
+    import hashlib
+    import tempfile
+    import urllib.request
+    from tools.wa_site import data as D
+    d = os.environ.get("K12_WA_DATA_DIR")
+    if d:
+        if not all(os.path.isfile(os.path.join(d, n)) for n in D.INPUTS):
+            raise RuntimeError("no WA inputs in K12_WA_DATA_DIR; the WA tests do not skip")
+        return d
+    pin = D.load_pin()
+    dest = os.path.join(tempfile.gettempdir(), "k12-wa-inputs")
+    os.makedirs(dest, mode=0o700, exist_ok=True)
+    for name in D.INPUTS:
+        path = os.path.join(dest, name)
+        if os.path.isfile(path):
+            with open(path, "rb") as f:
+                if hashlib.sha256(f.read()).hexdigest() == pin["files"][name]:
+                    continue
+        urllib.request.urlretrieve(pin["sources"][name], path)
+        with open(path, "rb") as f:
+            got = hashlib.sha256(f.read()).hexdigest()
+        if got != pin["files"][name]:
+            raise RuntimeError(f"downloaded {name} does not match the pinned sha256")
+    os.environ["K12_WA_DATA_DIR"] = dest
+    return dest

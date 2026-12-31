@@ -68,7 +68,12 @@ class CommittedTree(NoNetwork):
             with open(os.path.join(ROOT, *rel.split("/")), encoding="utf-8") as f:
                 n_il += f.read().count("application/ld+json")
         self.assertEqual(n_il, 1 + 2 * 969)  # K12-IL-SITE-001: the /il/ Dataset; a Dataset and a BreadcrumbList on each district page
-        self.assertEqual((n, self.blocks - n_il), (1780, 1780))  # K12-INDEXING-001: 1173 + one BreadcrumbList on each of 586 districts and 21 hubs
+        n_wa = 0
+        for rel in J.html_pages(ROOT, J.jekyll_excludes(ROOT)):
+            if WA.is_wa_path(rel):
+                with open(os.path.join(ROOT, *rel.split("/")), encoding="utf-8") as f:
+                    n_wa += f.read().count("application/ld+json")
+        self.assertEqual((n, self.blocks - n_il - n_wa), (1780, 1780))  # K12-INDEXING-001: 1173 + one BreadcrumbList on each of 586 districts and 21 hubs
 
     def test_the_one_json_claim_is_the_nj_dataset_and_its_target_is_json(self):
         js = [c for c in self.checked if c[2] == "application/json" and not IL.is_il_path(c[0]) and not WA.is_wa_path(c[0])]  # K12-WA-SITE-001  # K12-IL-SITE-001's 970 IL claims: below
@@ -83,16 +88,18 @@ class CommittedTree(NoNetwork):
 
     def test_no_json_claim_is_missed_by_the_walker(self):
         """A plain text count of application/json encodingFormats over all pages equals what the walker checked."""
-        n = n_il = 0
+        n = n_il = n_wa = 0
         for rel in J.html_pages(ROOT, J.jekyll_excludes(ROOT)):
             with open(os.path.join(ROOT, *rel.split("/")), encoding="utf-8") as f:
                 k = f.read().count('"encodingFormat": "application/json"')
-            if IL.is_il_path(rel) or WA.is_wa_path(rel):  # K12-IL-SITE-001, K12-WA-SITE-001
+            if IL.is_il_path(rel):
                 n_il += k
+            elif WA.is_wa_path(rel):
+                n_wa += k
             else:
                 n += k
         self.assertEqual((n, n_il), (1, 970))
-        self.assertEqual(sum(c[2] == "application/json" for c in self.checked), n + n_il)
+        self.assertEqual(sum(c[2] == "application/json" for c in self.checked), n + n_il + n_wa)
 
     def test_csv_claims_are_checked_too(self):
         cs = [c for c in self.checked if c[2] == "text/csv" and not IL.is_il_path(c[0]) and not WA.is_wa_path(c[0])]  # K12-WA-SITE-001
