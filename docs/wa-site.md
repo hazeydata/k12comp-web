@@ -39,7 +39,7 @@ Dropped at ingest: `Name`, `Last Name`, `First Name`, the unnamed initial column
 
 A blank numeric cell is "Not collected" on the page, `null` in JSON and empty in CSV. A published 0 stays 0. The staged zero wording is a flagged writing-desk slot.
 
-Current build: 277 superintendent rows, 271 districts or agencies. 241 districts (247 rows) match automatically. 30 districts (30 rows) have no published LEAID.
+Current build: 277 superintendent rows, 271 districts or agencies. 241 districts (247 rows) match automatically. 28 districts (28 rows) have verified manual matches. 2 districts (2 rows) have no published LEAID.
 
 ## Matching
 
@@ -47,7 +47,7 @@ Automatic match uses CCD rows with `ST` = `WA` and `LEAID` starting with `53`. N
 
 `tools/wa_site/leaid_manual.csv` has exactly the 30 names the automatic rule leaves unmatched. Columns: `district`, `status`, `nces_leaid`, `ccd_lea_name`, `state_district_id`, `evidence_url`, `evidence_read_date`, `evidence_sha256`, `evidence_locator`, `evidence_note`, `reviewer`, `reviewed_at`, `leaid_na_reason`.
 
-Staged status: 28 `pending` proposals and 2 `unresolved` (`not_in_current_ccd`: Chief Leschi Tribal, Muckleshoot Tribal). A pending entry publishes a NULL LEAID with `leaid_na_reason` = `pending_review`. The proposed county-district code is recorded only in `evidence_note`. Evidence is the OSPI 2025-26 Final S-275 personnel database, joined from the workbook Location Code to `bldgn` and then `codist`, then `WA-` plus that code to CCD `ST_LEAID`. The 28 pending manual entries were confirmed against official evidence in QG r1 but stay NULL until a separate data decision.
+Current status: 28 `verified` manual matches publish their LEAIDs with `match_basis` = `manual_reviewed`; 2 remain `unresolved` (`not_in_current_ccd`: Chief Leschi Tribal, Muckleshoot Tribal) and publish NULL LEAIDs. Evidence is the OSPI 2025-26 Final S-275 personnel database, joined from the workbook Location Code to `bldgn` and then `codist`, then `WA-` plus that code to CCD `ST_LEAID`. Weatherman confirmed the 28 matches against official evidence in QG r1, and Lucille 2 decided on Dec 31, 2026 to publish their LEAIDs. Each verified entry records the reviewer and links the additional OSPI source in `evidence_note`. If a future entry is `pending`, it publishes a NULL LEAID with `leaid_na_reason` = `pending_review`.
 
 ## Outputs
 
@@ -75,4 +75,4 @@ The manual .github/workflows/release-build.yml still runs the existing release g
 
 ## Not done here
 
-Writing and dataviz sign-off (AC 22), publication approval (AC 23), and a separate data decision on the 28 pending manual matches confirmed in QG r1. The PR stays unmerged.
+Writing and dataviz sign-off (AC 22) and publication approval (AC 23). The PR stays unmerged.

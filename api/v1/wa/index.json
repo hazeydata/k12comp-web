@@ -40,9 +40,9 @@
   },
   {
    "district": "Bainbridge",
-   "nces_leaid": null,
-   "page": "/wa/bainbridge-unmatched/",
-   "url": "/api/v1/wa/unmatched/bainbridge.json"
+   "nces_leaid": "5300330",
+   "page": "/wa/bainbridge-5300330/",
+   "url": "/api/v1/wa/5300330.json"
   },
   {
    "district": "Battle Ground",
@@ -142,9 +142,9 @@
   },
   {
    "district": "Catalyst Brem Chrtr",
-   "nces_leaid": null,
-   "page": "/wa/catalyst-brem-chrtr-unmatched/",
-   "url": "/api/v1/wa/unmatched/catalyst-brem-chrtr.json"
+   "nces_leaid": "5300347",
+   "page": "/wa/catalyst-brem-chrtr-5300347/",
+   "url": "/api/v1/wa/5300347.json"
   },
   {
    "district": "Centerville",
@@ -238,15 +238,15 @@
   },
   {
    "district": "Columbia (Ste)",
-   "nces_leaid": null,
-   "page": "/wa/columbia-ste-unmatched/",
-   "url": "/api/v1/wa/unmatched/columbia-ste.json"
+   "nces_leaid": "5301560",
+   "page": "/wa/columbia-ste-5301560/",
+   "url": "/api/v1/wa/5301560.json"
   },
   {
    "district": "Columbia (Wal)",
-   "nces_leaid": null,
-   "page": "/wa/columbia-wal-unmatched/",
-   "url": "/api/v1/wa/unmatched/columbia-wal.json"
+   "nces_leaid": "5301590",
+   "page": "/wa/columbia-wal-5301590/",
+   "url": "/api/v1/wa/5301590.json"
   },
   {
    "district": "Colville",
@@ -340,15 +340,15 @@
   },
   {
    "district": "East Valley (Spo)",
-   "nces_leaid": null,
-   "page": "/wa/east-valley-spo-unmatched/",
-   "url": "/api/v1/wa/unmatched/east-valley-spo.json"
+   "nces_leaid": "5302280",
+   "page": "/wa/east-valley-spo-5302280/",
+   "url": "/api/v1/wa/5302280.json"
   },
   {
    "district": "East Valley (Yak)",
-   "nces_leaid": null,
-   "page": "/wa/east-valley-yak-unmatched/",
-   "url": "/api/v1/wa/unmatched/east-valley-yak.json"
+   "nces_leaid": "5305370",
+   "page": "/wa/east-valley-yak-5305370/",
+   "url": "/api/v1/wa/5305370.json"
   },
   {
    "district": "Eastmont",
@@ -412,27 +412,27 @@
   },
   {
    "district": "ESD 101",
-   "nces_leaid": null,
-   "page": "/wa/esd-101-unmatched/",
-   "url": "/api/v1/wa/unmatched/esd-101.json"
+   "nces_leaid": "5300010",
+   "page": "/wa/esd-101-5300010/",
+   "url": "/api/v1/wa/5300010.json"
   },
   {
    "district": "ESD 112",
-   "nces_leaid": null,
-   "page": "/wa/esd-112-unmatched/",
-   "url": "/api/v1/wa/unmatched/esd-112.json"
+   "nces_leaid": "5300005",
+   "page": "/wa/esd-112-5300005/",
+   "url": "/api/v1/wa/5300005.json"
   },
   {
    "district": "ESD 113",
-   "nces_leaid": null,
-   "page": "/wa/esd-113-unmatched/",
-   "url": "/api/v1/wa/unmatched/esd-113.json"
+   "nces_leaid": "5300011",
+   "page": "/wa/esd-113-5300011/",
+   "url": "/api/v1/wa/5300011.json"
   },
   {
    "district": "ESD 123",
-   "nces_leaid": null,
-   "page": "/wa/esd-123-unmatched/",
-   "url": "/api/v1/wa/unmatched/esd-123.json"
+   "nces_leaid": "5300012",
+   "page": "/wa/esd-123-5300012/",
+   "url": "/api/v1/wa/5300012.json"
   },
   {
    "district": "Everett",
@@ -634,9 +634,9 @@
   },
   {
    "district": "Lacenter",
-   "nces_leaid": null,
-   "page": "/wa/lacenter-unmatched/",
-   "url": "/api/v1/wa/unmatched/lacenter.json"
+   "nces_leaid": "5304170",
+   "page": "/wa/lacenter-5304170/",
+   "url": "/api/v1/wa/5304170.json"
   },
   {
    "district": "Lacrosse",
@@ -826,9 +826,9 @@
   },
   {
    "district": "Mt Vernon",
-   "nces_leaid": null,
-   "page": "/wa/mt-vernon-unmatched/",
-   "url": "/api/v1/wa/unmatched/mt-vernon.json"
+   "nces_leaid": "5305400",
+   "page": "/wa/mt-vernon-5305400/",
+   "url": "/api/v1/wa/5305400.json"
   },
   {
    "district": "Muckleshoot Tribal",
@@ -856,9 +856,9 @@
   },
   {
    "district": "Naselle-Grays R.",
-   "nces_leaid": null,
-   "page": "/wa/naselle-grays-r-unmatched/",
-   "url": "/api/v1/wa/unmatched/naselle-grays-r.json"
+   "nces_leaid": "5305520",
+   "page": "/wa/naselle-grays-r-5305520/",
+   "url": "/api/v1/wa/5305520.json"
   },
   {
    "district": "Nespelem",
@@ -892,9 +892,9 @@
   },
   {
    "district": "North Central ESD",
-   "nces_leaid": null,
-   "page": "/wa/north-central-esd-unmatched/",
-   "url": "/api/v1/wa/unmatched/north-central-esd.json"
+   "nces_leaid": "5300004",
+   "page": "/wa/north-central-esd-5300004/",
+   "url": "/api/v1/wa/5300004.json"
   },
   {
    "district": "North Franklin",
@@ -934,9 +934,9 @@
   },
   {
    "district": "Northwest ESD",
-   "nces_leaid": null,
-   "page": "/wa/northwest-esd-unmatched/",
-   "url": "/api/v1/wa/unmatched/northwest-esd.json"
+   "nces_leaid": "5300008",
+   "page": "/wa/northwest-esd-5300008/",
+   "url": "/api/v1/wa/5300008.json"
   },
   {
    "district": "Oak Harbor",
@@ -988,9 +988,9 @@
   },
   {
    "district": "Olympic ESD",
-   "nces_leaid": null,
-   "page": "/wa/olympic-esd-unmatched/",
-   "url": "/api/v1/wa/unmatched/olympic-esd.json"
+   "nces_leaid": "5300007",
+   "page": "/wa/olympic-esd-5300007/",
+   "url": "/api/v1/wa/5300007.json"
   },
   {
    "district": "Omak",
@@ -1066,9 +1066,9 @@
   },
   {
    "district": "Pinnacle Prep Chrtr",
-   "nces_leaid": null,
-   "page": "/wa/pinnacle-prep-chrtr-unmatched/",
-   "url": "/api/v1/wa/unmatched/pinnacle-prep-chrtr.json"
+   "nces_leaid": "5300352",
+   "page": "/wa/pinnacle-prep-chrtr-5300352/",
+   "url": "/api/v1/wa/5300352.json"
   },
   {
    "district": "Pioneer",
@@ -1096,9 +1096,9 @@
   },
   {
    "district": "PRIDE Prep Charter",
-   "nces_leaid": null,
-   "page": "/wa/pride-prep-charter-unmatched/",
-   "url": "/api/v1/wa/unmatched/pride-prep-charter.json"
+   "nces_leaid": "5300339",
+   "page": "/wa/pride-prep-charter-5300339/",
+   "url": "/api/v1/wa/5300339.json"
   },
   {
    "district": "Prosser",
@@ -1108,9 +1108,9 @@
   },
   {
    "district": "Puget Sound ESD",
-   "nces_leaid": null,
-   "page": "/wa/puget-sound-esd-unmatched/",
-   "url": "/api/v1/wa/unmatched/puget-sound-esd.json"
+   "nces_leaid": "5300006",
+   "page": "/wa/puget-sound-esd-5300006/",
+   "url": "/api/v1/wa/5300006.json"
   },
   {
    "district": "Pullman",
@@ -1144,9 +1144,9 @@
   },
   {
    "district": "Rainier Prep Chartr",
-   "nces_leaid": null,
-   "page": "/wa/rainier-prep-chartr-unmatched/",
-   "url": "/api/v1/wa/unmatched/rainier-prep-chartr.json"
+   "nces_leaid": "5300335",
+   "page": "/wa/rainier-prep-chartr-5300335/",
+   "url": "/api/v1/wa/5300335.json"
   },
   {
    "district": "Raymond",
@@ -1156,9 +1156,9 @@
   },
   {
    "district": "Reardan",
-   "nces_leaid": null,
-   "page": "/wa/reardan-unmatched/",
-   "url": "/api/v1/wa/unmatched/reardan.json"
+   "nces_leaid": "5307210",
+   "page": "/wa/reardan-5307210/",
+   "url": "/api/v1/wa/5307210.json"
   },
   {
    "district": "Renton",
@@ -1210,9 +1210,9 @@
   },
   {
    "district": "Rooted School Chrtr",
-   "nces_leaid": null,
-   "page": "/wa/rooted-school-chrtr-unmatched/",
-   "url": "/api/v1/wa/unmatched/rooted-school-chrtr.json"
+   "nces_leaid": "5310171",
+   "page": "/wa/rooted-school-chrtr-5310171/",
+   "url": "/api/v1/wa/5310171.json"
   },
   {
    "district": "Rosalia",
@@ -1318,9 +1318,9 @@
   },
   {
    "district": "Spo Intl Acad Chrtr",
-   "nces_leaid": null,
-   "page": "/wa/spo-intl-acad-chrtr-unmatched/",
-   "url": "/api/v1/wa/unmatched/spo-intl-acad-chrtr.json"
+   "nces_leaid": "5300337",
+   "page": "/wa/spo-intl-acad-chrtr-5300337/",
+   "url": "/api/v1/wa/5300337.json"
   },
   {
    "district": "Spokane",
@@ -1366,9 +1366,9 @@
   },
   {
    "district": "Sumner",
-   "nces_leaid": null,
-   "page": "/wa/sumner-unmatched/",
-   "url": "/api/v1/wa/unmatched/sumner.json"
+   "nces_leaid": "5308610",
+   "page": "/wa/sumner-5308610/",
+   "url": "/api/v1/wa/5308610.json"
   },
   {
    "district": "Sunnyside",
@@ -1546,21 +1546,21 @@
   },
   {
    "district": "West Valley (Spo)",
-   "nces_leaid": null,
-   "page": "/wa/west-valley-spo-unmatched/",
-   "url": "/api/v1/wa/unmatched/west-valley-spo.json"
+   "nces_leaid": "5309690",
+   "page": "/wa/west-valley-spo-5309690/",
+   "url": "/api/v1/wa/5309690.json"
   },
   {
    "district": "West Valley (Yak)",
-   "nces_leaid": null,
-   "page": "/wa/west-valley-yak-unmatched/",
-   "url": "/api/v1/wa/unmatched/west-valley-yak.json"
+   "nces_leaid": "5309720",
+   "page": "/wa/west-valley-yak-5309720/",
+   "url": "/api/v1/wa/5309720.json"
   },
   {
    "district": "Whatcom Interg'l Ch",
-   "nces_leaid": null,
-   "page": "/wa/whatcom-interg-l-ch-unmatched/",
-   "url": "/api/v1/wa/unmatched/whatcom-interg-l-ch.json"
+   "nces_leaid": "5300351",
+   "page": "/wa/whatcom-interg-l-ch-5300351/",
+   "url": "/api/v1/wa/5300351.json"
   },
   {
    "district": "White Pass",
@@ -1576,9 +1576,9 @@
   },
   {
    "district": "White Salmon",
-   "nces_leaid": null,
-   "page": "/wa/white-salmon-unmatched/",
-   "url": "/api/v1/wa/unmatched/white-salmon.json"
+   "nces_leaid": "5309810",
+   "page": "/wa/white-salmon-5309810/",
+   "url": "/api/v1/wa/5309810.json"
   },
   {
    "district": "Willapa Valley",

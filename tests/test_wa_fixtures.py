@@ -284,15 +284,29 @@ class Fixtures(unittest.TestCase):
             os.makedirs(site)
             tar = subprocess.run(["git", "-C", ROOT, "archive", B and "a82910e2c0bbe55e13b349e886e64b451d4d0376"], capture_output=True, check=True).stdout
             subprocess.run(["tar", "-x", "-C", site], input=tar, check=True)
-            B.run(site, data_dir())
-            old_page = os.path.join(site, "wa", "bainbridge-unmatched", "index.html")
-            old_json = os.path.join(site, "api", "v1", "wa", "unmatched", "bainbridge.json")
-            self.assertTrue(os.path.isfile(old_page))
-            self.assertTrue(os.path.isfile(old_json))
             manual = os.path.join(d, "manual.csv")
             with open(os.path.join(ROOT, "tools", "wa_site", "leaid_manual.csv"), encoding="utf-8", newline="") as f:
                 rows = list(csv.DictReader(f))
                 fields = list(rows[0].keys())
+
+            def write_manual(path, entries):
+                with open(path, "w", encoding="utf-8", newline="") as f:
+                    w = csv.DictWriter(f, fieldnames=fields, lineterminator="\n")
+                    w.writeheader()
+                    w.writerows(entries)
+
+            initial = os.path.join(d, "pending.csv")
+            pending = [dict(r) for r in rows]
+            for r in pending:
+                if r["district"] == "Bainbridge":
+                    r.update(status="pending", nces_leaid="", ccd_lea_name="", state_district_id="",
+                             reviewer="", reviewed_at="", leaid_na_reason="pending_review")
+            write_manual(initial, pending)
+            B.run(site, data_dir(), manual_path=initial)
+            old_page = os.path.join(site, "wa", "bainbridge-unmatched", "index.html")
+            old_json = os.path.join(site, "api", "v1", "wa", "unmatched", "bainbridge.json")
+            self.assertTrue(os.path.isfile(old_page))
+            self.assertTrue(os.path.isfile(old_json))
             for r in rows:
                 if r["district"] == "Bainbridge":
                     r["status"] = "verified"
@@ -302,10 +316,7 @@ class Fixtures(unittest.TestCase):
                     r["reviewer"] = "fixture-reviewer"
                     r["reviewed_at"] = "2026-12-31"
                     r["leaid_na_reason"] = ""
-            with open(manual, "w", encoding="utf-8", newline="") as f:
-                w = csv.DictWriter(f, fieldnames=fields, lineterminator="\n")
-                w.writeheader()
-                w.writerows(rows)
+            write_manual(manual, rows)
             B.run(site, data_dir(), manual_path=manual)
             self.assertFalse(os.path.exists(old_page))
             self.assertFalse(os.path.exists(old_json))

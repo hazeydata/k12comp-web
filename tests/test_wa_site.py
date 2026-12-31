@@ -167,7 +167,8 @@ class Rows(unittest.TestCase):
                 self.assertEqual(r[f], v[f], (r["page_ref"], f))
         self.assertEqual(sum(1 for r in m.rows if r["wa_total_salary"] < r["wa_base_salary"]), 15)
         c = m.counts()
-        self.assertEqual((c["auto_districts"], c["auto_rows"], c["unmatched_districts"]), (241, 247, 30))
+        self.assertEqual((c["auto_districts"], c["auto_rows"], c["unmatched_districts"]), (241, 247, 2))
+        self.assertEqual(c["manual_reviewed_districts"], 28)
 
     def test_csv_and_json_match_rows(self):
         m = model()
