@@ -239,7 +239,7 @@ class Pages(unittest.TestCase):
     def test_hub_links_every_district_once_and_pages_link_back(self):
         m = model()
         hub = rd("wa/index.html")
-        links = re.findall(r'<th scope="row"><a href="(/wa/[^"]+)">([^<]+)</a></th>', hub)
+        links = re.findall(r'<th role="rowheader" scope="row"><a href="(/wa/[^"]+)">([^<]+)</a></th>', hub)
         self.assertEqual(len(links), 271)
         self.assertEqual(sorted(p for p, _ in links), sorted(d.path for d in m.order))
         self.assertEqual(sorted(html.unescape(n) for _, n in links), sorted(d.name for d in m.order))
