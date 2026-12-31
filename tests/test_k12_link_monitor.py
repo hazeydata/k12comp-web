@@ -481,7 +481,7 @@ class Workflow(unittest.TestCase):
 
     def test_the_monitor_is_one_new_workflow_file(self):
         names = sorted(os.listdir(os.path.dirname(WORKFLOW)))
-        self.assertEqual(names, ["ci.yml", "jekyll-build.yml", "k12-link-monitor.yml", "release-build.yml", "wa-site.yml"])  # K12-WA-SITE-001
+        self.assertEqual(names, ["ci.yml", "jekyll-build.yml", "k12-link-monitor.yml", "release-build.yml"])
 
 
 if __name__ == "__main__":

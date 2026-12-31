@@ -62,13 +62,15 @@ Every Washington HTML page, JSON file, CSV row, the Washington `/terms/` section
 
 ## Guards
 
-`tools/wa_release_guard.py` allows only the Washington paths named in the spec, plus optional `wa/wa.css`. It compares the tree with a fresh build, checks the base commit `a82910e2` outside the Washington additions, scans superintendent name variants, and requires the attribution line.
+`tools/wa_release_guard.py` allows only the Washington paths named in the spec, plus optional `wa/wa.css`. It compares the tree with a fresh build, checks the base commit `a82910e2` outside the Washington additions, scans superintendent name variants, and requires the attribution line. It allows external hosts already used by published files at the base commit, plus the official ospi.k12.wa.us source URL used for CC BY 4.0 attribution (https://ospi.k12.wa.us/sites/default/files/2026-02/washington_state_school_personnel_-_school_year_2025-2026.xlsx). Any other new external host fails.
 
-`tools/il_release_guard.py` now allows those same Washington paths and strips the Washington shared-file additions before comparing the four shared files with its Illinois base. NJ and IL byte checks otherwise stay in force.
+`tools/il_release_guard.py` now allows those same Washington paths and strips the Washington shared-file additions before comparing the four shared files with its Illinois base. It also removes the exact Washington steps from .github/workflows/release-build.yml before comparing that workflow with the Illinois base. Any other change to that workflow fails. Other workflows are not exempted. NJ and IL byte checks otherwise stay in force.
 
 ## CI and release artifact
 
-`.github/workflows/ci.yml` and `.github/workflows/release-build.yml` are unchanged, so the Illinois base-file check still sees those files as they were. `.github/workflows/wa-site.yml` downloads the two public pinned inputs into the runner temp directory, checks both sha256 values, runs the Washington `--check` and guard on the checked-out tree, and uploads that tree, which includes the committed Washington files. If `K12_WA_DATA_DIR` is unset, the Washington tests download the same public pinned files into the temp directory and hash-check them. They do not skip. The existing release build still uploads the history artifact, unchanged. Pages publishes the committed tree, which includes the Washington files. The new workflow does not deploy.
+The existing .github/workflows/ci.yml is unchanged. Its test suite runs the Washington tests, including the Washington release guard on the tree and the build --check. If K12_WA_DATA_DIR is unset, the Washington tests download the same public pinned inputs into the temp directory and check both sha256 values. They do not skip.
+
+The manual .github/workflows/release-build.yml still runs the existing release guard and builds the history artifact. It also downloads the two public pinned Washington inputs outside the repository, checks both sha256 values, and runs tools/wa_release_guard.py on the checked-out tree before changing that artifact. python3 -m tools.wa_site.release --site <artifact> then copies the committed Washington files into the artifact and inserts only the Washington sections and sitemap URLs into its four shared files. Existing NJ and IL content in the artifact is preserved; this artifact started as the NJ history build and does not contain Illinois. Neither workflow deploys. Pages publishes the committed tree, which includes Illinois and Washington.
 
 ## Not done here
 

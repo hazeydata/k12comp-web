@@ -79,5 +79,57 @@ class Guard(unittest.TestCase):
         self.assertTrue(any("differs from base" in h for h in self.guard()))
 
 
+    def test_only_exact_washington_steps_are_allowed_in_release_workflow(self):
+        from tools import il_release_guard as IL
+        p = IL.WA_RELEASE
+        with open(os.path.join(ROOT, p), "rb") as f:
+            now = f.read()
+        base = subprocess.run(["git", "-C", ROOT, "show", f"{BASE}:{p}"], capture_output=True, check=True).stdout
+        self.assertNotEqual(now, base)
+        self.assertEqual(IL.strip_wa_release(p, now), base)
+        self.assertTrue(WA.is_wa_change(p))
+        self.assertEqual(IL.strip_wa_release(".github/workflows/ci.yml", now), now)
+        with tempfile.TemporaryDirectory(prefix="k12wa-workflow-") as d:
+            dst = os.path.join(d, p)
+            os.makedirs(os.path.dirname(dst))
+            mutations = [
+                now + b"# unrelated change\n",
+                now.replace(b"retention-days: 7", b"retention-days: 8"),
+                now.replace(b"python3 tools/wa_release_guard.py", b"python3 tools/wa_release_guard.py --help || true #"),
+                now.replace(IL.WA_RELEASE_ADDITIONS[0][0].encode(), b"", 1),
+                now + IL.WA_RELEASE_ADDITIONS[1][0].encode(),
+            ]
+            for mutated in mutations:
+                self.assertNotEqual(mutated, now)
+                self.assertNotEqual(IL.strip_wa_release(p, mutated), base)
+                with open(dst, "wb") as f:
+                    f.write(mutated)
+                self.assertFalse(WA.is_wa_change(p, d))
+
+    def test_external_hosts_allow_only_existing_hosts_and_ospi_source(self):
+        from tools.wa_site import copy as C
+        blobs = G.base_blobs(ROOT)
+        rel = "wa/index.html"
+        self.assertIn(C.OSPI_URL, G.read(self.site, rel).decode("utf-8"))
+        self.assertEqual(G.host_hits(self.site, [rel], blobs), [])
+        p = os.path.join(self.site, rel)
+        with open(p, "rb") as f:
+            original = f.read()
+        try:
+            for url, host in (
+                ("https://example.org/data", "example.org"),
+                ("https://ospi.k12.wa.us.example.org/data", "ospi.k12.wa.us.example.org"),
+                ("https://ospi.k12.wa.us/other", "ospi.k12.wa.us"),
+                ("//example.org/data", "example.org"),
+            ):
+                with open(p, "wb") as f:
+                    f.write(original + f'<a href="{url}">x</a>'.encode())
+                hits = G.host_hits(self.site, [rel], blobs)
+                self.assertEqual(hits, [f"{rel}: external host {host} is not allowed"])
+        finally:
+            with open(p, "wb") as f:
+                f.write(original)
+
+
 if __name__ == "__main__":
     unittest.main()

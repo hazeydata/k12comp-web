@@ -297,6 +297,39 @@ def run(site, data_dir, repo=ROOT, log=print, manual_path=None):
             hits.append(f"{rel}: box path or file URL in published output")
         if re.search(r"(?i)ospi[^\"']*logo|logo[^\"']*ospi", text):
             hits.append(f"{rel}: OSPI logo reference")
+    hits += host_hits(site, wa_files, blobs)
+    return hits
+
+
+def external_hosts(text):
+    text = html.unescape(text).replace("\\/", "/")
+    found = set()
+    for m in re.finditer(r"""(?i)https?://([^\s/"'<>?#&\\]+)""", text):
+        found.add(m.group(1).lower())
+    for m in re.finditer(r"""(?i)(?:href|src|action)\s*=\s*["']//([^/"'<>?#]+)""", text):
+        found.add(m.group(1).lower())
+    return found
+
+
+def host_hits(site, wa_files, blobs):
+    pattern_files = [(p, read(site, p).decode("utf-8")) for p in wa_files]
+    pattern_files += [(p, t) for p, t in wa_sections(site).items() if t is not None]
+    sm = read(site, "sitemap.xml").decode("utf-8")
+    pattern_files.append(("sitemap.xml (Washington)", "\n".join(u for u, _ in B.sitemap_entries(sm) if B.is_wa_url(u))))
+    existing = set()
+    for p, raw in blobs.items():
+        if is_published(p):
+            try:
+                existing.update(external_hosts(raw.decode("utf-8")))
+            except UnicodeDecodeError:
+                continue
+    allowed = existing - {"ospi.k12.wa.us"}
+    hits = []
+    for p, text in pattern_files:
+        # K12-WA-SITE-001 amendment: OSPI is allowed only as the official CC BY 4.0 source link.
+        text = text.replace(C.OSPI_URL, "")
+        for h in sorted(external_hosts(text) - allowed):
+            hits.append(f"{p}: external host {h} is not allowed")
     return hits
 
 

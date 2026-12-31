@@ -94,7 +94,7 @@ Creative Commons licence URL.
 
 ## Release guard (AC 19)
 
-K12-WA-SITE-001: this guard also allows the exact Washington published paths and strips the Washington additions from `index.html`, `terms/index.html`, `llms.txt` and `sitemap.xml` before comparing those shared files with the Illinois base. Other Illinois checks are unchanged.
+K12-WA-SITE-001: this guard also allows the exact Washington published paths and strips the Washington additions from `index.html`, `terms/index.html`, `llms.txt` and `sitemap.xml` before comparing those shared files with the Illinois base. In a full checkout it also removes only the exact Washington steps from .github/workflows/release-build.yml and compares the rest with the Illinois base. Other Illinois checks are unchanged.
 
 ```
 python3 tools/il_release_guard.py --data-dir .il-inputs

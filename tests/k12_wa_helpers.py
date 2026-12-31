@@ -12,9 +12,9 @@ WA_PATH = re.compile(r"wa/index\.html|wa/wa\.css|wa/[a-z0-9-]+-(?:\d{7}|unmatche
 SHARED = B.SHARED
 BASE = "a82910e2c0bbe55e13b349e886e64b451d4d0376"
 OWN = {"tools/wa_site/__init__.py", "tools/wa_site/pin.json", "tools/wa_site/data.py", "tools/wa_site/copy.py",
-       "tools/wa_site/render.py", "tools/wa_site/build.py", "tools/wa_site/leaid_manual.csv", "tools/wa_release_guard.py",
+       "tools/wa_site/render.py", "tools/wa_site/build.py", "tools/wa_site/release.py", "tools/wa_site/leaid_manual.csv", "tools/wa_release_guard.py",
        "tests/test_wa_site.py", "tests/test_wa_release_guard.py", "tests/k12_wa_helpers.py",
-       "tests/test_wa_fixtures.py", ".github/workflows/wa-site.yml", "docs/wa-site.md"}
+       "tests/test_wa_fixtures.py", "docs/wa-site.md"}
 
 
 def is_wa_path(rel):
@@ -31,6 +31,9 @@ def undo(rel, text):
 
 
 def is_wa_change(rel, root=ROOT):
+    if rel == ".github/workflows/release-build.yml":
+        from tools import il_release_guard as G
+        return G.wa_release_change_only(rel, root)
     if is_wa_path(rel) or rel in OWN:
         return True
     if rel in SHARED:

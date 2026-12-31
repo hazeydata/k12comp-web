@@ -462,6 +462,7 @@ class AC11to14SiteWide(Fixture):
         self.assertEqual(G.check_nj(ROOT, blobs, base_pub), [])
         changed = sorted(p for p in blobs if os.path.isfile(os.path.join(ROOT, *p.split("/"))) and H.rb(p) != blobs[p])
         allowed = set(G.SHARED) | {"tools/nj_history_release_guard.py"}  # + this ticket's test allowances (tests/)
+        changed = [p for p in changed if not (p == G.WA_RELEASE and G.strip_wa_release(p, H.rb(p)) == blobs[p])]  # K12-WA-SITE-001: exact release workflow additions
         self.assertEqual([p for p in changed if p not in allowed and not p.startswith("tests/") and not WA.is_wa_path(p)], [])  # K12-WA-SITE-001
         for p in G.SHARED:
             self.assertIn(p, changed)
