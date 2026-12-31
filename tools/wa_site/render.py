@@ -142,7 +142,7 @@ def reason_text(d):
 
 
 def notices():
-    return f'<p class="disclaimer wa-coverage">{esc(C.COVERAGE_NOTICE)}</p>' + attribution_html()
+    return f'<p class="disclaimer wa-coverage">{esc(C.COVERAGE_NOTICE)}</p>'
 
 
 def dataset_ld(name, dist):
@@ -191,7 +191,7 @@ def district_page(chrome, d):
     main = (f'<nav aria-label="Breadcrumb" class="crumbs"><a href="{C.HUB_PATH}">{esc(C.CRUMB_ROOT)}</a> / '
             f'<span aria-current="page">{esc(d.name)}</span></nav><h1>{esc(d.name)}</h1>'
             f'<p class="meta mono">{esc(meta)}</p>' + notices()
-            + f'<section aria-labelledby="sup"><h2 id="sup">{esc(C.SUP_H2)}</h2>' + sup_table(d) + "</section>"
+            + f'<section aria-labelledby="sup"><h2 id="sup">{esc(C.SUP_H2)}</h2>' + sup_table(d) + attribution_html() + "</section>"
             + f'<section aria-labelledby="dl"><h2 id="dl">{esc(C.DL_H2)}</h2><p>{dl}</p></section>'
             + f'<p><a href="{C.HUB_PATH}">{esc(C.BACK)}</a></p>')
     ds = dataset_ld(f"{d.name}: {C.DATASET_NAME}",
@@ -216,7 +216,7 @@ def hub_page(chrome, model):
     main = (f"<h1>{esc(C.HUB_H1)}</h1><p class=\"sub\">{esc(C.HUB_SUB)}</p>" + notices()
             + f'<p class="note">{esc(C.HUB_COUNTS.format(n=c["districts"], rows=c["rows"], matched=matched, unmatched=c["unmatched_districts"]))}</p>'
             + f'<div class="table-wrap wa-scroll" tabindex="0" role="region" aria-label="Washington districts and agencies"><table class="wa-districts" role="table" aria-label="Washington districts and agencies">'
-            f'<thead role="rowgroup"><tr role="row">{head}</tr></thead><tbody role="rowgroup">{rows}</tbody></table></div>'
+            f'<thead role="rowgroup"><tr role="row">{head}</tr></thead><tbody role="rowgroup">{rows}</tbody></table></div>' + attribution_html()
             + f'<section aria-labelledby="dl"><h2 id="dl">{esc(C.DL_H2)}</h2><p>{dl}</p></section>')
     ds = dataset_ld(C.DATASET_NAME, [
         {"@type": "DataDownload", "contentUrl": "/api/v1/wa/index.json", "encodingFormat": "application/json"},
@@ -251,7 +251,7 @@ def api_index_page(chrome, model):
     head = "".join(f'<th scope="col">{esc(c)}</th>' for c in C.API_COLS)
     main = (f"<h1>{esc(C.API_H1)}</h1>" + notices()
             + f'<div class="table-wrap wa-scroll" tabindex="0" role="region" aria-label="{esc(C.API_H1)}"><table class="api-files">'
-            f"<thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>")
+            f"<thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>" + attribution_html())
     return chrome.page("/api/v1/wa/", C.API_TITLE, C.API_DESC, main)
 
 

@@ -59,7 +59,7 @@ Current status: 28 `verified` manual matches publish their LEAIDs with `match_ba
 - `/data/wa/wa-superintendent-2025-26.csv`, 277 rows.
 - Shared additions only in `index.html`, `terms/index.html`, `llms.txt` and `sitemap.xml`. The sitemap keeps the previous 1,581 URLs and adds `/wa/` plus 271 district pages (1,853). The llms.txt NJ "Partial FTE" line stays last.
 
-Every Washington HTML page, JSON file, CSV row, the Washington `/terms/` section and the Washington `llms.txt` block carry the OSPI CC BY 4.0 attribution line from the spec. Copy slots are marked `[Copy slot: writing desk]`.
+On the Washington hub, district pages and API index, the coverage notice stays above the data and the attribution appears directly below the data table. Every Washington HTML page, JSON file, CSV row, the Washington `/terms/` section and the Washington `llms.txt` block carry the OSPI CC BY 4.0 attribution line from the spec. Copy slots are marked `[Copy slot: writing desk]`.
 
 ## Guards
 

@@ -271,6 +271,16 @@ class Pages(unittest.TestCase):
                 self.assertEqual(flat(row).count(d.na_reason), 1)
                 self.assertIn(C.MATCH_NONE.format(reason=d.na_reason), flat(row))
 
+    def test_attribution_follows_data(self):
+        from tools.wa_site import render as R
+        m = model()
+        for rel in ["wa/index.html", "api/v1/wa/index.html"] + [d.rel for d in m.order]:
+            page = rd(rel)
+            main = page[page.index('<main id="main">'):page.index("</main>")]
+            self.assertEqual(main.count(R.attribution_html()), 1, rel)
+            self.assertLess(main.index('class="disclaimer wa-coverage"'), main.index("<table"), rel)
+            self.assertLess(main.index("</table>"), main.index(R.attribution_html()), rel)
+
     def test_attribution_everywhere(self):
         m = model()
         rels = ["wa/index.html", "api/v1/wa/index.html"] + [d.rel for d in m.order]
