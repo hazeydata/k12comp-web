@@ -1,6 +1,7 @@
 SITE = "https://k12comp.com"
 HUB_PATH = "/wa/"
 CC_URL = "https://creativecommons.org/licenses/by/4.0/"
+OSPI_HOME_URL = "https://ospi.k12.wa.us"
 OSPI_URL = "https://ospi.k12.wa.us/sites/default/files/2026-02/washington_state_school_personnel_-_school_year_2025-2026.xlsx"
 CCD_URL = "https://nces.ed.gov/ccd/data/zip/ccd_lea_029_2526_w_0a_050626.zip"
 ATTRIBUTION = (

@@ -326,8 +326,11 @@ def host_hits(site, wa_files, blobs):
     allowed = existing - {"ospi.k12.wa.us"}
     hits = []
     for p, text in pattern_files:
-        # K12-WA-SITE-001 amendment: OSPI is allowed only as the official CC BY 4.0 source link.
+        # K12-WA-SITE-001 amendment: OSPI is allowed only as the official CC BY 4.0 workbook or homepage link.
         text = text.replace(C.OSPI_URL, "")
+        text = re.sub(
+            r"(?<![^\s\"'<>()\[\],=])" + re.escape(C.OSPI_HOME_URL) + r"(?![^\s\"'<>()\[\],])",
+            "", text)
         for h in sorted(external_hosts(text) - allowed):
             hits.append(f"{p}: external host {h} is not allowed")
     return hits

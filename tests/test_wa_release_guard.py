@@ -116,10 +116,24 @@ class Guard(unittest.TestCase):
         with open(p, "rb") as f:
             original = f.read()
         try:
+            for fragment in (
+                '<a href="https://ospi.k12.wa.us">OSPI</a>',
+                "Source: OSPI (https://ospi.k12.wa.us).",
+                '{"source": "https://ospi.k12.wa.us"}',
+            ):
+                with open(p, "wb") as f:
+                    f.write(original + fragment.encode())
+                self.assertEqual(G.host_hits(self.site, [rel], blobs), [], fragment)
             for url, host in (
                 ("https://example.org/data", "example.org"),
                 ("https://ospi.k12.wa.us.example.org/data", "ospi.k12.wa.us.example.org"),
                 ("https://ospi.k12.wa.us/other", "ospi.k12.wa.us"),
+                ("https://ospi.k12.wa.us/", "ospi.k12.wa.us"),
+                ("http://ospi.k12.wa.us", "ospi.k12.wa.us"),
+                ("https://ospi.k12.wa.us?x=1", "ospi.k12.wa.us"),
+                ("https://ospi.k12.wa.us#x", "ospi.k12.wa.us"),
+                ("https://ospi.k12.wa.us:443", "ospi.k12.wa.us:443"),
+                ("https://ospi.k12.wa.us&#47;other", "ospi.k12.wa.us"),
                 ("//example.org/data", "example.org"),
             ):
                 with open(p, "wb") as f:
