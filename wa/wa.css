@@ -10,6 +10,8 @@
 .wa-scroll table.wa-sup td.num{white-space:nowrap}
 p.meta.mono .wa-nowrap{white-space:nowrap}
 .wa-scroll table.wa-districts th.num{font-family:inherit}
+.wa-scroll table.wa-sup thead th{font-family:inherit}
+.wa-scroll table.wa-sup thead th:first-child{text-align:left}
 @media (max-width:640px){.wa-scroll>table th,.wa-scroll>table td{padding:10px 8px}}
 @media (max-width:640px){.table-wrap.wa-scroll{overflow-x:auto;overflow-y:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:16px}}
 @media (max-width:640px){.wa-scroll:has(>table.wa-districts){max-height:none;overflow:visible;border:0;border-radius:0}.wa-scroll>table.wa-districts,.wa-scroll>table.wa-districts tbody,.wa-scroll>table.wa-districts tr,.wa-scroll>table.wa-districts th,.wa-scroll>table.wa-districts td{display:block;width:auto;box-sizing:border-box}.wa-scroll>table.wa-districts thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.wa-scroll>table.wa-districts tbody tr{border:1px solid var(--line);border-radius:16px;margin:0 0 12px;padding:12px 16px}.wa-scroll>table.wa-districts th,.wa-scroll>table.wa-districts td,.wa-scroll>table.wa-districts td.num{display:block;border:0;padding:0;text-align:left}.wa-scroll>table.wa-districts td{padding-top:6px}.wa-scroll>table.wa-districts th a{font-size:18px}.wa-scroll>table.wa-districts td::before{color:var(--muted);font-family:var(--mono);font-size:12px;text-transform:uppercase;display:block}.wa-scroll>table.wa-districts tbody td:nth-of-type(1)::before{content:"NCES LEAID"}.wa-scroll>table.wa-districts tbody td:nth-of-type(2)::before{content:"Superintendent rows"}.wa-scroll>table.wa-districts tbody td:nth-of-type(3)::before{content:"Match"}}

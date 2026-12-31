@@ -42,6 +42,8 @@ WA_CSS = """/* K12-WA-SITE-001: Washington-only stylesheet, written by tools/wa_
 .wa-scroll table.wa-sup td.num{white-space:nowrap}
 p.meta.mono .wa-nowrap{white-space:nowrap}
 .wa-scroll table.wa-districts th.num{font-family:inherit}
+.wa-scroll table.wa-sup thead th{font-family:inherit}
+.wa-scroll table.wa-sup thead th:first-child{text-align:left}
 @media (max-width:640px){.wa-scroll>table th,.wa-scroll>table td{padding:10px 8px}}
 @media (max-width:640px){.table-wrap.wa-scroll{overflow-x:auto;overflow-y:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:16px}}
 """ + css_mobile()
