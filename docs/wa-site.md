@@ -52,6 +52,7 @@ Staged status: 28 `pending` proposals and 2 `unresolved` (`not_in_current_ccd`: 
 ## Outputs
 
 - `/wa/` hub, one link per district or agency.
+- `/wa/wa.css`, the Washington-only stylesheet, linked after `/style.css` by the hub, every Washington district page and `/api/v1/wa/`. Its `.table-wrap.wa-scroll` wrappers scroll horizontally at every width, and `.wa-money` keeps money cells on one line. The shared `/style.css` is unchanged.
 - Matched district page `/wa/<slug>-<leaid>/` and JSON `/api/v1/wa/<leaid>.json`.
 - Unmatched district page `/wa/<slug>-unmatched/` and JSON `/api/v1/wa/unmatched/<slug>.json`.
 - `/api/v1/wa/index.json` and `/api/v1/wa/index.html`.
@@ -62,7 +63,7 @@ Every Washington HTML page, JSON file, CSV row, the Washington `/terms/` section
 
 ## Guards
 
-`tools/wa_release_guard.py` allows only the Washington paths named in the spec, plus optional `wa/wa.css`. It compares the tree with a fresh build, checks the base commit `a82910e2` outside the Washington additions, scans superintendent name variants, and requires the attribution line. It allows external hosts already used by published files at the base commit, plus the official ospi.k12.wa.us source URL used for CC BY 4.0 attribution (https://ospi.k12.wa.us/sites/default/files/2026-02/washington_state_school_personnel_-_school_year_2025-2026.xlsx). Any other new external host fails.
+`tools/wa_release_guard.py` allows only the Washington paths named in the spec, including `wa/wa.css`, which the build writes. It compares the tree with a fresh build, checks the base commit `a82910e2` outside the Washington additions, scans superintendent name variants, and requires the attribution line. It allows external hosts already used by published files at the base commit, plus the official ospi.k12.wa.us source URL used for CC BY 4.0 attribution (https://ospi.k12.wa.us/sites/default/files/2026-02/washington_state_school_personnel_-_school_year_2025-2026.xlsx). Any other new external host fails.
 
 `tools/il_release_guard.py` now allows those same Washington paths and strips the Washington shared-file additions before comparing the four shared files with its Illinois base. It also removes the exact Washington steps from .github/workflows/release-build.yml before comparing that workflow with the Illinois base. Any other change to that workflow fails. Other workflows are not exempted. NJ and IL byte checks otherwise stay in force.
 

@@ -12,6 +12,17 @@ esc = html.escape
 NJ_LICENCE_P = ("<p>CC BY 4.0. Attribution: NJDOE, NCES, district source documents. UFB source files are published by NJ.gov "
                 "under NJ.gov terms.</p>")
 CSV_URL = "/data/wa/wa-superintendent-2025-26.csv"
+STYLE_LINK = '<link rel="stylesheet" href="/style.css">'
+WA_CSS = """/* K12-WA-SITE-001: Washington-only stylesheet, written by tools/wa_site/build.py. */
+.table-wrap.wa-scroll{box-sizing:border-box;max-width:100%;overflow-x:auto;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.wa-scroll>table{width:max-content;min-width:100%}
+.wa-scroll>table th,.wa-scroll>table td{overflow-wrap:normal;word-break:normal;hyphens:manual}
+.wa-scroll table.wa-sup th{min-width:8em}
+.wa-scroll table.wa-sup td.wa-money{white-space:nowrap;overflow-wrap:normal;word-break:normal}
+.wa-scroll table.wa-sup td.num{white-space:nowrap}
+.wa-scroll table.wa-sup td.na{min-width:8em}
+@media (max-width:640px){.table-wrap.wa-scroll{overflow-x:auto;overflow-y:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:16px}}
+"""
 
 
 def attribution_html():
@@ -30,7 +41,9 @@ class Chrome:
         head, n = re.subn(r'<script type="application/ld\+json"[^>]*>.*?</script>', "", head, flags=re.S)
         if n != 1:
             raise D.BuildError("/nj/ head does not have exactly one JSON-LD block")
-        self.head = head
+        if head.count(STYLE_LINK) != 1:
+            raise D.BuildError("/nj/ head does not link /style.css exactly once")
+        self.head = head.replace(STYLE_LINK, STYLE_LINK + '<link rel="stylesheet" href="/wa/wa.css">', 1)
         self.body = nj[nj.index("</head>") + len("</head>"):nj.index('<main id="main">')]
         foot = nj[nj.index('<footer class="site-footer">'):]
         if foot.count(NJ_LICENCE_P) != 1:
@@ -121,11 +134,13 @@ def sup_table(d):
         cells = []
         for c in C.SHOWN:
             shown, cls = display(c, r[c])
+            if c in C.MONEY and r[c] is not None:
+                cls += " wa-money"
             attr = f' class="{cls}"' if cls else ""
             cells.append(f'<td{attr} data-col="{c}" data-row="{esc(ref)}" data-value="{esc(plain(r[c]))}">{shown}</td>')
         cells.append(f'<td data-col="page_ref" data-row="{esc(ref)}">{esc(ref)}</td>')
         body.append(f'<tr data-row="{esc(ref)}">' + "".join(cells) + "</tr>")
-    return (f'<div class="table-wrap" tabindex="0" role="region" aria-label="{esc(C.SUP_H2)}"><table class="wa-sup">'
+    return (f'<div class="table-wrap wa-scroll" tabindex="0" role="region" aria-label="{esc(C.SUP_H2)}"><table class="wa-sup">'
             f'<caption class="sr-only">{esc(C.SUP_H2)}</caption><thead><tr>{head}</tr></thead><tbody>{"".join(body)}</tbody>'
             "</table></div>")
 
@@ -162,7 +177,7 @@ def hub_page(chrome, model):
     dl = C.DL_LINE.format(json='<a href="/api/v1/wa/">/api/v1/wa/</a>', csv=f'<a href="{CSV_URL}">CSV</a>')
     main = (f"<h1>{esc(C.HUB_H1)}</h1><p class=\"sub\">{esc(C.HUB_SUB)}</p>" + notices()
             + f'<p class="note">{esc(C.HUB_COUNTS.format(n=c["districts"], rows=c["rows"], matched=matched, unmatched=c["unmatched_districts"]))}</p>'
-            + f'<div class="table-wrap" tabindex="0" role="region" aria-label="Washington districts and agencies"><table class="wa-districts">'
+            + f'<div class="table-wrap wa-scroll" tabindex="0" role="region" aria-label="Washington districts and agencies"><table class="wa-districts">'
             f"<thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>"
             + f'<section aria-labelledby="dl"><h2 id="dl">{esc(C.DL_H2)}</h2><p>{dl}</p></section>')
     ds = dataset_ld(C.DATASET_NAME, [
@@ -192,7 +207,7 @@ def api_index_page(chrome, model):
                    f'<td>{esc(d.name)}</td><td><a href="{d.path}">{esc(C.API_PAGE_LINK)}</a></td></tr>' for d in model.order)
     head = "".join(f'<th scope="col">{esc(c)}</th>' for c in C.API_COLS)
     main = (f"<h1>{esc(C.API_H1)}</h1>" + notices()
-            + f'<div class="table-wrap" tabindex="0" role="region" aria-label="{esc(C.API_H1)}"><table class="api-files">'
+            + f'<div class="table-wrap wa-scroll" tabindex="0" role="region" aria-label="{esc(C.API_H1)}"><table class="api-files">'
             f"<thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>")
     return chrome.page("/api/v1/wa/", C.API_TITLE, C.API_DESC, main)
 

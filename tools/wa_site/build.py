@@ -132,7 +132,7 @@ def strip_shared(rel, t):
 
 def outputs(site_root, model):
     chrome = R.Chrome(site_root)
-    out = {"wa/index.html": R.hub_page(chrome, model)}
+    out = {"wa/index.html": R.hub_page(chrome, model), "wa/wa.css": R.WA_CSS}
     for d in model.order:
         out[d.rel] = R.district_page(chrome, d)
         out[d.json_rel] = R.district_json(d, model.pin)

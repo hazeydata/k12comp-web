@@ -242,6 +242,21 @@ class Pages(unittest.TestCase):
             self.assertIn('<a href="/wa/">', rd(d.rel))
             self.assertIn(f"<h1>{html.escape(d.name)}</h1>", rd(d.rel))
 
+    def test_tables_scroll_inside_washington_wrappers(self):
+        m = model()
+        css = rd("wa/wa.css")
+        self.assertIn(".wa-scroll table.wa-sup td.wa-money{white-space:nowrap;", css)
+        self.assertIn(".table-wrap.wa-scroll{box-sizing:border-box;max-width:100%;overflow-x:auto;", css)
+        for rel in ["wa/index.html", "api/v1/wa/index.html"] + [d.rel for d in m.order]:
+            page = rd(rel)
+            self.assertIn('<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/wa/wa.css">', page, rel)
+            self.assertEqual(page.count('<div class="table-wrap'), 1, rel)
+            self.assertEqual(page.count('<div class="table-wrap wa-scroll" tabindex="0" role="region"'), 1, rel)
+        for d in m.order:
+            page = rd(d.rel)
+            money = [c for row in d.rows for c in C.MONEY if row[c] is not None]
+            self.assertEqual(page.count('<td class="num wa-money"'), len(money), d.rel)
+
     def test_attribution_everywhere(self):
         m = model()
         rels = ["wa/index.html", "api/v1/wa/index.html"] + [d.rel for d in m.order]
