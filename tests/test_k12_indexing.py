@@ -379,7 +379,7 @@ class Committed(unittest.TestCase):
     def test_tool_check_passes_on_the_committed_tree(self):
         rc, out = run_tool(ROOT, "--check")
         self.assertEqual(rc, 0, out)
-        self.assertIn("21 county hubs, 586 districts, 24 disambiguated titles, 1853 sitemap URLs; 0 files stale", out)  # K12-IL-SITE-001: 611 + /il/ + 969; K12-WA-SITE-001: + /wa/ + 271
+        self.assertIn("21 county hubs, 586 districts, 24 disambiguated titles, 1876 sitemap URLs; 0 files stale", out)  # K12-IL-SITE-001: 611 + /il/ + 969; K12-WA-SITE-001: + /wa/ + 271
         self.assertEqual(I.RELEASE_DATE, "2026-11-24")
 
     # AC 3-5
@@ -488,7 +488,7 @@ class Committed(unittest.TestCase):
     # AC 14-15
     def test_sitemap_and_robots(self):
         self.assertEqual(sitemap_problems(ROOT), [])
-        got = [(u, d) for u, d in sitemap_urls(ROOT) if not u.startswith((SITE + "/il/", SITE + "/wa/"))]  # K12-WA-SITE-001: /wa/ + 271  # K12-IL-SITE-001: /il/ + 969, pinned in test_il_site
+        got = [(u, d) for u, d in sitemap_urls(ROOT) if not u.startswith((SITE + "/il/", SITE + "/wa/", SITE + "/de/"))]  # K12-WA-SITE-001: /wa/ + 271  # K12-IL-SITE-001: /il/ + 969, pinned in test_il_site
         self.assertEqual(len(got), 611)
         old = dict(sitemap_urls(self.base))
         self.assertEqual(len(old), 590)
@@ -538,7 +538,7 @@ class Committed(unittest.TestCase):
         out = "".join(ln + "\n" for ln in out.splitlines() if ln != ".github/workflows/k12-link-monitor.yml"  # K12-LINK-MONITOR-001
                       and ln not in deadlink.WWP_FILES  # K12-UPKEEP-002: URL-only, pinned in test_k12_upkeep_002
                       and not IL.is_il_change(ln)
-                      and not (ln.startswith(("api/v1/wa/", "data/wa/")) and (WA.is_wa_path(ln) or DE.is_de_path(ln))) and not (ln == "llms.txt" and (WA.is_wa_change(ln) or DE.is_de_change(ln))) and not (ln == ".github/workflows/release-build.yml" and (WA.is_wa_change(ln) or DE.is_de_change(ln))))  # K12-WA-SITE-001  # K12-IL-SITE-001: api/v1/il/, data/il/ and the llms.txt IL block, pinned in test_il_site
+                      and not (ln.startswith(("api/v1/wa/", "data/wa/")) and WA.is_wa_path(ln)) and not (ln.startswith(("api/v1/de/", "data/de/")) and DE.is_de_path(ln)) and not (ln == "llms.txt" and (WA.is_wa_change(ln) or DE.is_de_change(ln))) and not (ln == ".github/workflows/release-build.yml" and (WA.is_wa_change(ln) or DE.is_de_change(ln))))  # K12-WA-SITE-001  # K12-IL-SITE-001: api/v1/il/, data/il/ and the llms.txt IL block, pinned in test_il_site
         self.assertEqual(out, "")
         # K12-DISTRICT-SUMMARIES-001: style.css gains exactly the one summary rule (pinned in tests/test_k12_district_summaries.py), nothing else
         css = subprocess.run(["git", "-C", ROOT, "diff", "-U0", BASE, "--", "style.css"], capture_output=True, check=True, text=True).stdout

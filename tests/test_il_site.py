@@ -134,7 +134,7 @@ class AC1Pinned(unittest.TestCase):
         self.assertEqual(rc, 0, out.getvalue())
         rep = json.loads(out.getvalue()[:out.getvalue().rindex("}") + 1])
         self.assertEqual((rep["districts"], rep["district_pages"], rep["api_files"], rep["sitemap_urls"], rep["stale"]),
-                         (969, 969, 969, 1853, 0))  # K12-WA-SITE-001: + /wa/ + 271
+                         (969, 969, 969, 1876, 0))  # K12-WA-SITE-001: + /wa/ + 271
         self.assertEqual(rep["inputs_sha256"], {D.SUP: SUP_SHA, D.TSS: TSS_SHA})
 
     def test_the_build_reads_only_the_two_pinned_files(self):
@@ -477,8 +477,8 @@ class AC11to14SiteWide(Fixture):
             return [(u.find("s:loc", ns).text, u.find("s:lastmod", ns).text) for u in ET.fromstring(xml).findall("s:url", ns)]
         old, new = urls(H.at_base("sitemap.xml")), urls(H.rb("sitemap.xml"))
         self.assertEqual(len(old), 611)
-        self.assertEqual(len(new), 1853)  # K12-WA-SITE-001: + /wa/ + 271
-        self.assertEqual([e for e in new if not e[0].startswith((H.SITE + "/il/", H.SITE + "/wa/"))], old)
+        self.assertEqual(len(new), 1876)  # K12-WA-SITE-001: + /wa/ + 271; K12-DE-SITE-001: + /de/ + 22
+        self.assertEqual([e for e in new if not e[0].startswith((H.SITE + "/il/", H.SITE + "/wa/", H.SITE + "/de/"))], old)  # K12-DE-SITE-001
         il = {u for u, _ in new if u.startswith(H.SITE + "/il/")}
         self.assertEqual(il, {H.SITE + "/il/"} | {H.SITE + "/" + rel[:-len("index.html")] for rel in self.pages.values()})
         self.assertTrue(all(d == D.load_pin()["build_date"] for u, d in new if u in il))
@@ -493,7 +493,7 @@ class AC11to14SiteWide(Fixture):
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
             rc = NJI.main([ROOT, "--check"])
         self.assertEqual(rc, 0, out.getvalue())
-        self.assertIn("21 county hubs, 586 districts, 24 disambiguated titles, 1853 sitemap URLs; 0 files stale", out.getvalue())  # K12-WA-SITE-001
+        self.assertIn("21 county hubs, 586 districts, 24 disambiguated titles, 1876 sitemap URLs; 0 files stale", out.getvalue())  # K12-WA-SITE-001
         out = io.StringIO()
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
             rc = NJF.main(["--check"])

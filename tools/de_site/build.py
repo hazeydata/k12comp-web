@@ -67,7 +67,9 @@ def llms_block(n, rows):
 
 def strip_llms(t):
     if WA_LLMS_END not in t:
-        raise D.BuildError("llms.txt: Washington section end marker not found")
+        if C.LLMS_HEAD + "\n" in t:
+            raise D.BuildError("llms.txt: Delaware block present without the Washington section end marker")
+        return t
     i = t.index(WA_LLMS_END) + len(WA_LLMS_END)
     rest = t[i:]
     if rest.startswith(C.LLMS_HEAD + "\n"):

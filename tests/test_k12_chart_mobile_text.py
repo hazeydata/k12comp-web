@@ -392,6 +392,7 @@ class Scope(unittest.TestCase):
                                                    capture_output=True, check=True, text=True).stdout.split())  # K12-CHART-LABEL-EDGE-001: not counting the header
         out = [p for p in out if not (p.startswith("data/il/") and IL.is_il_path(p))]  # K12-IL-SITE-001: the two IL CSVs (pinned in test_il_site)
         out = [p for p in out if p != "data/wa/wa-superintendent-2025-26.csv"]  # K12-WA-SITE-001: the Washington CSV (pinned in test_wa_site)
+        out = [p for p in out if not DE.is_de_path(p)]  # K12-DE-SITE-001: the Delaware CSV (pinned in test_de_site)
         self.assertEqual([p for p in out if not re.fullmatch(r"charts/d/\d{7}-mobile\.svg|charts/chart3-nj-salary-distribution-mobile\.svg", p)
                           and p not in {f"charts/d/{leaid}-desktop.svg" for leaid in FTE_LEAIDS}], [])  # K12-FTE-PRESENTATION-001: the part-time districts only
         self.assertEqual({p for p in out if p.endswith("-desktop.svg")}, {f"charts/d/{leaid}-desktop.svg" for leaid in FTE_LEAIDS})

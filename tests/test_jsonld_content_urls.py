@@ -120,7 +120,7 @@ class CommittedTree(NoNetwork):
     def test_cli_passes_on_the_committed_tree(self):
         rc, out = cli(ROOT)
         self.assertEqual(rc, 0)
-        self.assertIn("1243 application/json, 589 text/csv; 0 problems", out)  # K12-WA-SITE-001: + 272 JSON and 1 CSV claim on WA pages  # K12-IL-SITE-001: + 970 JSON and 2 CSV claims on IL pages
+        self.assertIn("1266 application/json, 590 text/csv; 0 problems", out)  # K12-DE-SITE-001: + 23 JSON and 1 CSV claim on DE pages  # K12-WA-SITE-001: + 272 JSON and 1 CSV claim on WA pages  # K12-IL-SITE-001: + 970 JSON and 2 CSV claims on IL pages
 
 
 class Fixture(NoNetwork):
