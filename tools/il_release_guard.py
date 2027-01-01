@@ -49,6 +49,9 @@ IL_ROOTS = ("il/", "api/v1/il/", "data/il/")
 WA_PATHS = re.compile(r"wa/index\.html|wa/[a-z0-9-]+-(?:\d{7}|unmatched)/index\.html|api/v1/wa/\d{7}\.json"
                       r"|api/v1/wa/unmatched/[a-z0-9-]+\.json|api/v1/wa/index\.json|api/v1/wa/index\.html"
                       r"|data/wa/wa-superintendent-2025-26\.csv|wa/wa\.css")
+DE_PATHS = re.compile(r"de/index\.html|de/de\.css|de/[a-z0-9-]+-(?:\d{7}|\d+-unmatched)/index\.html"
+                      r"|api/v1/de/\d{7}\.json|api/v1/de/unmatched/[a-z0-9-]+-\d+\.json|api/v1/de/index\.json"
+                      r"|api/v1/de/index\.html|data/de/de-superintendent-average-salary-2024-25\.csv")
 RAW_EXT = (".xlsx", ".xls", ".xlsm", ".xlsb")
 CC_BY = re.compile(r"creativecommons\.org/licenses/by|\bCC[\s -]*BY\b", re.I)
 NAME_COL_RE = re.compile(r"person_name|il_first_name|il_middle_name|il_last_name")
@@ -210,7 +213,7 @@ def check_paths(site, base_paths):
         if p.startswith(IL_ROOTS) or p.startswith("il"):
             if not IL_PATHS.fullmatch(p):
                 hits.append(f"{p}: path not on the IL allowlist")
-        elif WA_PATHS.fullmatch(p):
+        elif WA_PATHS.fullmatch(p) or DE_PATHS.fullmatch(p):
             continue
         elif p not in base_paths:
             hits.append(f"{p}: unexpected published path (not in the base commit and not an IL path)")
@@ -244,11 +247,32 @@ WA_RELEASE_ADDITIONS = (
 )
 
 
+
+DE_RELEASE_ADDITIONS = (
+    ('      - name: Fetch pinned Delaware inputs (public DDOE and NCES files; hash-checked; kept outside the repo)\n        run: |\n          set -euo pipefail\n          d="$RUNNER_TEMP/de-inputs"\n          mkdir -p "$d"\n          curl -fsSL -o "$d/meta.json" "https://data.delaware.gov/api/views/rv4m-vy79.json"\n          python3 -c "import json,sys; sys.path.insert(0,\'.\'); from tools.de_site import data as D; D.check_metadata(json.load(open(sys.argv[1])))" "$d/meta.json"\n          rm "$d/meta.json"\n          curl -fsSL -o "$d/de-superintendent-2025.json" "https://data.delaware.gov/resource/rv4m-vy79.json?%24select=schoolyear%2Cdistrictcode%2Cdistrict%2Cschoolcode%2Corganization%2Cstaff_type%2Cstaff_category%2Cjob_classification%2Csubgroup%2Cexperience%2Ceducators_fte%2Caverage_total_salary%2Caverage_state_salary%2Caverage_local_salary%2Caverage_federal_salary&%24where=schoolyear%3D%272025%27+AND+job_classification%3D%27Superintendent%27+AND+districtcode%21%3D0+AND+schoolcode%3D0+AND+subgroup%3D%27All+Educators%27+AND+experience%3D%27ALL%27&%24order=districtcode&%24limit=50000"\n          curl -fsSL -o "$d/ccd_lea_029_2526_w_0a_050626.zip" "https://nces.ed.gov/ccd/data/zip/ccd_lea_029_2526_w_0a_050626.zip"\n          echo "7ca6206152038578dc2ac78943fb7c189d5823332e1eb2595070c47de5f9c41b  $d/de-superintendent-2025.json" | sha256sum -c -\n          echo "376539484b400c0c6d72d100766dc7acacc8725f464556062e2920b3a9b6a64c  $d/ccd_lea_029_2526_w_0a_050626.zip" | sha256sum -c -\n          echo "K12_DE_DATA_DIR=$d" >> "$GITHUB_ENV"\n',
+     '      - name: Fetch pinned Washington inputs'),
+    ('      - name: Delaware release guard on the checked-out tree\n        run: python3 tools/de_release_guard.py --data-dir "$K12_DE_DATA_DIR"\n      - name: Add the committed Delaware files to the artifact\n        run: python3 -m tools.de_site.release --site "$RUNNER_TEMP/site"\n',
+     '      - uses: actions/upload-artifact@v4\n'),
+)
+
+def strip_de_release(text):
+    present = [text.count(block + anchor) for block, anchor in DE_RELEASE_ADDITIONS]
+    if not any(block in text for block, _ in DE_RELEASE_ADDITIONS):
+        return text
+    if present != [1] * len(DE_RELEASE_ADDITIONS):
+        return text
+    for block, anchor in DE_RELEASE_ADDITIONS:
+        text = text.replace(block + anchor, anchor, 1)
+        if block in text:
+            return text
+    return text
+
+
 def strip_wa_release(p, raw):
     """Remove the exact Washington steps from the release workflow; leave every other byte for comparison."""
     if p != WA_RELEASE:
         return raw
-    text = raw.decode("utf-8")
+    text = strip_de_release(raw.decode("utf-8"))
     present = [text.count(block + anchor) for block, anchor in WA_RELEASE_ADDITIONS]
     if not any(block in text for block, _ in WA_RELEASE_ADDITIONS):
         return raw
@@ -281,7 +305,8 @@ def check_nj(site, blobs, base_paths):
             continue
         now = read_bytes(site, p)
         if p in SHARED:
-            now = WB.strip_shared(p, now.decode("utf-8")).encode("utf-8")
+            from tools.de_site import build as DEB
+            now = WB.strip_shared(p, DEB.strip_shared(p, now.decode("utf-8"))).encode("utf-8")
             t = now.decode("utf-8")
             if p == "index.html":
                 t = B.strip_home(t)

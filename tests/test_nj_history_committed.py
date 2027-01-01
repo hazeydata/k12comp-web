@@ -27,6 +27,7 @@ import k12_indexing_helpers as X
 import k12_district_summaries_helpers as Y
 import k12_il_helpers as IL  # K12-IL-SITE-001: the IL files and the IL additions to /, /terms/, llms.txt and sitemap.xml
 import k12_wa_helpers as WA  # noqa: E402  (K12-WA-SITE-001: WA files and the WA additions to /, /terms/, llms.txt and sitemap.xml)
+import k12_de_helpers as DE  # noqa: E402  (K12-DE-SITE-001: DE files and the DE additions to /, /terms/, llms.txt and sitemap.xml)
 
 STATEWIDE = "data/nj/nj-district-staff-history.csv"
 # {committed file: (bytes in the fresh build, bytes in the committed file)}; each must occur exactly once in the build output.
@@ -78,7 +79,7 @@ def expected_indexing(rel, want):
     if rel == "nj/index.html":
         return I.rewrite_nj(text(want), indexing_model()).encode("utf-8")
     if rel == "sitemap.xml":
-        pages = {r: I.read(os.path.join(H.ROOT, *r.split("/"))) for r in I.html_files(H.ROOT) if not IL.is_il_path(r) and not WA.is_wa_path(r)}  # K12-IL-SITE-001 pages: tests/test_il_site.py; K12-WA-SITE-001 pages: tests/test_wa_site.py
+        pages = {r: I.read(os.path.join(H.ROOT, *r.split("/"))) for r in I.html_files(H.ROOT) if not IL.is_il_path(r) and not (WA.is_wa_path(r) or DE.is_de_path(r))}  # K12-IL-SITE-001 pages: tests/test_il_site.py; K12-WA-SITE-001 pages: tests/test_wa_site.py
         return I.render_sitemap(text(want), pages).encode("utf-8")
     m = re.fullmatch(r"nj/[a-z0-9-]+-(\d{7})/index\.html", rel)
     if m:
@@ -165,7 +166,7 @@ class CommittedBuild(unittest.TestCase):
         bad = []
         for r in rels:
             p = os.path.join(H.ROOT, *r.split("/"))
-            if not os.path.isfile(p) or IL.undo(r, WA.undo(r, H.rb(p))) != expected_final(r, H.rb(os.path.join(out, *r.split("/")))):  # K12-IL-SITE-001: llms.txt, sitemap.xml
+            if not os.path.isfile(p) or IL.undo(r, WA.undo(r, DE.undo_de(r, H.rb(p)))) != expected_final(r, H.rb(os.path.join(out, *r.split("/")))):  # K12-IL-SITE-001: llms.txt, sitemap.xml
                 bad.append(r)
         self.assertEqual(bad, [])
         self.assertTrue(set(SCOPED_EDITS) <= set(rels))
@@ -262,7 +263,7 @@ class CommittedBuild(unittest.TestCase):
         self.assertEqual(len(have), 21)
         for c in model.counties:
             self.assertEqual(H.rb(os.path.join(H.ROOT, *I.hub_rel(c).split("/"))), I.render_hub(model, c).encode("utf-8"), c)
-        self.assertEqual(IL.undo("index.html", WA.undo("index.html", H.rt(os.path.join(H.ROOT, "index.html")))), I.rewrite_home(X.at_base("index.html").decode("utf-8"), model))  # K12-IL-SITE-001
+        self.assertEqual(IL.undo("index.html", WA.undo("index.html", DE.undo_de("index.html", H.rt(os.path.join(H.ROOT, "index.html"))))), I.rewrite_home(X.at_base("index.html").decode("utf-8"), model))  # K12-IL-SITE-001
         self.assertEqual(sorted(os.listdir(os.path.join(H.ROOT, "nj", "county"))), sorted(I.county_slug(c) for c in model.counties))
 
     def test_no_stale_committed_history_csv(self):

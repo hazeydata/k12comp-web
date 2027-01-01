@@ -80,3 +80,7 @@ Washington went live Dec 31, 2026 at 10:51 PM ET via merge `e657f112cc6dc8cc8706
 ## Wording
 
 All visible Washington wording, including field labels, record headings and the reasons shown for missing LEAIDs (`NA_REASON_LABELS`), comes from `tools/wa_site/copy.py`. Rebuild after changing it.
+
+## Delaware additions (K12-DE-SITE-001)
+
+The Washington guard allows the exact Delaware paths listed in docs/de-site.md and removes the Delaware additions from the four shared files before comparing them with its base. Every other Washington check is unchanged.

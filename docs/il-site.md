@@ -128,3 +128,7 @@ allow exactly this ticket's additions (see the `K12-IL-SITE-001` comments in `te
 
 Narrative review (AC 16), quality-gate SHIP (AC 17), Fred's release approval (AC 18), the ISBE workbook spot-check (OQ-6), the PR and
 the cycle record. $0 spent (AC 20): the build and tests ran in this worktree, reading the shared k12comp cache clone with git only.
+
+## Delaware additions (K12-DE-SITE-001)
+
+The Illinois guard allows the exact Delaware paths listed in docs/de-site.md, removes the Delaware additions from the four shared files before comparing them with its base, and allows only the exact Delaware steps added to .github/workflows/release-build.yml. Every other Illinois check is unchanged.

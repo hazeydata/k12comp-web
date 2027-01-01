@@ -37,6 +37,19 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
+      - name: Fetch pinned Delaware inputs (public DDOE and NCES files; hash-checked; kept outside the repo)
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/de-inputs"
+          mkdir -p "$d"
+          curl -fsSL -o "$d/meta.json" "https://data.delaware.gov/api/views/rv4m-vy79.json"
+          python3 -c "import json,sys; sys.path.insert(0,'.'); from tools.de_site import data as D; D.check_metadata(json.load(open(sys.argv[1])))" "$d/meta.json"
+          rm "$d/meta.json"
+          curl -fsSL -o "$d/de-superintendent-2025.json" "https://data.delaware.gov/resource/rv4m-vy79.json?%24select=schoolyear%2Cdistrictcode%2Cdistrict%2Cschoolcode%2Corganization%2Cstaff_type%2Cstaff_category%2Cjob_classification%2Csubgroup%2Cexperience%2Ceducators_fte%2Caverage_total_salary%2Caverage_state_salary%2Caverage_local_salary%2Caverage_federal_salary&%24where=schoolyear%3D%272025%27+AND+job_classification%3D%27Superintendent%27+AND+districtcode%21%3D0+AND+schoolcode%3D0+AND+subgroup%3D%27All+Educators%27+AND+experience%3D%27ALL%27&%24order=districtcode&%24limit=50000"
+          curl -fsSL -o "$d/ccd_lea_029_2526_w_0a_050626.zip" "https://nces.ed.gov/ccd/data/zip/ccd_lea_029_2526_w_0a_050626.zip"
+          echo "7ca6206152038578dc2ac78943fb7c189d5823332e1eb2595070c47de5f9c41b  $d/de-superintendent-2025.json" | sha256sum -c -
+          echo "376539484b400c0c6d72d100766dc7acacc8725f464556062e2920b3a9b6a64c  $d/ccd_lea_029_2526_w_0a_050626.zip" | sha256sum -c -
+          echo "K12_DE_DATA_DIR=$d" >> "$GITHUB_ENV"
       - name: Fetch pinned Washington inputs (public OSPI and NCES files; hash-checked; kept outside the repo)
         run: |
           set -euo pipefail
@@ -55,6 +68,10 @@ jobs:
         run: python3 tools/wa_release_guard.py --data-dir "$K12_WA_DATA_DIR"
       - name: Add the committed Washington files to the artifact
         run: python3 -m tools.wa_site.release --site "$RUNNER_TEMP/site"
+      - name: Delaware release guard on the checked-out tree
+        run: python3 tools/de_release_guard.py --data-dir "$K12_DE_DATA_DIR"
+      - name: Add the committed Delaware files to the artifact
+        run: python3 -m tools.de_site.release --site "$RUNNER_TEMP/site"
       - uses: actions/upload-artifact@v4
         with:
           name: k12comp-site-release-${{ inputs.head_sha }}
