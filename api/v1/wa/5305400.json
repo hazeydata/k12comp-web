@@ -1,0 +1,37 @@
+{
+ "coverage_notice": "This data covers pay and benefits only and does not include contract terms. OSPI omits a very limited number of protected personnel records. 2 districts or agencies have no federal district ID (LEAID) because they aren't in the current federal directory; their pay and benefits are still listed. Source: OSPI S-275, CC BY 4.0 (https://ospi.k12.wa.us).",
+ "district": "Mt Vernon",
+ "leaid_na_reason": null,
+ "license": "https://creativecommons.org/licenses/by/4.0/",
+ "match_basis": "manual_reviewed",
+ "nces_leaid": "5305400",
+ "page": "/wa/mt-vernon-5305400/",
+ "rows": [
+  {
+   "district": "Mt Vernon",
+   "leaid_na_reason": null,
+   "match_basis": "manual_reviewed",
+   "nces_leaid": "5305400",
+   "page_ref": "Districts H-P!30598",
+   "retrieved_at": "2026-12-31T15:47:00Z",
+   "school_year": "2025-26",
+   "sha256": "sha256:a56cb432b11c66b51106f37c5c77653d1dddd0e88c305473e55547a568b4ad65",
+   "source_agency": "Washington Office of Superintendent of Public Instruction (OSPI)",
+   "source_url": "https://ospi.k12.wa.us/sites/default/files/2026-02/washington_state_school_personnel_-_school_year_2025-2026.xlsx",
+   "state_district_id": "WA-29320",
+   "title": "Superintendent",
+   "wa_base_salary": 262514,
+   "wa_cert_base_salary": 262514,
+   "wa_cert_fte": 1,
+   "wa_clas_base_salary": 0,
+   "wa_clas_fte": 0,
+   "wa_insurance_benefits": 15684,
+   "wa_mandatory_benefits": 37283,
+   "wa_total_salary": 307812
+  }
+ ],
+ "source_url": "https://ospi.k12.wa.us/sites/default/files/2026-02/washington_state_school_personnel_-_school_year_2025-2026.xlsx",
+ "state": "WA",
+ "state_district_id": "WA-29320",
+ "wa_attribution": "This resource was adapted from original materials provided by the Office of Superintendent of Public Instruction available under a Creative Commons Attribution License (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Original materials may be accessed for free on the OSPI website. K12Comp Washington 2025-26 superintendent pay and benefits: filtered from OSPI S-275 2025-26 (https://ospi.k12.wa.us/sites/default/files/2026-02/washington_state_school_personnel_-_school_year_2025-2026.xlsx) to Superintendent rows; personal, demographic and unused columns removed; NCES CCD 2025-26 LEAIDs added."
+}

@@ -11,6 +11,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import k12_deadlink_helpers as deadlink  # noqa: E402
+import k12_wa_helpers as WA  # noqa: E402
 import nj_indexing as I  # noqa: E402
 from nj_history import data as D  # noqa: E402
 
@@ -104,10 +105,10 @@ class SitemapExcludesApi(unittest.TestCase):
         root = ET.parse(os.path.join(ROOT, "sitemap.xml")).getroot()
         ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
         locs = [u.find("s:loc", ns).text for u in root.findall("s:url", ns)]
-        self.assertEqual(len([u for u in locs if not u.startswith("https://k12comp.com/il/")]), 611)  # K12-IL-SITE-001 adds /il/ + 969 (tests/test_il_site.py)
+        self.assertEqual(len([u for u in locs if not u.startswith(("https://k12comp.com/il/", "https://k12comp.com/wa/"))]), 611)  # K12-IL-SITE-001 adds /il/ + 969 (tests/test_il_site.py)
         self.assertEqual([u for u in locs if "/api/" in u or u.endswith(".json")], [])
-        pages = {rel: I.read(os.path.join(ROOT, rel)) for rel in I.html_files(ROOT)}
-        self.assertEqual(locs, [I.url_of(r) for r in I.sitemap_rels(pages)])
+        pages = {rel: I.read(os.path.join(ROOT, rel)) for rel in I.html_files(ROOT) if not WA.is_wa_path(rel)}
+        self.assertEqual([u for u in locs if not u.startswith("https://k12comp.com/wa/")], [I.url_of(r) for r in I.sitemap_rels(pages)])
 
 
 if __name__ == "__main__":

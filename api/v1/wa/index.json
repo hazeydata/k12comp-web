@@ -1,0 +1,1636 @@
+{
+ "count": 271,
+ "coverage_notice": "This data covers pay and benefits only and does not include contract terms. OSPI omits a very limited number of protected personnel records. 2 districts or agencies have no federal district ID (LEAID) because they aren't in the current federal directory; their pay and benefits are still listed. Source: OSPI S-275, CC BY 4.0 (https://ospi.k12.wa.us).",
+ "files": [
+  {
+   "district": "Adna",
+   "nces_leaid": "5300060",
+   "page": "/wa/adna-5300060/",
+   "url": "/api/v1/wa/5300060.json"
+  },
+  {
+   "district": "Almira",
+   "nces_leaid": "5300090",
+   "page": "/wa/almira-5300090/",
+   "url": "/api/v1/wa/5300090.json"
+  },
+  {
+   "district": "Anacortes",
+   "nces_leaid": "5300150",
+   "page": "/wa/anacortes-5300150/",
+   "url": "/api/v1/wa/5300150.json"
+  },
+  {
+   "district": "Arlington",
+   "nces_leaid": "5300240",
+   "page": "/wa/arlington-5300240/",
+   "url": "/api/v1/wa/5300240.json"
+  },
+  {
+   "district": "Asotin-Anatone",
+   "nces_leaid": "5300280",
+   "page": "/wa/asotin-anatone-5300280/",
+   "url": "/api/v1/wa/5300280.json"
+  },
+  {
+   "district": "Auburn",
+   "nces_leaid": "5300300",
+   "page": "/wa/auburn-5300300/",
+   "url": "/api/v1/wa/5300300.json"
+  },
+  {
+   "district": "Bainbridge",
+   "nces_leaid": "5300330",
+   "page": "/wa/bainbridge-5300330/",
+   "url": "/api/v1/wa/5300330.json"
+  },
+  {
+   "district": "Battle Ground",
+   "nces_leaid": "5300380",
+   "page": "/wa/battle-ground-5300380/",
+   "url": "/api/v1/wa/5300380.json"
+  },
+  {
+   "district": "Bellevue",
+   "nces_leaid": "5300390",
+   "page": "/wa/bellevue-5300390/",
+   "url": "/api/v1/wa/5300390.json"
+  },
+  {
+   "district": "Bellingham",
+   "nces_leaid": "5300420",
+   "page": "/wa/bellingham-5300420/",
+   "url": "/api/v1/wa/5300420.json"
+  },
+  {
+   "district": "Benge",
+   "nces_leaid": "5300450",
+   "page": "/wa/benge-5300450/",
+   "url": "/api/v1/wa/5300450.json"
+  },
+  {
+   "district": "Bethel",
+   "nces_leaid": "5300480",
+   "page": "/wa/bethel-5300480/",
+   "url": "/api/v1/wa/5300480.json"
+  },
+  {
+   "district": "Blaine",
+   "nces_leaid": "5300570",
+   "page": "/wa/blaine-5300570/",
+   "url": "/api/v1/wa/5300570.json"
+  },
+  {
+   "district": "Bremerton",
+   "nces_leaid": "5300660",
+   "page": "/wa/bremerton-5300660/",
+   "url": "/api/v1/wa/5300660.json"
+  },
+  {
+   "district": "Brewster",
+   "nces_leaid": "5300690",
+   "page": "/wa/brewster-5300690/",
+   "url": "/api/v1/wa/5300690.json"
+  },
+  {
+   "district": "Bridgeport",
+   "nces_leaid": "5300720",
+   "page": "/wa/bridgeport-5300720/",
+   "url": "/api/v1/wa/5300720.json"
+  },
+  {
+   "district": "Burlington-Edison",
+   "nces_leaid": "5300780",
+   "page": "/wa/burlington-edison-5300780/",
+   "url": "/api/v1/wa/5300780.json"
+  },
+  {
+   "district": "Camas",
+   "nces_leaid": "5300810",
+   "page": "/wa/camas-5300810/",
+   "url": "/api/v1/wa/5300810.json"
+  },
+  {
+   "district": "Cape Flattery",
+   "nces_leaid": "5300840",
+   "page": "/wa/cape-flattery-5300840/",
+   "url": "/api/v1/wa/5300840.json"
+  },
+  {
+   "district": "Carbonado",
+   "nces_leaid": "5300870",
+   "page": "/wa/carbonado-5300870/",
+   "url": "/api/v1/wa/5300870.json"
+  },
+  {
+   "district": "Cascade",
+   "nces_leaid": "5300950",
+   "page": "/wa/cascade-5300950/",
+   "url": "/api/v1/wa/5300950.json"
+  },
+  {
+   "district": "Cashmere",
+   "nces_leaid": "5300960",
+   "page": "/wa/cashmere-5300960/",
+   "url": "/api/v1/wa/5300960.json"
+  },
+  {
+   "district": "Castle Rock",
+   "nces_leaid": "5300990",
+   "page": "/wa/castle-rock-5300990/",
+   "url": "/api/v1/wa/5300990.json"
+  },
+  {
+   "district": "Catalyst Brem Chrtr",
+   "nces_leaid": "5300347",
+   "page": "/wa/catalyst-brem-chrtr-5300347/",
+   "url": "/api/v1/wa/5300347.json"
+  },
+  {
+   "district": "Centerville",
+   "nces_leaid": "5301050",
+   "page": "/wa/centerville-5301050/",
+   "url": "/api/v1/wa/5301050.json"
+  },
+  {
+   "district": "Central Kitsap",
+   "nces_leaid": "5301080",
+   "page": "/wa/central-kitsap-5301080/",
+   "url": "/api/v1/wa/5301080.json"
+  },
+  {
+   "district": "Central Valley",
+   "nces_leaid": "5301110",
+   "page": "/wa/central-valley-5301110/",
+   "url": "/api/v1/wa/5301110.json"
+  },
+  {
+   "district": "Centralia",
+   "nces_leaid": "5301140",
+   "page": "/wa/centralia-5301140/",
+   "url": "/api/v1/wa/5301140.json"
+  },
+  {
+   "district": "Chehalis",
+   "nces_leaid": "5301170",
+   "page": "/wa/chehalis-5301170/",
+   "url": "/api/v1/wa/5301170.json"
+  },
+  {
+   "district": "Cheney",
+   "nces_leaid": "5301230",
+   "page": "/wa/cheney-5301230/",
+   "url": "/api/v1/wa/5301230.json"
+  },
+  {
+   "district": "Chewelah",
+   "nces_leaid": "5301260",
+   "page": "/wa/chewelah-5301260/",
+   "url": "/api/v1/wa/5301260.json"
+  },
+  {
+   "district": "Chief Leschi Tribal",
+   "nces_leaid": null,
+   "page": "/wa/chief-leschi-tribal-unmatched/",
+   "url": "/api/v1/wa/unmatched/chief-leschi-tribal.json"
+  },
+  {
+   "district": "Chimacum",
+   "nces_leaid": "5301290",
+   "page": "/wa/chimacum-5301290/",
+   "url": "/api/v1/wa/5301290.json"
+  },
+  {
+   "district": "Clarkston",
+   "nces_leaid": "5301320",
+   "page": "/wa/clarkston-5301320/",
+   "url": "/api/v1/wa/5301320.json"
+  },
+  {
+   "district": "Cle Elum-Roslyn",
+   "nces_leaid": "5301350",
+   "page": "/wa/cle-elum-roslyn-5301350/",
+   "url": "/api/v1/wa/5301350.json"
+  },
+  {
+   "district": "Clover Park",
+   "nces_leaid": "5301410",
+   "page": "/wa/clover-park-5301410/",
+   "url": "/api/v1/wa/5301410.json"
+  },
+  {
+   "district": "Colfax",
+   "nces_leaid": "5301440",
+   "page": "/wa/colfax-5301440/",
+   "url": "/api/v1/wa/5301440.json"
+  },
+  {
+   "district": "College Place",
+   "nces_leaid": "5301470",
+   "page": "/wa/college-place-5301470/",
+   "url": "/api/v1/wa/5301470.json"
+  },
+  {
+   "district": "Colton",
+   "nces_leaid": "5301500",
+   "page": "/wa/colton-5301500/",
+   "url": "/api/v1/wa/5301500.json"
+  },
+  {
+   "district": "Columbia (Ste)",
+   "nces_leaid": "5301560",
+   "page": "/wa/columbia-ste-5301560/",
+   "url": "/api/v1/wa/5301560.json"
+  },
+  {
+   "district": "Columbia (Wal)",
+   "nces_leaid": "5301590",
+   "page": "/wa/columbia-wal-5301590/",
+   "url": "/api/v1/wa/5301590.json"
+  },
+  {
+   "district": "Colville",
+   "nces_leaid": "5301630",
+   "page": "/wa/colville-5301630/",
+   "url": "/api/v1/wa/5301630.json"
+  },
+  {
+   "district": "Concrete",
+   "nces_leaid": "5301660",
+   "page": "/wa/concrete-5301660/",
+   "url": "/api/v1/wa/5301660.json"
+  },
+  {
+   "district": "Conway",
+   "nces_leaid": "5301680",
+   "page": "/wa/conway-5301680/",
+   "url": "/api/v1/wa/5301680.json"
+  },
+  {
+   "district": "Coulee-Hartline",
+   "nces_leaid": "5303440",
+   "page": "/wa/coulee-hartline-5303440/",
+   "url": "/api/v1/wa/5303440.json"
+  },
+  {
+   "district": "Coupeville",
+   "nces_leaid": "5301800",
+   "page": "/wa/coupeville-5301800/",
+   "url": "/api/v1/wa/5301800.json"
+  },
+  {
+   "district": "Crescent",
+   "nces_leaid": "5301830",
+   "page": "/wa/crescent-5301830/",
+   "url": "/api/v1/wa/5301830.json"
+  },
+  {
+   "district": "Creston",
+   "nces_leaid": "5301860",
+   "page": "/wa/creston-5301860/",
+   "url": "/api/v1/wa/5301860.json"
+  },
+  {
+   "district": "Curlew",
+   "nces_leaid": "5301890",
+   "page": "/wa/curlew-5301890/",
+   "url": "/api/v1/wa/5301890.json"
+  },
+  {
+   "district": "Cusick",
+   "nces_leaid": "5301920",
+   "page": "/wa/cusick-5301920/",
+   "url": "/api/v1/wa/5301920.json"
+  },
+  {
+   "district": "Damman",
+   "nces_leaid": "5301950",
+   "page": "/wa/damman-5301950/",
+   "url": "/api/v1/wa/5301950.json"
+  },
+  {
+   "district": "Davenport",
+   "nces_leaid": "5302010",
+   "page": "/wa/davenport-5302010/",
+   "url": "/api/v1/wa/5302010.json"
+  },
+  {
+   "district": "Dayton",
+   "nces_leaid": "5302040",
+   "page": "/wa/dayton-5302040/",
+   "url": "/api/v1/wa/5302040.json"
+  },
+  {
+   "district": "Deer Park",
+   "nces_leaid": "5302070",
+   "page": "/wa/deer-park-5302070/",
+   "url": "/api/v1/wa/5302070.json"
+  },
+  {
+   "district": "Dieringer",
+   "nces_leaid": "5302130",
+   "page": "/wa/dieringer-5302130/",
+   "url": "/api/v1/wa/5302130.json"
+  },
+  {
+   "district": "Dixie",
+   "nces_leaid": "5302160",
+   "page": "/wa/dixie-5302160/",
+   "url": "/api/v1/wa/5302160.json"
+  },
+  {
+   "district": "East Valley (Spo)",
+   "nces_leaid": "5302280",
+   "page": "/wa/east-valley-spo-5302280/",
+   "url": "/api/v1/wa/5302280.json"
+  },
+  {
+   "district": "East Valley (Yak)",
+   "nces_leaid": "5305370",
+   "page": "/wa/east-valley-yak-5305370/",
+   "url": "/api/v1/wa/5305370.json"
+  },
+  {
+   "district": "Eastmont",
+   "nces_leaid": "5302310",
+   "page": "/wa/eastmont-5302310/",
+   "url": "/api/v1/wa/5302310.json"
+  },
+  {
+   "district": "Easton",
+   "nces_leaid": "5302340",
+   "page": "/wa/easton-5302340/",
+   "url": "/api/v1/wa/5302340.json"
+  },
+  {
+   "district": "Eatonville",
+   "nces_leaid": "5302370",
+   "page": "/wa/eatonville-5302370/",
+   "url": "/api/v1/wa/5302370.json"
+  },
+  {
+   "district": "Edmonds",
+   "nces_leaid": "5302400",
+   "page": "/wa/edmonds-5302400/",
+   "url": "/api/v1/wa/5302400.json"
+  },
+  {
+   "district": "Ellensburg",
+   "nces_leaid": "5302460",
+   "page": "/wa/ellensburg-5302460/",
+   "url": "/api/v1/wa/5302460.json"
+  },
+  {
+   "district": "Elma",
+   "nces_leaid": "5302490",
+   "page": "/wa/elma-5302490/",
+   "url": "/api/v1/wa/5302490.json"
+  },
+  {
+   "district": "Endicott",
+   "nces_leaid": "5302520",
+   "page": "/wa/endicott-5302520/",
+   "url": "/api/v1/wa/5302520.json"
+  },
+  {
+   "district": "Entiat",
+   "nces_leaid": "5302550",
+   "page": "/wa/entiat-5302550/",
+   "url": "/api/v1/wa/5302550.json"
+  },
+  {
+   "district": "Enumclaw",
+   "nces_leaid": "5300001",
+   "page": "/wa/enumclaw-5300001/",
+   "url": "/api/v1/wa/5300001.json"
+  },
+  {
+   "district": "Ephrata",
+   "nces_leaid": "5302610",
+   "page": "/wa/ephrata-5302610/",
+   "url": "/api/v1/wa/5302610.json"
+  },
+  {
+   "district": "ESD 101",
+   "nces_leaid": "5300010",
+   "page": "/wa/esd-101-5300010/",
+   "url": "/api/v1/wa/5300010.json"
+  },
+  {
+   "district": "ESD 112",
+   "nces_leaid": "5300005",
+   "page": "/wa/esd-112-5300005/",
+   "url": "/api/v1/wa/5300005.json"
+  },
+  {
+   "district": "ESD 113",
+   "nces_leaid": "5300011",
+   "page": "/wa/esd-113-5300011/",
+   "url": "/api/v1/wa/5300011.json"
+  },
+  {
+   "district": "ESD 123",
+   "nces_leaid": "5300012",
+   "page": "/wa/esd-123-5300012/",
+   "url": "/api/v1/wa/5300012.json"
+  },
+  {
+   "district": "Everett",
+   "nces_leaid": "5302670",
+   "page": "/wa/everett-5302670/",
+   "url": "/api/v1/wa/5302670.json"
+  },
+  {
+   "district": "Evergreen (Clark)",
+   "nces_leaid": "5302700",
+   "page": "/wa/evergreen-clark-5302700/",
+   "url": "/api/v1/wa/5302700.json"
+  },
+  {
+   "district": "Federal Way",
+   "nces_leaid": "5302820",
+   "page": "/wa/federal-way-5302820/",
+   "url": "/api/v1/wa/5302820.json"
+  },
+  {
+   "district": "Ferndale",
+   "nces_leaid": "5302850",
+   "page": "/wa/ferndale-5302850/",
+   "url": "/api/v1/wa/5302850.json"
+  },
+  {
+   "district": "Fife",
+   "nces_leaid": "5302880",
+   "page": "/wa/fife-5302880/",
+   "url": "/api/v1/wa/5302880.json"
+  },
+  {
+   "district": "Finley",
+   "nces_leaid": "5302910",
+   "page": "/wa/finley-5302910/",
+   "url": "/api/v1/wa/5302910.json"
+  },
+  {
+   "district": "Franklin Pierce",
+   "nces_leaid": "5302940",
+   "page": "/wa/franklin-pierce-5302940/",
+   "url": "/api/v1/wa/5302940.json"
+  },
+  {
+   "district": "Freeman",
+   "nces_leaid": "5302970",
+   "page": "/wa/freeman-5302970/",
+   "url": "/api/v1/wa/5302970.json"
+  },
+  {
+   "district": "Garfield",
+   "nces_leaid": "5303000",
+   "page": "/wa/garfield-5303000/",
+   "url": "/api/v1/wa/5303000.json"
+  },
+  {
+   "district": "Goldendale",
+   "nces_leaid": "5303090",
+   "page": "/wa/goldendale-5303090/",
+   "url": "/api/v1/wa/5303090.json"
+  },
+  {
+   "district": "Grand Coulee Dam",
+   "nces_leaid": "5303130",
+   "page": "/wa/grand-coulee-dam-5303130/",
+   "url": "/api/v1/wa/5303130.json"
+  },
+  {
+   "district": "Grandview",
+   "nces_leaid": "5303150",
+   "page": "/wa/grandview-5303150/",
+   "url": "/api/v1/wa/5303150.json"
+  },
+  {
+   "district": "Granger",
+   "nces_leaid": "5303180",
+   "page": "/wa/granger-5303180/",
+   "url": "/api/v1/wa/5303180.json"
+  },
+  {
+   "district": "Granite Falls",
+   "nces_leaid": "5303210",
+   "page": "/wa/granite-falls-5303210/",
+   "url": "/api/v1/wa/5303210.json"
+  },
+  {
+   "district": "Grapeview",
+   "nces_leaid": "5303240",
+   "page": "/wa/grapeview-5303240/",
+   "url": "/api/v1/wa/5303240.json"
+  },
+  {
+   "district": "Great Northern",
+   "nces_leaid": "5303270",
+   "page": "/wa/great-northern-5303270/",
+   "url": "/api/v1/wa/5303270.json"
+  },
+  {
+   "district": "Green Mountain",
+   "nces_leaid": "5303300",
+   "page": "/wa/green-mountain-5303300/",
+   "url": "/api/v1/wa/5303300.json"
+  },
+  {
+   "district": "Griffin",
+   "nces_leaid": "5303330",
+   "page": "/wa/griffin-5303330/",
+   "url": "/api/v1/wa/5303330.json"
+  },
+  {
+   "district": "Harrington",
+   "nces_leaid": "5303360",
+   "page": "/wa/harrington-5303360/",
+   "url": "/api/v1/wa/5303360.json"
+  },
+  {
+   "district": "Highland",
+   "nces_leaid": "5303510",
+   "page": "/wa/highland-5303510/",
+   "url": "/api/v1/wa/5303510.json"
+  },
+  {
+   "district": "Highline",
+   "nces_leaid": "5303540",
+   "page": "/wa/highline-5303540/",
+   "url": "/api/v1/wa/5303540.json"
+  },
+  {
+   "district": "Hockinson",
+   "nces_leaid": "5303570",
+   "page": "/wa/hockinson-5303570/",
+   "url": "/api/v1/wa/5303570.json"
+  },
+  {
+   "district": "Hood Canal",
+   "nces_leaid": "5303600",
+   "page": "/wa/hood-canal-5303600/",
+   "url": "/api/v1/wa/5303600.json"
+  },
+  {
+   "district": "Hoquiam",
+   "nces_leaid": "5303660",
+   "page": "/wa/hoquiam-5303660/",
+   "url": "/api/v1/wa/5303660.json"
+  },
+  {
+   "district": "Inchelium",
+   "nces_leaid": "5300002",
+   "page": "/wa/inchelium-5300002/",
+   "url": "/api/v1/wa/5300002.json"
+  },
+  {
+   "district": "Issaquah",
+   "nces_leaid": "5303750",
+   "page": "/wa/issaquah-5303750/",
+   "url": "/api/v1/wa/5303750.json"
+  },
+  {
+   "district": "Kahlotus",
+   "nces_leaid": "5303780",
+   "page": "/wa/kahlotus-5303780/",
+   "url": "/api/v1/wa/5303780.json"
+  },
+  {
+   "district": "Kelso",
+   "nces_leaid": "5300003",
+   "page": "/wa/kelso-5300003/",
+   "url": "/api/v1/wa/5300003.json"
+  },
+  {
+   "district": "Kennewick",
+   "nces_leaid": "5303930",
+   "page": "/wa/kennewick-5303930/",
+   "url": "/api/v1/wa/5303930.json"
+  },
+  {
+   "district": "Kent",
+   "nces_leaid": "5303960",
+   "page": "/wa/kent-5303960/",
+   "url": "/api/v1/wa/5303960.json"
+  },
+  {
+   "district": "Kettle Falls",
+   "nces_leaid": "5303990",
+   "page": "/wa/kettle-falls-5303990/",
+   "url": "/api/v1/wa/5303990.json"
+  },
+  {
+   "district": "Kiona-Benton City",
+   "nces_leaid": "5304020",
+   "page": "/wa/kiona-benton-city-5304020/",
+   "url": "/api/v1/wa/5304020.json"
+  },
+  {
+   "district": "Kittitas",
+   "nces_leaid": "5304050",
+   "page": "/wa/kittitas-5304050/",
+   "url": "/api/v1/wa/5304050.json"
+  },
+  {
+   "district": "Lacenter",
+   "nces_leaid": "5304170",
+   "page": "/wa/lacenter-5304170/",
+   "url": "/api/v1/wa/5304170.json"
+  },
+  {
+   "district": "Lacrosse",
+   "nces_leaid": "5304150",
+   "page": "/wa/lacrosse-5304150/",
+   "url": "/api/v1/wa/5304150.json"
+  },
+  {
+   "district": "Lake Chelan",
+   "nces_leaid": "5301200",
+   "page": "/wa/lake-chelan-5301200/",
+   "url": "/api/v1/wa/5301200.json"
+  },
+  {
+   "district": "Lake Quinault",
+   "nces_leaid": "5307050",
+   "page": "/wa/lake-quinault-5307050/",
+   "url": "/api/v1/wa/5307050.json"
+  },
+  {
+   "district": "Lake Stevens",
+   "nces_leaid": "5304200",
+   "page": "/wa/lake-stevens-5304200/",
+   "url": "/api/v1/wa/5304200.json"
+  },
+  {
+   "district": "Lake Washington",
+   "nces_leaid": "5304230",
+   "page": "/wa/lake-washington-5304230/",
+   "url": "/api/v1/wa/5304230.json"
+  },
+  {
+   "district": "Lakewood",
+   "nces_leaid": "5304260",
+   "page": "/wa/lakewood-5304260/",
+   "url": "/api/v1/wa/5304260.json"
+  },
+  {
+   "district": "Liberty",
+   "nces_leaid": "5304380",
+   "page": "/wa/liberty-5304380/",
+   "url": "/api/v1/wa/5304380.json"
+  },
+  {
+   "district": "Longview",
+   "nces_leaid": "5304470",
+   "page": "/wa/longview-5304470/",
+   "url": "/api/v1/wa/5304470.json"
+  },
+  {
+   "district": "Lopez Island",
+   "nces_leaid": "5304530",
+   "page": "/wa/lopez-island-5304530/",
+   "url": "/api/v1/wa/5304530.json"
+  },
+  {
+   "district": "Lyle",
+   "nces_leaid": "5304590",
+   "page": "/wa/lyle-5304590/",
+   "url": "/api/v1/wa/5304590.json"
+  },
+  {
+   "district": "Lynden",
+   "nces_leaid": "5304620",
+   "page": "/wa/lynden-5304620/",
+   "url": "/api/v1/wa/5304620.json"
+  },
+  {
+   "district": "Mabton",
+   "nces_leaid": "5304650",
+   "page": "/wa/mabton-5304650/",
+   "url": "/api/v1/wa/5304650.json"
+  },
+  {
+   "district": "Mansfield",
+   "nces_leaid": "5304710",
+   "page": "/wa/mansfield-5304710/",
+   "url": "/api/v1/wa/5304710.json"
+  },
+  {
+   "district": "Manson",
+   "nces_leaid": "5304740",
+   "page": "/wa/manson-5304740/",
+   "url": "/api/v1/wa/5304740.json"
+  },
+  {
+   "district": "Mary M. Knight",
+   "nces_leaid": "5304800",
+   "page": "/wa/mary-m-knight-5304800/",
+   "url": "/api/v1/wa/5304800.json"
+  },
+  {
+   "district": "Mary Walker",
+   "nces_leaid": "5304830",
+   "page": "/wa/mary-walker-5304830/",
+   "url": "/api/v1/wa/5304830.json"
+  },
+  {
+   "district": "Marysville",
+   "nces_leaid": "5304860",
+   "page": "/wa/marysville-5304860/",
+   "url": "/api/v1/wa/5304860.json"
+  },
+  {
+   "district": "McCleary",
+   "nces_leaid": "5304890",
+   "page": "/wa/mccleary-5304890/",
+   "url": "/api/v1/wa/5304890.json"
+  },
+  {
+   "district": "Mead",
+   "nces_leaid": "5304920",
+   "page": "/wa/mead-5304920/",
+   "url": "/api/v1/wa/5304920.json"
+  },
+  {
+   "district": "Mercer Island",
+   "nces_leaid": "5304980",
+   "page": "/wa/mercer-island-5304980/",
+   "url": "/api/v1/wa/5304980.json"
+  },
+  {
+   "district": "Meridian",
+   "nces_leaid": "5305010",
+   "page": "/wa/meridian-5305010/",
+   "url": "/api/v1/wa/5305010.json"
+  },
+  {
+   "district": "Methow Valley",
+   "nces_leaid": "5305020",
+   "page": "/wa/methow-valley-5305020/",
+   "url": "/api/v1/wa/5305020.json"
+  },
+  {
+   "district": "Mill A",
+   "nces_leaid": "5305040",
+   "page": "/wa/mill-a-5305040/",
+   "url": "/api/v1/wa/5305040.json"
+  },
+  {
+   "district": "Monroe",
+   "nces_leaid": "5305130",
+   "page": "/wa/monroe-5305130/",
+   "url": "/api/v1/wa/5305130.json"
+  },
+  {
+   "district": "Montesano",
+   "nces_leaid": "5305160",
+   "page": "/wa/montesano-5305160/",
+   "url": "/api/v1/wa/5305160.json"
+  },
+  {
+   "district": "Morton",
+   "nces_leaid": "5305190",
+   "page": "/wa/morton-5305190/",
+   "url": "/api/v1/wa/5305190.json"
+  },
+  {
+   "district": "Moses Lake",
+   "nces_leaid": "5305220",
+   "page": "/wa/moses-lake-5305220/",
+   "url": "/api/v1/wa/5305220.json"
+  },
+  {
+   "district": "Mossyrock",
+   "nces_leaid": "5305250",
+   "page": "/wa/mossyrock-5305250/",
+   "url": "/api/v1/wa/5305250.json"
+  },
+  {
+   "district": "Mount Adams",
+   "nces_leaid": "5305280",
+   "page": "/wa/mount-adams-5305280/",
+   "url": "/api/v1/wa/5305280.json"
+  },
+  {
+   "district": "Mount Baker",
+   "nces_leaid": "5305310",
+   "page": "/wa/mount-baker-5305310/",
+   "url": "/api/v1/wa/5305310.json"
+  },
+  {
+   "district": "Mount Pleasant",
+   "nces_leaid": "5305340",
+   "page": "/wa/mount-pleasant-5305340/",
+   "url": "/api/v1/wa/5305340.json"
+  },
+  {
+   "district": "Mt Vernon",
+   "nces_leaid": "5305400",
+   "page": "/wa/mt-vernon-5305400/",
+   "url": "/api/v1/wa/5305400.json"
+  },
+  {
+   "district": "Muckleshoot Tribal",
+   "nces_leaid": null,
+   "page": "/wa/muckleshoot-tribal-unmatched/",
+   "url": "/api/v1/wa/unmatched/muckleshoot-tribal.json"
+  },
+  {
+   "district": "Mukilteo",
+   "nces_leaid": "5305430",
+   "page": "/wa/mukilteo-5305430/",
+   "url": "/api/v1/wa/5305430.json"
+  },
+  {
+   "district": "Naches Valley",
+   "nces_leaid": "5305460",
+   "page": "/wa/naches-valley-5305460/",
+   "url": "/api/v1/wa/5305460.json"
+  },
+  {
+   "district": "Napavine",
+   "nces_leaid": "5305490",
+   "page": "/wa/napavine-5305490/",
+   "url": "/api/v1/wa/5305490.json"
+  },
+  {
+   "district": "Naselle-Grays R.",
+   "nces_leaid": "5305520",
+   "page": "/wa/naselle-grays-r-5305520/",
+   "url": "/api/v1/wa/5305520.json"
+  },
+  {
+   "district": "Nespelem",
+   "nces_leaid": "5305550",
+   "page": "/wa/nespelem-5305550/",
+   "url": "/api/v1/wa/5305550.json"
+  },
+  {
+   "district": "Newport",
+   "nces_leaid": "5305610",
+   "page": "/wa/newport-5305610/",
+   "url": "/api/v1/wa/5305610.json"
+  },
+  {
+   "district": "Nine Mile Falls",
+   "nces_leaid": "5305640",
+   "page": "/wa/nine-mile-falls-5305640/",
+   "url": "/api/v1/wa/5305640.json"
+  },
+  {
+   "district": "Nooksack Valley",
+   "nces_leaid": "5305670",
+   "page": "/wa/nooksack-valley-5305670/",
+   "url": "/api/v1/wa/5305670.json"
+  },
+  {
+   "district": "North Beach",
+   "nces_leaid": "5305700",
+   "page": "/wa/north-beach-5305700/",
+   "url": "/api/v1/wa/5305700.json"
+  },
+  {
+   "district": "North Central ESD",
+   "nces_leaid": "5300004",
+   "page": "/wa/north-central-esd-5300004/",
+   "url": "/api/v1/wa/5300004.json"
+  },
+  {
+   "district": "North Franklin",
+   "nces_leaid": "5305730",
+   "page": "/wa/north-franklin-5305730/",
+   "url": "/api/v1/wa/5305730.json"
+  },
+  {
+   "district": "North Kitsap",
+   "nces_leaid": "5305760",
+   "page": "/wa/north-kitsap-5305760/",
+   "url": "/api/v1/wa/5305760.json"
+  },
+  {
+   "district": "North Mason",
+   "nces_leaid": "5305790",
+   "page": "/wa/north-mason-5305790/",
+   "url": "/api/v1/wa/5305790.json"
+  },
+  {
+   "district": "North River",
+   "nces_leaid": "5305820",
+   "page": "/wa/north-river-5305820/",
+   "url": "/api/v1/wa/5305820.json"
+  },
+  {
+   "district": "North Thurston",
+   "nces_leaid": "5305850",
+   "page": "/wa/north-thurston-5305850/",
+   "url": "/api/v1/wa/5305850.json"
+  },
+  {
+   "district": "Northshore",
+   "nces_leaid": "5305910",
+   "page": "/wa/northshore-5305910/",
+   "url": "/api/v1/wa/5305910.json"
+  },
+  {
+   "district": "Northwest ESD",
+   "nces_leaid": "5300008",
+   "page": "/wa/northwest-esd-5300008/",
+   "url": "/api/v1/wa/5300008.json"
+  },
+  {
+   "district": "Oak Harbor",
+   "nces_leaid": "5305940",
+   "page": "/wa/oak-harbor-5305940/",
+   "url": "/api/v1/wa/5305940.json"
+  },
+  {
+   "district": "Oakesdale",
+   "nces_leaid": "5305970",
+   "page": "/wa/oakesdale-5305970/",
+   "url": "/api/v1/wa/5305970.json"
+  },
+  {
+   "district": "Oakville",
+   "nces_leaid": "5306000",
+   "page": "/wa/oakville-5306000/",
+   "url": "/api/v1/wa/5306000.json"
+  },
+  {
+   "district": "Ocean Beach",
+   "nces_leaid": "5306060",
+   "page": "/wa/ocean-beach-5306060/",
+   "url": "/api/v1/wa/5306060.json"
+  },
+  {
+   "district": "Ocosta",
+   "nces_leaid": "5306090",
+   "page": "/wa/ocosta-5306090/",
+   "url": "/api/v1/wa/5306090.json"
+  },
+  {
+   "district": "Odessa",
+   "nces_leaid": "5306120",
+   "page": "/wa/odessa-5306120/",
+   "url": "/api/v1/wa/5306120.json"
+  },
+  {
+   "district": "Okanogan",
+   "nces_leaid": "5306150",
+   "page": "/wa/okanogan-5306150/",
+   "url": "/api/v1/wa/5306150.json"
+  },
+  {
+   "district": "Olympia",
+   "nces_leaid": "5306180",
+   "page": "/wa/olympia-5306180/",
+   "url": "/api/v1/wa/5306180.json"
+  },
+  {
+   "district": "Olympic ESD",
+   "nces_leaid": "5300007",
+   "page": "/wa/olympic-esd-5300007/",
+   "url": "/api/v1/wa/5300007.json"
+  },
+  {
+   "district": "Omak",
+   "nces_leaid": "5306220",
+   "page": "/wa/omak-5306220/",
+   "url": "/api/v1/wa/5306220.json"
+  },
+  {
+   "district": "Onalaska",
+   "nces_leaid": "5306240",
+   "page": "/wa/onalaska-5306240/",
+   "url": "/api/v1/wa/5306240.json"
+  },
+  {
+   "district": "Orcas Island",
+   "nces_leaid": "5306300",
+   "page": "/wa/orcas-island-5306300/",
+   "url": "/api/v1/wa/5306300.json"
+  },
+  {
+   "district": "Orchard Prairie",
+   "nces_leaid": "5306330",
+   "page": "/wa/orchard-prairie-5306330/",
+   "url": "/api/v1/wa/5306330.json"
+  },
+  {
+   "district": "Oroville",
+   "nces_leaid": "5306420",
+   "page": "/wa/oroville-5306420/",
+   "url": "/api/v1/wa/5306420.json"
+  },
+  {
+   "district": "Orting",
+   "nces_leaid": "5306450",
+   "page": "/wa/orting-5306450/",
+   "url": "/api/v1/wa/5306450.json"
+  },
+  {
+   "district": "Othello",
+   "nces_leaid": "5306480",
+   "page": "/wa/othello-5306480/",
+   "url": "/api/v1/wa/5306480.json"
+  },
+  {
+   "district": "Palouse",
+   "nces_leaid": "5306540",
+   "page": "/wa/palouse-5306540/",
+   "url": "/api/v1/wa/5306540.json"
+  },
+  {
+   "district": "Pasco",
+   "nces_leaid": "5306570",
+   "page": "/wa/pasco-5306570/",
+   "url": "/api/v1/wa/5306570.json"
+  },
+  {
+   "district": "Pateros",
+   "nces_leaid": "5306600",
+   "page": "/wa/pateros-5306600/",
+   "url": "/api/v1/wa/5306600.json"
+  },
+  {
+   "district": "Pe Ell",
+   "nces_leaid": "5306660",
+   "page": "/wa/pe-ell-5306660/",
+   "url": "/api/v1/wa/5306660.json"
+  },
+  {
+   "district": "Peninsula",
+   "nces_leaid": "5306690",
+   "page": "/wa/peninsula-5306690/",
+   "url": "/api/v1/wa/5306690.json"
+  },
+  {
+   "district": "Pinnacle Prep Chrtr",
+   "nces_leaid": "5300352",
+   "page": "/wa/pinnacle-prep-chrtr-5300352/",
+   "url": "/api/v1/wa/5300352.json"
+  },
+  {
+   "district": "Pioneer",
+   "nces_leaid": "5306750",
+   "page": "/wa/pioneer-5306750/",
+   "url": "/api/v1/wa/5306750.json"
+  },
+  {
+   "district": "Pomeroy",
+   "nces_leaid": "5306780",
+   "page": "/wa/pomeroy-5306780/",
+   "url": "/api/v1/wa/5306780.json"
+  },
+  {
+   "district": "Port Angeles",
+   "nces_leaid": "5306820",
+   "page": "/wa/port-angeles-5306820/",
+   "url": "/api/v1/wa/5306820.json"
+  },
+  {
+   "district": "Port Townsend",
+   "nces_leaid": "5306840",
+   "page": "/wa/port-townsend-5306840/",
+   "url": "/api/v1/wa/5306840.json"
+  },
+  {
+   "district": "PRIDE Prep Charter",
+   "nces_leaid": "5300339",
+   "page": "/wa/pride-prep-charter-5300339/",
+   "url": "/api/v1/wa/5300339.json"
+  },
+  {
+   "district": "Prosser",
+   "nces_leaid": "5306900",
+   "page": "/wa/prosser-5306900/",
+   "url": "/api/v1/wa/5306900.json"
+  },
+  {
+   "district": "Puget Sound ESD",
+   "nces_leaid": "5300006",
+   "page": "/wa/puget-sound-esd-5300006/",
+   "url": "/api/v1/wa/5300006.json"
+  },
+  {
+   "district": "Pullman",
+   "nces_leaid": "5306930",
+   "page": "/wa/pullman-5306930/",
+   "url": "/api/v1/wa/5306930.json"
+  },
+  {
+   "district": "Puyallup",
+   "nces_leaid": "5306960",
+   "page": "/wa/puyallup-5306960/",
+   "url": "/api/v1/wa/5306960.json"
+  },
+  {
+   "district": "Quilcene",
+   "nces_leaid": "5306990",
+   "page": "/wa/quilcene-5306990/",
+   "url": "/api/v1/wa/5306990.json"
+  },
+  {
+   "district": "Quillayute Valley",
+   "nces_leaid": "5307020",
+   "page": "/wa/quillayute-valley-5307020/",
+   "url": "/api/v1/wa/5307020.json"
+  },
+  {
+   "district": "Rainier",
+   "nces_leaid": "5307110",
+   "page": "/wa/rainier-5307110/",
+   "url": "/api/v1/wa/5307110.json"
+  },
+  {
+   "district": "Rainier Prep Chartr",
+   "nces_leaid": "5300335",
+   "page": "/wa/rainier-prep-chartr-5300335/",
+   "url": "/api/v1/wa/5300335.json"
+  },
+  {
+   "district": "Raymond",
+   "nces_leaid": "5307140",
+   "page": "/wa/raymond-5307140/",
+   "url": "/api/v1/wa/5307140.json"
+  },
+  {
+   "district": "Reardan",
+   "nces_leaid": "5307210",
+   "page": "/wa/reardan-5307210/",
+   "url": "/api/v1/wa/5307210.json"
+  },
+  {
+   "district": "Renton",
+   "nces_leaid": "5307230",
+   "page": "/wa/renton-5307230/",
+   "url": "/api/v1/wa/5307230.json"
+  },
+  {
+   "district": "Republic",
+   "nces_leaid": "5307260",
+   "page": "/wa/republic-5307260/",
+   "url": "/api/v1/wa/5307260.json"
+  },
+  {
+   "district": "Richland",
+   "nces_leaid": "5307320",
+   "page": "/wa/richland-5307320/",
+   "url": "/api/v1/wa/5307320.json"
+  },
+  {
+   "district": "Ridgefield",
+   "nces_leaid": "5307350",
+   "page": "/wa/ridgefield-5307350/",
+   "url": "/api/v1/wa/5307350.json"
+  },
+  {
+   "district": "Ritzville",
+   "nces_leaid": "5307380",
+   "page": "/wa/ritzville-5307380/",
+   "url": "/api/v1/wa/5307380.json"
+  },
+  {
+   "district": "Riverside",
+   "nces_leaid": "5307440",
+   "page": "/wa/riverside-5307440/",
+   "url": "/api/v1/wa/5307440.json"
+  },
+  {
+   "district": "Riverview",
+   "nces_leaid": "5304560",
+   "page": "/wa/riverview-5304560/",
+   "url": "/api/v1/wa/5304560.json"
+  },
+  {
+   "district": "Rochester",
+   "nces_leaid": "5307470",
+   "page": "/wa/rochester-5307470/",
+   "url": "/api/v1/wa/5307470.json"
+  },
+  {
+   "district": "Rooted School Chrtr",
+   "nces_leaid": "5310171",
+   "page": "/wa/rooted-school-chrtr-5310171/",
+   "url": "/api/v1/wa/5310171.json"
+  },
+  {
+   "district": "Rosalia",
+   "nces_leaid": "5307560",
+   "page": "/wa/rosalia-5307560/",
+   "url": "/api/v1/wa/5307560.json"
+  },
+  {
+   "district": "Royal",
+   "nces_leaid": "5307620",
+   "page": "/wa/royal-5307620/",
+   "url": "/api/v1/wa/5307620.json"
+  },
+  {
+   "district": "San Juan Island",
+   "nces_leaid": "5307650",
+   "page": "/wa/san-juan-island-5307650/",
+   "url": "/api/v1/wa/5307650.json"
+  },
+  {
+   "district": "Seattle",
+   "nces_leaid": "5307710",
+   "page": "/wa/seattle-5307710/",
+   "url": "/api/v1/wa/5307710.json"
+  },
+  {
+   "district": "Sedro-Woolley",
+   "nces_leaid": "5307740",
+   "page": "/wa/sedro-woolley-5307740/",
+   "url": "/api/v1/wa/5307740.json"
+  },
+  {
+   "district": "Selah",
+   "nces_leaid": "5307770",
+   "page": "/wa/selah-5307770/",
+   "url": "/api/v1/wa/5307770.json"
+  },
+  {
+   "district": "Selkirk",
+   "nces_leaid": "5307800",
+   "page": "/wa/selkirk-5307800/",
+   "url": "/api/v1/wa/5307800.json"
+  },
+  {
+   "district": "Sequim",
+   "nces_leaid": "5307830",
+   "page": "/wa/sequim-5307830/",
+   "url": "/api/v1/wa/5307830.json"
+  },
+  {
+   "district": "Shelton",
+   "nces_leaid": "5307900",
+   "page": "/wa/shelton-5307900/",
+   "url": "/api/v1/wa/5307900.json"
+  },
+  {
+   "district": "Shoreline",
+   "nces_leaid": "5307920",
+   "page": "/wa/shoreline-5307920/",
+   "url": "/api/v1/wa/5307920.json"
+  },
+  {
+   "district": "Skykomish",
+   "nces_leaid": "5307980",
+   "page": "/wa/skykomish-5307980/",
+   "url": "/api/v1/wa/5307980.json"
+  },
+  {
+   "district": "Snohomish",
+   "nces_leaid": "5308020",
+   "page": "/wa/snohomish-5308020/",
+   "url": "/api/v1/wa/5308020.json"
+  },
+  {
+   "district": "Snoqualmie Valley",
+   "nces_leaid": "5308040",
+   "page": "/wa/snoqualmie-valley-5308040/",
+   "url": "/api/v1/wa/5308040.json"
+  },
+  {
+   "district": "Soap Lake",
+   "nces_leaid": "5308070",
+   "page": "/wa/soap-lake-5308070/",
+   "url": "/api/v1/wa/5308070.json"
+  },
+  {
+   "district": "South Bend",
+   "nces_leaid": "5308100",
+   "page": "/wa/south-bend-5308100/",
+   "url": "/api/v1/wa/5308100.json"
+  },
+  {
+   "district": "South Kitsap",
+   "nces_leaid": "5308160",
+   "page": "/wa/south-kitsap-5308160/",
+   "url": "/api/v1/wa/5308160.json"
+  },
+  {
+   "district": "South Whidbey",
+   "nces_leaid": "5308190",
+   "page": "/wa/south-whidbey-5308190/",
+   "url": "/api/v1/wa/5308190.json"
+  },
+  {
+   "district": "Spo Intl Acad Chrtr",
+   "nces_leaid": "5300337",
+   "page": "/wa/spo-intl-acad-chrtr-5300337/",
+   "url": "/api/v1/wa/5300337.json"
+  },
+  {
+   "district": "Spokane",
+   "nces_leaid": "5308250",
+   "page": "/wa/spokane-5308250/",
+   "url": "/api/v1/wa/5308250.json"
+  },
+  {
+   "district": "St. John",
+   "nces_leaid": "5308310",
+   "page": "/wa/st-john-5308310/",
+   "url": "/api/v1/wa/5308310.json"
+  },
+  {
+   "district": "Stanwood-Camano",
+   "nces_leaid": "5308340",
+   "page": "/wa/stanwood-camano-5308340/",
+   "url": "/api/v1/wa/5308340.json"
+  },
+  {
+   "district": "Star",
+   "nces_leaid": "5308370",
+   "page": "/wa/star-5308370/",
+   "url": "/api/v1/wa/5308370.json"
+  },
+  {
+   "district": "Steilacoom Hist.",
+   "nces_leaid": "5308460",
+   "page": "/wa/steilacoom-hist-5308460/",
+   "url": "/api/v1/wa/5308460.json"
+  },
+  {
+   "district": "Stevenson-Carson",
+   "nces_leaid": "5308520",
+   "page": "/wa/stevenson-carson-5308520/",
+   "url": "/api/v1/wa/5308520.json"
+  },
+  {
+   "district": "Sultan",
+   "nces_leaid": "5308550",
+   "page": "/wa/sultan-5308550/",
+   "url": "/api/v1/wa/5308550.json"
+  },
+  {
+   "district": "Sumner",
+   "nces_leaid": "5308610",
+   "page": "/wa/sumner-5308610/",
+   "url": "/api/v1/wa/5308610.json"
+  },
+  {
+   "district": "Sunnyside",
+   "nces_leaid": "5308670",
+   "page": "/wa/sunnyside-5308670/",
+   "url": "/api/v1/wa/5308670.json"
+  },
+  {
+   "district": "Tacoma",
+   "nces_leaid": "5308700",
+   "page": "/wa/tacoma-5308700/",
+   "url": "/api/v1/wa/5308700.json"
+  },
+  {
+   "district": "Taholah",
+   "nces_leaid": "5308730",
+   "page": "/wa/taholah-5308730/",
+   "url": "/api/v1/wa/5308730.json"
+  },
+  {
+   "district": "Tahoma",
+   "nces_leaid": "5308760",
+   "page": "/wa/tahoma-5308760/",
+   "url": "/api/v1/wa/5308760.json"
+  },
+  {
+   "district": "Tekoa",
+   "nces_leaid": "5308790",
+   "page": "/wa/tekoa-5308790/",
+   "url": "/api/v1/wa/5308790.json"
+  },
+  {
+   "district": "Tenino",
+   "nces_leaid": "5308820",
+   "page": "/wa/tenino-5308820/",
+   "url": "/api/v1/wa/5308820.json"
+  },
+  {
+   "district": "Thorp",
+   "nces_leaid": "5308850",
+   "page": "/wa/thorp-5308850/",
+   "url": "/api/v1/wa/5308850.json"
+  },
+  {
+   "district": "Toledo",
+   "nces_leaid": "5308910",
+   "page": "/wa/toledo-5308910/",
+   "url": "/api/v1/wa/5308910.json"
+  },
+  {
+   "district": "Tonasket",
+   "nces_leaid": "5308940",
+   "page": "/wa/tonasket-5308940/",
+   "url": "/api/v1/wa/5308940.json"
+  },
+  {
+   "district": "Toppenish",
+   "nces_leaid": "5308970",
+   "page": "/wa/toppenish-5308970/",
+   "url": "/api/v1/wa/5308970.json"
+  },
+  {
+   "district": "Touchet",
+   "nces_leaid": "5309000",
+   "page": "/wa/touchet-5309000/",
+   "url": "/api/v1/wa/5309000.json"
+  },
+  {
+   "district": "Toutle Lake",
+   "nces_leaid": "5309030",
+   "page": "/wa/toutle-lake-5309030/",
+   "url": "/api/v1/wa/5309030.json"
+  },
+  {
+   "district": "Trout Lake",
+   "nces_leaid": "5309060",
+   "page": "/wa/trout-lake-5309060/",
+   "url": "/api/v1/wa/5309060.json"
+  },
+  {
+   "district": "Tukwila",
+   "nces_leaid": "5308130",
+   "page": "/wa/tukwila-5308130/",
+   "url": "/api/v1/wa/5308130.json"
+  },
+  {
+   "district": "Tumwater",
+   "nces_leaid": "5309100",
+   "page": "/wa/tumwater-5309100/",
+   "url": "/api/v1/wa/5309100.json"
+  },
+  {
+   "district": "Union Gap",
+   "nces_leaid": "5309150",
+   "page": "/wa/union-gap-5309150/",
+   "url": "/api/v1/wa/5309150.json"
+  },
+  {
+   "district": "University Place",
+   "nces_leaid": "5309180",
+   "page": "/wa/university-place-5309180/",
+   "url": "/api/v1/wa/5309180.json"
+  },
+  {
+   "district": "Valley",
+   "nces_leaid": "5309240",
+   "page": "/wa/valley-5309240/",
+   "url": "/api/v1/wa/5309240.json"
+  },
+  {
+   "district": "Vashon Island",
+   "nces_leaid": "5309300",
+   "page": "/wa/vashon-island-5309300/",
+   "url": "/api/v1/wa/5309300.json"
+  },
+  {
+   "district": "Wahkiakum",
+   "nces_leaid": "5309330",
+   "page": "/wa/wahkiakum-5309330/",
+   "url": "/api/v1/wa/5309330.json"
+  },
+  {
+   "district": "Wahluke",
+   "nces_leaid": "5309360",
+   "page": "/wa/wahluke-5309360/",
+   "url": "/api/v1/wa/5309360.json"
+  },
+  {
+   "district": "Walla Walla",
+   "nces_leaid": "5309450",
+   "page": "/wa/walla-walla-5309450/",
+   "url": "/api/v1/wa/5309450.json"
+  },
+  {
+   "district": "Wapato",
+   "nces_leaid": "5309480",
+   "page": "/wa/wapato-5309480/",
+   "url": "/api/v1/wa/5309480.json"
+  },
+  {
+   "district": "Warden",
+   "nces_leaid": "5309510",
+   "page": "/wa/warden-5309510/",
+   "url": "/api/v1/wa/5309510.json"
+  },
+  {
+   "district": "Washougal",
+   "nces_leaid": "5309540",
+   "page": "/wa/washougal-5309540/",
+   "url": "/api/v1/wa/5309540.json"
+  },
+  {
+   "district": "Washtucna",
+   "nces_leaid": "5309570",
+   "page": "/wa/washtucna-5309570/",
+   "url": "/api/v1/wa/5309570.json"
+  },
+  {
+   "district": "Waterville",
+   "nces_leaid": "5309600",
+   "page": "/wa/waterville-5309600/",
+   "url": "/api/v1/wa/5309600.json"
+  },
+  {
+   "district": "Wellpinit",
+   "nces_leaid": "5309630",
+   "page": "/wa/wellpinit-5309630/",
+   "url": "/api/v1/wa/5309630.json"
+  },
+  {
+   "district": "Wenatchee",
+   "nces_leaid": "5309660",
+   "page": "/wa/wenatchee-5309660/",
+   "url": "/api/v1/wa/5309660.json"
+  },
+  {
+   "district": "West Valley (Spo)",
+   "nces_leaid": "5309690",
+   "page": "/wa/west-valley-spo-5309690/",
+   "url": "/api/v1/wa/5309690.json"
+  },
+  {
+   "district": "West Valley (Yak)",
+   "nces_leaid": "5309720",
+   "page": "/wa/west-valley-yak-5309720/",
+   "url": "/api/v1/wa/5309720.json"
+  },
+  {
+   "district": "Whatcom Interg'l Ch",
+   "nces_leaid": "5300351",
+   "page": "/wa/whatcom-interg-l-ch-5300351/",
+   "url": "/api/v1/wa/5300351.json"
+  },
+  {
+   "district": "White Pass",
+   "nces_leaid": "5309750",
+   "page": "/wa/white-pass-5309750/",
+   "url": "/api/v1/wa/5309750.json"
+  },
+  {
+   "district": "White River",
+   "nces_leaid": "5309780",
+   "page": "/wa/white-river-5309780/",
+   "url": "/api/v1/wa/5309780.json"
+  },
+  {
+   "district": "White Salmon",
+   "nces_leaid": "5309810",
+   "page": "/wa/white-salmon-5309810/",
+   "url": "/api/v1/wa/5309810.json"
+  },
+  {
+   "district": "Willapa Valley",
+   "nces_leaid": "5309870",
+   "page": "/wa/willapa-valley-5309870/",
+   "url": "/api/v1/wa/5309870.json"
+  },
+  {
+   "district": "Wilson Creek",
+   "nces_leaid": "5309900",
+   "page": "/wa/wilson-creek-5309900/",
+   "url": "/api/v1/wa/5309900.json"
+  },
+  {
+   "district": "Winlock",
+   "nces_leaid": "5309930",
+   "page": "/wa/winlock-5309930/",
+   "url": "/api/v1/wa/5309930.json"
+  },
+  {
+   "district": "Wishkah Valley",
+   "nces_leaid": "5309990",
+   "page": "/wa/wishkah-valley-5309990/",
+   "url": "/api/v1/wa/5309990.json"
+  },
+  {
+   "district": "Woodland",
+   "nces_leaid": "5310050",
+   "page": "/wa/woodland-5310050/",
+   "url": "/api/v1/wa/5310050.json"
+  },
+  {
+   "district": "Yakima",
+   "nces_leaid": "5310110",
+   "page": "/wa/yakima-5310110/",
+   "url": "/api/v1/wa/5310110.json"
+  },
+  {
+   "district": "Yelm",
+   "nces_leaid": "5310140",
+   "page": "/wa/yelm-5310140/",
+   "url": "/api/v1/wa/5310140.json"
+  },
+  {
+   "district": "Zillah",
+   "nces_leaid": "5310170",
+   "page": "/wa/zillah-5310170/",
+   "url": "/api/v1/wa/5310170.json"
+  }
+ ],
+ "license": "https://creativecommons.org/licenses/by/4.0/",
+ "source_url": "https://ospi.k12.wa.us/sites/default/files/2026-02/washington_state_school_personnel_-_school_year_2025-2026.xlsx",
+ "state": "WA",
+ "wa_attribution": "This resource was adapted from original materials provided by the Office of Superintendent of Public Instruction available under a Creative Commons Attribution License (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). Original materials may be accessed for free on the OSPI website. K12Comp Washington 2025-26 superintendent pay and benefits: filtered from OSPI S-275 2025-26 (https://ospi.k12.wa.us/sites/default/files/2026-02/washington_state_school_personnel_-_school_year_2025-2026.xlsx) to Superintendent rows; personal, demographic and unused columns removed; NCES CCD 2025-26 LEAIDs added."
+}

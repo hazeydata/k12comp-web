@@ -38,6 +38,7 @@ sys.path.insert(0, ROOT)
 from tools.il_site import build as B  # noqa: E402
 from tools.il_site import copy as C  # noqa: E402
 from tools.il_site import data as D  # noqa: E402
+from tools.wa_site import build as WB  # noqa: E402
 
 BASE = "91e6dc350ed82dd1334f7995983a33bb2d75af04"  # k12comp-web main before K12-IL-SITE-001
 SHARED = ("index.html", "terms/index.html", "llms.txt", "sitemap.xml")
@@ -45,6 +46,9 @@ JEKYLL_EXCLUDE = {"docs", "tests", "tools", "Gemfile", "Gemfile.lock", "node_mod
 IL_PATHS = re.compile(r"il/index\.html|il/il\.css|il/[a-z0-9-]+-\d{7}/index\.html|api/v1/il/\d{7}\.json|api/v1/il/index\.json"
                       r"|api/v1/il/index\.html|data/il/il-superintendent-contract\.csv|data/il/il-teacher-salary-study\.csv")
 IL_ROOTS = ("il/", "api/v1/il/", "data/il/")
+WA_PATHS = re.compile(r"wa/index\.html|wa/[a-z0-9-]+-(?:\d{7}|unmatched)/index\.html|api/v1/wa/\d{7}\.json"
+                      r"|api/v1/wa/unmatched/[a-z0-9-]+\.json|api/v1/wa/index\.json|api/v1/wa/index\.html"
+                      r"|data/wa/wa-superintendent-2025-26\.csv|wa/wa\.css")
 RAW_EXT = (".xlsx", ".xls", ".xlsm", ".xlsb")
 CC_BY = re.compile(r"creativecommons\.org/licenses/by|\bCC[\s -]*BY\b", re.I)
 NAME_COL_RE = re.compile(r"person_name|il_first_name|il_middle_name|il_last_name")
@@ -206,9 +210,66 @@ def check_paths(site, base_paths):
         if p.startswith(IL_ROOTS) or p.startswith("il"):
             if not IL_PATHS.fullmatch(p):
                 hits.append(f"{p}: path not on the IL allowlist")
+        elif WA_PATHS.fullmatch(p):
+            continue
         elif p not in base_paths:
             hits.append(f"{p}: unexpected published path (not in the base commit and not an IL path)")
     return hits, pub
+
+
+
+# K12-WA-SITE-001: only these exact Washington steps may be added to the release workflow.
+WA_RELEASE = ".github/workflows/release-build.yml"
+WA_RELEASE_ADDITIONS = (
+    ('''      - name: Fetch pinned Washington inputs (public OSPI and NCES files; hash-checked; kept outside the repo)
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/wa-inputs"
+          mkdir -p "$d"
+          curl -fsSL -o "$d/washington_state_school_personnel_-_school_year_2025-2026.xlsx" "https://ospi.k12.wa.us/sites/default/files/2026-02/washington_state_school_personnel_-_school_year_2025-2026.xlsx"
+          curl -fsSL -o "$d/ccd_lea_029_2526_w_0a_050626.zip" "https://nces.ed.gov/ccd/data/zip/ccd_lea_029_2526_w_0a_050626.zip"
+          echo "a56cb432b11c66b51106f37c5c77653d1dddd0e88c305473e55547a568b4ad65  $d/washington_state_school_personnel_-_school_year_2025-2026.xlsx" | sha256sum -c -
+          echo "376539484b400c0c6d72d100766dc7acacc8725f464556062e2920b3a9b6a64c  $d/ccd_lea_029_2526_w_0a_050626.zip" | sha256sum -c -
+          echo "K12_WA_DATA_DIR=$d" >> "$GITHUB_ENV"
+''',
+     '''      - name: Release guard and build
+'''),
+    ('''      - name: Washington release guard on the checked-out tree
+        run: python3 tools/wa_release_guard.py --data-dir "$K12_WA_DATA_DIR"
+      - name: Add the committed Washington files to the artifact
+        run: python3 -m tools.wa_site.release --site "$RUNNER_TEMP/site"
+''',
+     '''      - uses: actions/upload-artifact@v4
+'''),
+)
+
+
+def strip_wa_release(p, raw):
+    """Remove the exact Washington steps from the release workflow; leave every other byte for comparison."""
+    if p != WA_RELEASE:
+        return raw
+    text = raw.decode("utf-8")
+    present = [text.count(block + anchor) for block, anchor in WA_RELEASE_ADDITIONS]
+    if not any(block in text for block, _ in WA_RELEASE_ADDITIONS):
+        return raw
+    if present != [1] * len(WA_RELEASE_ADDITIONS):
+        return raw
+    for block, anchor in WA_RELEASE_ADDITIONS:
+        text = text.replace(block + anchor, anchor, 1)
+        if block in text:
+            return raw
+    return text.encode("utf-8")
+
+
+def wa_release_change_only(p, root=ROOT):
+    if p != WA_RELEASE:
+        return False
+    f = os.path.join(root, *p.split("/"))
+    if not os.path.isfile(f):
+        return False
+    now = read_bytes(root, p)
+    stripped = strip_wa_release(p, now)
+    return stripped != now and stripped == git(ROOT, "show", f"{BASE}:{p}")
 
 
 def check_nj(site, blobs, base_paths):
@@ -220,6 +281,7 @@ def check_nj(site, blobs, base_paths):
             continue
         now = read_bytes(site, p)
         if p in SHARED:
+            now = WB.strip_shared(p, now.decode("utf-8")).encode("utf-8")
             t = now.decode("utf-8")
             if p == "index.html":
                 t = B.strip_home(t)
@@ -338,6 +400,10 @@ def run(site=ROOT, data_dir=None, k12comp_repo=None, repo=ROOT, base=BASE, log=p
     hits += [f"{m}: IL output missing" for m in missing]
     log(f"paths: {len(pub)} published files, {len(il_files)} IL files")
     hits += check_nj(site, blobs, base_pub)
+    if os.path.isfile(os.path.join(site, *WA_RELEASE.split("/"))):
+        now = strip_wa_release(WA_RELEASE, read_bytes(site, WA_RELEASE))
+        if now != blobs.get(WA_RELEASE):
+            hits.append(f"{WA_RELEASE}: differs from base {BASE[:12]} outside the exact Washington additions")
     log(f"nj: {len(base_pub)} base files checked")
     vocab = vocabulary(model, site)
     n_scanned = 0

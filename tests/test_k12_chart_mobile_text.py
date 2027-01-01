@@ -17,6 +17,7 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 import k12_deadlink_helpers as deadlink  # noqa: E402
 import k12_indexing_helpers as X  # noqa: E402  (K12-INDEXING-001: hubs, /, sitemap)
 import k12_il_helpers as IL  # noqa: E402  (K12-IL-SITE-001: IL files and the IL additions to /, /terms/, llms.txt, sitemap.xml)
+import k12_wa_helpers as WA  # noqa: E402  (K12-WA-SITE-001: WA files and the WA additions to /, /terms/, llms.txt and sitemap.xml)
 import nj_fte_marks as N  # noqa: E402  (K12-FTE-PRESENTATION-001, see Scope)
 import nj_mobile_chart_fit as F  # noqa: E402
 import nj_chart_label_edge as E  # noqa: E402  (K12-CHART-LABEL-EDGE-001: header)
@@ -378,7 +379,8 @@ class Scope(unittest.TestCase):
                                           or ln == "M\tindex.html" and X.is_this_tickets_page_change("index.html")
                                           or ln == "M\thistory.css" and X.history_css_change_is_this_tickets_block_only())]  # K12-INDEXING-001: Ann's .hist-panels block only
         site = [ln for ln in site if ln.split("\t", 1)[1] != ".github/workflows/k12-link-monitor.yml"]  # K12-LINK-MONITOR-001
-        site = [ln for ln in site if not IL.is_il_change(ln.split("\t", 1)[1])]  # K12-IL-SITE-001 (pinned in test_il_site)
+        site = [ln for ln in site if not IL.is_il_change(ln.split("\t", 1)[1])]
+        site = [ln for ln in site if not WA.is_wa_change(ln.split("\t", 1)[1])]  # K12-WA-SITE-001 (pinned in test_wa_site)  # K12-IL-SITE-001 (pinned in test_il_site)
         for ln in site:
             # K12-FTE-PRESENTATION-001 also changes the part-time districts' desktop charts and pages, /nj/, /about/, llms.txt, style.css
             self.assertRegex(ln, r"^M\t(charts/d/\d{7}-(mobile|desktop)\.svg|charts/chart3-nj-salary-distribution-mobile\.svg"
@@ -388,6 +390,7 @@ class Scope(unittest.TestCase):
         out = content_changes(MAIN, subprocess.run(["git", "-C", ROOT, "diff", "--name-only", MAIN, "--", "charts", "data"],
                                                    capture_output=True, check=True, text=True).stdout.split())  # K12-CHART-LABEL-EDGE-001: not counting the header
         out = [p for p in out if not (p.startswith("data/il/") and IL.is_il_path(p))]  # K12-IL-SITE-001: the two IL CSVs (pinned in test_il_site)
+        out = [p for p in out if p != "data/wa/wa-superintendent-2025-26.csv"]  # K12-WA-SITE-001: the Washington CSV (pinned in test_wa_site)
         self.assertEqual([p for p in out if not re.fullmatch(r"charts/d/\d{7}-mobile\.svg|charts/chart3-nj-salary-distribution-mobile\.svg", p)
                           and p not in {f"charts/d/{leaid}-desktop.svg" for leaid in FTE_LEAIDS}], [])  # K12-FTE-PRESENTATION-001: the part-time districts only
         self.assertEqual({p for p in out if p.endswith("-desktop.svg")}, {f"charts/d/{leaid}-desktop.svg" for leaid in FTE_LEAIDS})

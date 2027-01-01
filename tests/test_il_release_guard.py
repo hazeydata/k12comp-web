@@ -204,7 +204,7 @@ class Planted(unittest.TestCase):
     def test_nj_change_fails(self):
         self.plant("nj/absecon-city-3400660/index.html", lambda t: t.replace("$178,499", "$178,500", 1))
         self.assertHit("nj/absecon-city-3400660/index.html: differs from base")
-        self.plant("llms.txt", lambda t: t.replace("Licence: CC BY 4.0", "Licence: CC BY-SA 4.0", 1))
+        self.plant("llms.txt", lambda t: t[:t.index("(End of Washington section.)")] + t[t.index("(End of Washington section.)"):].replace("Licence: CC BY 4.0", "Licence: CC BY-SA 4.0", 1))  # K12-WA-SITE-001: the WA llms.txt block also says CC BY 4.0; plant in the NJ text after it
         self.assertHit("llms.txt: differs from base 91e6dc350ed8 outside the IL additions")
 
     def test_altered_cell_fails(self):
