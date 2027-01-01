@@ -1,6 +1,6 @@
 # Washington data pages (K12-WA-SITE-001)
 
-Staged Washington section (state #3): 2025-26 OSPI S-275 superintendent pay and benefits, title only, no person names. Build and stage only. Nothing here merges or deploys.
+Published Washington section (state #3): 2025-26 OSPI S-275 superintendent pay and benefits, title only, no person names. Washington went live Dec 31, 2026 at 10:51 PM ET via merge [e657f112cc6dc8cc870617c020ce95b6b163869b](https://github.com/hazeydata/k12comp-web/commit/e657f112cc6dc8cc870617c020ce95b6b163869b) and GitHub Pages deployment 8998826070.
 
 ## Inputs
 
@@ -73,9 +73,9 @@ The existing .github/workflows/ci.yml is unchanged. Its test suite runs the Wash
 
 The manual .github/workflows/release-build.yml still runs the existing release guard and builds the history artifact. It also downloads the two public pinned Washington inputs outside the repository, checks both sha256 values, and runs tools/wa_release_guard.py on the checked-out tree before changing that artifact. python3 -m tools.wa_site.release --site <artifact> then copies the committed Washington files into the artifact and inserts only the Washington sections and sitemap URLs into its four shared files. Existing NJ and IL content in the artifact is preserved; this artifact started as the NJ history build and does not contain Illinois. Neither workflow deploys. Pages publishes the committed tree, which includes Illinois and Washington.
 
-## Not done here
+## Publication
 
-Dataviz and final sign-off (AC 22) and publication approval (AC 23). The PR stays unmerged.
+Washington went live Dec 31, 2026 at 10:51 PM ET via merge `e657f112cc6dc8cc870617c020ce95b6b163869b` ([k12comp-web#17](https://github.com/hazeydata/k12comp-web/pull/17)) and GitHub Pages deployment 8998826070, which completed at 10:52 PM ET.
 
 ## Wording
 
