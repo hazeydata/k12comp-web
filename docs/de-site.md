@@ -28,7 +28,7 @@ python3 -m tools.de_site.data --download <dir>
 
 `--data-dir` defaults to `K12_DE_DATA_DIR`. `--check` writes nothing and exits 1 if a Delaware output is missing or stale. The guard exits 0 on PASS, 1 on hits, and 2 if it cannot run. It never deploys.
 
-Tests read `K12_DE_DATA_DIR`. If it is unset, they download the public pinned inputs into a private temp directory through `tools.de_site.data.download`. That directory is removed when the test process exits. Local builds and guards reading a supplied directory do not download anything.
+Tests read `K12_DE_DATA_DIR`. If it is unset, they download the public pinned inputs into a private temp directory through `tools.de_site.data.download`. That directory is removed when the test process exits. Each Delaware test gets its own temporary copy of the inputs, which is removed after that test. Local builds and guards reading a supplied directory do not download anything.
 
 ## Data contract
 

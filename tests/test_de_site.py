@@ -16,17 +16,26 @@ from tests import k12_de_helpers as H  # noqa: E402
 from tools.de_site import build as B, copy as C, data as D, render as R  # noqa: E402
 from tools import de_release_guard as G  # noqa: E402
 
-DATA = None
+SOURCE = None
 
 
 def setUpModule():
-    global DATA
-    DATA = H.ensure_inputs()
+    global SOURCE
+    SOURCE = D.read_inputs(D.load_pin(), H.ensure_inputs())
 
 
-def raw_inputs():
-    pin = D.load_pin()
-    return pin, D.read_inputs(pin, DATA)
+class DelawareTest(unittest.TestCase):
+    def setUp(self):
+        own = tempfile.TemporaryDirectory(prefix="k12-de-test-")
+        self.addCleanup(own.cleanup)
+        self.data = own.name
+        for name, raw in SOURCE.items():
+            with open(os.path.join(self.data, name), "wb") as f:
+                f.write(raw)
+
+    def raw_inputs(self):
+        pin = D.load_pin()
+        return pin, D.read_inputs(pin, self.data)
 
 
 def write(p, text):
@@ -34,19 +43,19 @@ def write(p, text):
         f.write(text)
 
 
-class Inputs(unittest.TestCase):
+class Inputs(DelawareTest):
     def test_pins_match(self):
-        pin, raw = raw_inputs()
+        pin, raw = self.raw_inputs()
         self.assertEqual(D.sha256_hex(raw[D.DE]), "7ca6206152038578dc2ac78943fb7c189d5823332e1eb2595070c47de5f9c41b")
         self.assertEqual(D.sha256_hex(raw[D.CCD]), "376539484b400c0c6d72d100766dc7acacc8725f464556062e2920b3a9b6a64c")
 
     def test_missing_changed_or_empty_input_stops_the_build(self):
-        pin, raw = raw_inputs()
+        pin, raw = self.raw_inputs()
         with tempfile.TemporaryDirectory() as t:
             with self.assertRaises(D.BuildError):
                 D.read_inputs(pin, t)
             for name in D.INPUTS:
-                shutil.copy(os.path.join(DATA, name), os.path.join(t, name))
+                shutil.copy(os.path.join(self.data, name), os.path.join(t, name))
             D.read_inputs(pin, t)
             for name in D.INPUTS:
                 p = os.path.join(t, name)
@@ -60,7 +69,7 @@ class Inputs(unittest.TestCase):
                     f.write(b"")
                 with self.assertRaises(D.BuildError):
                     D.read_inputs(pin, t)
-                shutil.copy(os.path.join(DATA, name), p)
+                shutil.copy(os.path.join(self.data, name), p)
         with self.assertRaises(D.BuildError):
             D.read_inputs(pin, None)
 
@@ -98,7 +107,7 @@ def base_row(**kw):
     return r
 
 
-class Selection(unittest.TestCase):
+class Selection(DelawareTest):
     def test_only_selected_rows(self):
         rows = [base_row(),
                 base_row(districtcode="0", district="State of Delaware"),
@@ -141,13 +150,13 @@ class Selection(unittest.TestCase):
         self.assertEqual(R.money("1.005"), "$1.01")
 
 
-class Matching(unittest.TestCase):
+class Matching(DelawareTest):
     def ccd(self):
-        _, raw = raw_inputs()
+        _, raw = self.raw_inputs()
         return D.read_ccd(raw[D.CCD])
 
     def test_all_22_match_spec_table(self):
-        model, _ = D.load(DATA)
+        model, _ = D.load(self.data)
         got = {d.code: (d.name, d.state_id, d.leaid, d.match_basis) for d in model.districts}
         self.assertEqual(len(got), 22)
         self.assertEqual(got["10"], ("Caesar Rodney School District", "DE-10", "1000180", "ccd_state_id"))
@@ -168,7 +177,7 @@ class Matching(unittest.TestCase):
         self.assertEqual(D.match("10", "Other Name", ccd)[3], "name_mismatch")
 
     def test_duplicate_leaid_fails(self):
-        pin, raw = raw_inputs()
+        pin, raw = self.raw_inputs()
         rows = json.loads(raw[D.DE])
         rows.append(dict(rows[0], districtcode="11"))
         ccd_rows = self.ccd()
@@ -193,15 +202,15 @@ class Matching(unittest.TestCase):
         self.assertEqual(R.esc("A & <B>"), "A &amp; &lt;B&gt;")
 
 
-class Outputs(unittest.TestCase):
+class Outputs(DelawareTest):
     def test_committed_tree_matches_build(self):
-        rep, stale = B.run(B.ROOT, DATA, check=True)
+        rep, stale = B.run(B.ROOT, self.data, check=True)
         self.assertEqual(stale, [])
         self.assertEqual(rep["rows"], 22)
         self.assertEqual(rep["sitemap_urls"], 1876)
 
     def test_values_cell_by_cell(self):
-        _, raw = raw_inputs()
+        _, raw = self.raw_inputs()
         src = {str(r["districtcode"]): r for r in json.loads(raw[D.DE])}
         with open(os.path.join(B.ROOT, B.CSV_REL), encoding="utf-8", newline="") as f:
             rows = list(csv.DictReader(f))
@@ -232,7 +241,7 @@ class Outputs(unittest.TestCase):
 
     def test_hub_order_links_and_notice(self):
         hub = B.read(os.path.join(B.ROOT, "de/index.html"))
-        model, _ = D.load(DATA)
+        model, _ = D.load(self.data)
         names = [d.name for d in model.order]
         self.assertEqual(names, sorted(names, key=str.casefold))
         pos = [hub.index(">" + R.esc(n) + "</a>") for n in names]
@@ -256,7 +265,7 @@ class Outputs(unittest.TestCase):
         self.assertTrue(llms.rstrip("\n").splitlines()[-1].startswith("Partial FTE:"))
 
     def test_guard_passes_and_fails_closed(self):
-        self.assertEqual(G.run(B.ROOT, DATA, log=lambda *_: None), [])
+        self.assertEqual(G.run(B.ROOT, self.data, log=lambda *_: None), [])
         with tempfile.TemporaryDirectory() as t:
             site = os.path.join(t, "site")
             shutil.copytree(B.ROOT, site, ignore=shutil.ignore_patterns(".git"))
@@ -264,24 +273,24 @@ class Outputs(unittest.TestCase):
             p = os.path.join(site, "de/index.html")
             s = B.read(p)
             write(p, s.replace(C.NOTICE, "", 1))
-            self.assertTrue(any("notice" in h for h in G.run(site, DATA, log=lambda *_: None)))
+            self.assertTrue(any("notice" in h for h in G.run(site, self.data, log=lambda *_: None)))
             write(p, s.replace(C.ATTRIBUTION.split(" Dataset")[0], "", 1))
-            self.assertTrue(G.run(site, DATA, log=lambda *_: None))
+            self.assertTrue(G.run(site, self.data, log=lambda *_: None))
             write(p, s)
             write(os.path.join(site, "de", "extra.html"), "x")
-            self.assertTrue(any("allowlist" in h for h in G.run(site, DATA, log=lambda *_: None)))
+            self.assertTrue(any("allowlist" in h for h in G.run(site, self.data, log=lambda *_: None)))
             os.remove(os.path.join(site, "de", "extra.html"))
-            shutil.copy(os.path.join(DATA, D.DE), os.path.join(site, D.DE))
-            self.assertTrue(any("raw input" in h for h in G.run(site, DATA, log=lambda *_: None)))
+            shutil.copy(os.path.join(self.data, D.DE), os.path.join(site, D.DE))
+            self.assertTrue(any("raw input" in h for h in G.run(site, self.data, log=lambda *_: None)))
 
 
-class Regressions(unittest.TestCase):
+class Regressions(DelawareTest):
     def meta(self):
         return {"columns": [{"fieldName": k, "dataTypeName": v} for k, v in D.META_FIELDS.items()],
                 "licenseId": "PUBLIC_DOMAIN"}
 
     def test_downloads_check_live_metadata_first(self):
-        pin, raw = raw_inputs()
+        pin, raw = self.raw_inputs()
         good = self.meta()
         license_changed = dict(good, licenseId="CC_BY")
         fields_changed = {"columns": good["columns"][1:], "licenseId": "PUBLIC_DOMAIN"}
@@ -308,7 +317,7 @@ class Regressions(unittest.TestCase):
                             patch.object(D.urllib.request, "urlopen", side_effect=fake):
                         os.environ.pop("K12_DE_DATA_DIR", None)
                         if entry == "tests":
-                            with self.assertRaises(D.BuildError):
+                            with self.assertRaises(D.BuildError), patch.object(H, "_downloads", None):
                                 H.ensure_inputs()
                             self.assertNotIn("K12_DE_DATA_DIR", os.environ)
                         else:
@@ -331,10 +340,14 @@ class Regressions(unittest.TestCase):
                         patch.object(D.urllib.request, "urlopen", side_effect=fake_ok):
                     os.environ.pop("K12_DE_DATA_DIR", None)
                     if entry == "tests":
-                        dest = H.ensure_inputs()
-                        self.assertEqual(D.read_inputs(pin, dest), raw)
-                        H._downloads.cleanup()
-                        H._downloads = None
+                        with patch.object(H, "_downloads", None):
+                            try:
+                                dest = H.ensure_inputs()
+                                self.assertEqual(D.read_inputs(pin, dest), raw)
+                                self.assertNotEqual(dest, self.data)
+                            finally:
+                                if H._downloads is not None:
+                                    H._downloads.cleanup()
                         self.assertFalse(os.path.exists(dest))
                     else:
                         dest = os.path.join(t, "out")
@@ -359,7 +372,7 @@ class Regressions(unittest.TestCase):
 
     def test_release_counts_come_from_committed_data(self):
         from tools.de_site import release
-        pin, raw = raw_inputs()
+        pin, raw = self.raw_inputs()
         with tempfile.TemporaryDirectory() as t:
             site = os.path.join(t, "site")
             os.makedirs(os.path.join(site, "terms"))
@@ -378,7 +391,7 @@ class Regressions(unittest.TestCase):
             for d in B.OWNED_DIRS:
                 self.assertTrue(os.path.isdir(os.path.join(site, d)))
 
-        model, _ = D.load(DATA)
+        model, _ = D.load(self.data)
         model = D.Model(model.districts[:3], pin)
         with tempfile.TemporaryDirectory() as t:
             p = os.path.join(t, B.CSV_REL)
@@ -401,7 +414,7 @@ class Regressions(unittest.TestCase):
             self.assertIn(B.llms_block(3, 3), B.read(os.path.join(site, "llms.txt")))
 
     def test_hub_zero_note_and_mobile_api_labels(self):
-        pin, raw = raw_inputs()
+        pin, raw = self.raw_inputs()
         chrome = R.Chrome(B.ROOT)
         model = D.build_model(pin, raw)
         self.assertNotIn(R.esc(C.ZERO_NOTE), R.hub_page(chrome, model))

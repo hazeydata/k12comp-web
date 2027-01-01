@@ -3,10 +3,11 @@ desktop value label sits on the x-axis line, at the gated content widths: mobile
 charts at 1072 px (1280 viewport). Em box = getBoundingClientRect of the <text>, as in the spec's measurement script.
 
 Needs the Python `playwright` package and a local Chrome (K12_CHROME, default /usr/bin/google-chrome); skipped otherwise. The charts are
-inlined into one local page (no network, no server), one throwaway profile that is removed and the browser closed in `finally`.
+inlined into one local page (no network, no server), one throwaway profile in a short temporary path, independent of TMPDIR, that is removed and the browser closed in `finally`.
 """
 import glob
 import os
+import shutil
 import sys
 import tempfile
 import unittest
@@ -49,18 +50,23 @@ class ChartsInChrome(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.res = {}
-        with tempfile.TemporaryDirectory(prefix="k12-label-edge-browser-") as prof, sync_playwright() as p:
-            ctx = p.chromium.launch_persistent_context(prof, executable_path=CHROME, headless=True, env=dict(os.environ, TMPDIR=prof))
-            try:
-                pg = ctx.new_page()
-                for kind, widths in WIDTHS.items():
-                    for w in widths:
-                        pg.set_viewport_size({"width": w + 32, "height": 900})
-                        pg.set_content(page(kind, w))
-                        pg.evaluate("document.fonts.ready")
-                        cls.res[(kind, w)] = pg.evaluate(JS)
-            finally:
-                ctx.close()
+        prof = tempfile.mkdtemp(prefix="k12b-", dir="/tmp")
+        try:
+            with sync_playwright() as p:
+                ctx = p.chromium.launch_persistent_context(prof, executable_path=CHROME, headless=True, env=dict(os.environ, TMPDIR=prof))
+                try:
+                    pg = ctx.new_page()
+                    for kind, widths in WIDTHS.items():
+                        for w in widths:
+                            pg.set_viewport_size({"width": w + 32, "height": 900})
+                            pg.set_content(page(kind, w))
+                            pg.evaluate("document.fonts.ready")
+                            cls.res[(kind, w)] = pg.evaluate(JS)
+                finally:
+                    ctx.close()
+
+        finally:
+            shutil.rmtree(prof)
 
     def test_no_text_box_leaves_its_chart_and_no_value_label_is_on_the_axis(self):
         for (kind, w), r in self.res.items():
