@@ -1,11 +1,14 @@
+import contextlib
 import csv
 import io
 import json
 import os
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 import zipfile
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -270,6 +273,157 @@ class Outputs(unittest.TestCase):
             os.remove(os.path.join(site, "de", "extra.html"))
             shutil.copy(os.path.join(DATA, D.DE), os.path.join(site, D.DE))
             self.assertTrue(any("raw input" in h for h in G.run(site, DATA, log=lambda *_: None)))
+
+
+class Regressions(unittest.TestCase):
+    def meta(self):
+        return {"columns": [{"fieldName": k, "dataTypeName": v} for k, v in D.META_FIELDS.items()],
+                "licenseId": "PUBLIC_DOMAIN"}
+
+    def test_downloads_check_live_metadata_first(self):
+        pin, raw = raw_inputs()
+        good = self.meta()
+        license_changed = dict(good, licenseId="CC_BY")
+        fields_changed = {"columns": good["columns"][1:], "licenseId": "PUBLIC_DOMAIN"}
+        failures = [
+            ("license", json.dumps(license_changed).encode()),
+            ("fields", json.dumps(fields_changed).encode()),
+            ("invalid json", b"not json"),
+            ("error object", b'{"error": true}'),
+            ("empty", b""),
+            ("network", OSError("unavailable")),
+        ]
+        for label, response in failures:
+            for entry in ("tests", "workflow"):
+                with self.subTest(label=label, entry=entry), tempfile.TemporaryDirectory() as t:
+                    calls = []
+
+                    def fake(url, timeout=None):
+                        calls.append(url)
+                        if isinstance(response, Exception):
+                            raise response
+                        return io.BytesIO(response)
+
+                    with patch.dict(os.environ, {}, clear=False), patch.object(tempfile, "tempdir", t), \
+                            patch.object(D.urllib.request, "urlopen", side_effect=fake):
+                        os.environ.pop("K12_DE_DATA_DIR", None)
+                        if entry == "tests":
+                            with self.assertRaises(D.BuildError):
+                                H.ensure_inputs()
+                            self.assertNotIn("K12_DE_DATA_DIR", os.environ)
+                        else:
+                            with contextlib.redirect_stderr(io.StringIO()):
+                                self.assertEqual(D.main(["--download", os.path.join(t, "out")]), 2)
+                    self.assertEqual(calls, [pin["metadata_url"]])
+                    self.assertEqual(os.listdir(t), [])
+
+        for entry in ("tests", "workflow"):
+            with self.subTest(entry=entry), tempfile.TemporaryDirectory() as t:
+                calls = []
+                payloads = {pin["metadata_url"]: json.dumps(good).encode()}
+                payloads.update({pin["sources"][n]: raw[n] for n in D.INPUTS})
+
+                def fake_ok(url, timeout=None):
+                    calls.append(url)
+                    return io.BytesIO(payloads[url])
+
+                with patch.dict(os.environ, {}, clear=False), patch.object(tempfile, "tempdir", t), \
+                        patch.object(D.urllib.request, "urlopen", side_effect=fake_ok):
+                    os.environ.pop("K12_DE_DATA_DIR", None)
+                    if entry == "tests":
+                        dest = H.ensure_inputs()
+                        self.assertEqual(D.read_inputs(pin, dest), raw)
+                        H._downloads.cleanup()
+                        H._downloads = None
+                        self.assertFalse(os.path.exists(dest))
+                    else:
+                        dest = os.path.join(t, "out")
+                        with contextlib.redirect_stdout(io.StringIO()):
+                            self.assertEqual(D.main(["--download", dest]), 0)
+                        self.assertEqual(D.read_inputs(pin, dest), raw)
+                self.assertEqual(calls, [pin["metadata_url"]] + [pin["sources"][n] for n in D.INPUTS])
+
+        with tempfile.TemporaryDirectory() as t:
+            payloads = {pin["metadata_url"]: json.dumps(good).encode(),
+                        pin["sources"][D.DE]: raw[D.DE] + b" ",
+                        pin["sources"][D.CCD]: raw[D.CCD]}
+            with patch.object(D.urllib.request, "urlopen", side_effect=lambda url, timeout=None: io.BytesIO(payloads[url])):
+                with self.assertRaises(D.BuildError):
+                    D.download(os.path.join(t, "out"))
+            self.assertEqual(os.listdir(t), [])
+
+        workflow = B.read(os.path.join(B.ROOT, ".github", "workflows", "release-build.yml"))
+        section = workflow.split("- name: Fetch pinned Delaware inputs", 1)[1].split("- name: Fetch pinned Washington inputs", 1)[0]
+        self.assertIn('python3 -m tools.de_site.data --download "$d"', section)
+        self.assertNotIn("curl", section)
+
+    def test_release_counts_come_from_committed_data(self):
+        from tools.de_site import release
+        pin, raw = raw_inputs()
+        with tempfile.TemporaryDirectory() as t:
+            site = os.path.join(t, "site")
+            os.makedirs(os.path.join(site, "terms"))
+            for rel in B.SHARED:
+                base = subprocess.run(["git", "-C", B.ROOT, "show", f"{H.DE_BASE}:{rel}"],
+                                      capture_output=True, check=True).stdout
+                text = base.decode("utf-8")
+                if rel in ("terms/index.html", "llms.txt", "index.html"):
+                    text = B.read(os.path.join(B.ROOT, rel))
+                    text = B.strip_shared(rel, text)
+                with open(os.path.join(site, rel), "w", encoding="utf-8", newline="") as f:
+                    f.write(text)
+            release.add(site)
+            out = B.read(os.path.join(site, "llms.txt"))
+            self.assertIn(B.llms_block(22, 22), out)
+            for d in B.OWNED_DIRS:
+                self.assertTrue(os.path.isdir(os.path.join(site, d)))
+
+        model, _ = D.load(DATA)
+        model = D.Model(model.districts[:3], pin)
+        with tempfile.TemporaryDirectory() as t:
+            p = os.path.join(t, B.CSV_REL)
+            os.makedirs(os.path.dirname(p))
+            write(p, R.csv_text(model.rows))
+            source_llms = os.path.join(t, "llms.txt")
+            write(source_llms, B.edit_llms(B.read(os.path.join(B.ROOT, "llms.txt")), 3, 3))
+            os.makedirs(os.path.join(t, "terms"))
+            for rel in ("index.html", "terms/index.html", "sitemap.xml"):
+                shutil.copyfile(os.path.join(B.ROOT, rel), os.path.join(t, rel))
+            for d in B.OWNED_DIRS:
+                os.makedirs(os.path.join(t, d), exist_ok=True)
+            site = os.path.join(t, "site")
+            os.makedirs(os.path.join(site, "terms"))
+            for rel in B.SHARED:
+                text = B.strip_shared(rel, B.read(os.path.join(B.ROOT, rel)))
+                write(os.path.join(site, rel), text)
+            with patch.object(release, "ROOT", t):
+                release.add(site)
+            self.assertIn(B.llms_block(3, 3), B.read(os.path.join(site, "llms.txt")))
+
+    def test_hub_zero_note_and_mobile_api_labels(self):
+        pin, raw = raw_inputs()
+        chrome = R.Chrome(B.ROOT)
+        model = D.build_model(pin, raw)
+        self.assertNotIn(R.esc(C.ZERO_NOTE), R.hub_page(chrome, model))
+        rows = json.loads(raw[D.DE])
+        rows[0]["average_federal_salary"] = "0"
+        hidden = D.build_model(pin, {**raw, D.DE: json.dumps(rows).encode()})
+        self.assertNotIn("de-zero-note", R.hub_page(chrome, hidden))
+        rows[0]["average_total_salary"] = "0"
+        rows[0]["educators_fte"] = "0"
+        rows[1]["educators_fte"] = "0"
+        zero = D.build_model(pin, {**raw, D.DE: json.dumps(rows).encode()})
+        hub = R.hub_page(chrome, zero)
+        note = f'<p class="note de-zero-note">{R.esc(C.ZERO_NOTE)}</p>'
+        self.assertEqual(hub.count(note), 1)
+        self.assertIn("</table></div>" + note, hub)
+        self.assertLess(hub.index(note), hub.index("de-attribution"))
+        css = R.css_mobile()
+        for i, label in enumerate(("JSON file", "District or agency", "Page"), 1):
+            self.assertIn(f'.de-scroll>table.api-files tbody td:nth-of-type({i})::before{{content:"{label}"}}', css)
+        for i, label in enumerate(C.HUB_COLS[1:], 1):
+            self.assertIn(f'.de-scroll>table.de-districts tbody td:nth-of-type({i})::before{{content:"{label}"}}', css)
+        self.assertIn(css, B.read(os.path.join(B.ROOT, "de", "de.css")))
 
 
 if __name__ == "__main__":

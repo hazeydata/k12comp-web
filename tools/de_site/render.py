@@ -20,7 +20,7 @@ def css_mobile():
     out = []
     for cls, cols in (("de-districts", C.HUB_COLS), ("de-sup", (C.SUP_FIELD_H, C.SUP_VALUE_H)), ("api-files", C.API_COLS)):
         t = f".de-scroll>table.{cls}"
-        labels = "".join(f'{t} tbody td:nth-of-type({i})::before{{content:"{c}"}}' for i, c in enumerate(cols[1:], 1))
+        labels = "".join(f'{t} tbody td:nth-of-type({i})::before{{content:"{c}"}}' for i, c in enumerate(cols if cls == "api-files" else cols[1:], 1))
         out.append(
             ".de-scroll:has(>table." + cls + "){max-height:none;overflow:visible;border:0;border-radius:0}"
             f"{t},{t} tbody,{t} tr,{t} th,{t} td{{display:block;width:auto;box-sizing:border-box}}"
@@ -202,12 +202,16 @@ def hub_page(chrome, model):
     for i, h in enumerate(C.HUB_COLS):
         numeric = ' class="num"' if i in C.HUB_NUMERIC_COLS else ""
         heads.append(f'<th role="columnheader" scope="col"{numeric}>{esc(h)}</th>')
+    zero = ""
+    if any(is_zero(d.row[k]) for d in model.order for k in ("de_average_total_salary", "de_educators_fte")):
+        zero = f'<p class="note de-zero-note">{esc(C.ZERO_NOTE)}</p>'
     dl = C.DL_LINE.format(json='<a href="/api/v1/de/">/api/v1/de/</a>', csv=f'<a href="{CSV_URL}">CSV</a>')
     main = (f"<h1>{esc(C.HUB_H1)}</h1><p class=\"sub\">{esc(C.HUB_SUB)}</p>" + notices()
             + f'<p class="note">{esc(C.HUB_COUNTS.format(n=c["districts"], rows=c["rows"], matched=c["matched_districts"], unmatched=c["unmatched_districts"]))}</p>'
             + '<div class="table-wrap de-scroll" tabindex="0" role="region" aria-label="Delaware districts and agencies">'
             '<table class="de-districts" role="table" aria-label="Delaware districts and agencies">'
             f'<thead role="rowgroup"><tr role="row">{"".join(heads)}</tr></thead><tbody role="rowgroup">{rows}</tbody></table></div>'
+            + zero
             + attribution_html()
             + f'<section aria-labelledby="dl"><h2 id="dl">{esc(C.DL_H2)}</h2><p>{dl}</p></section>')
     ds = dataset_ld(C.DATASET_NAME, [

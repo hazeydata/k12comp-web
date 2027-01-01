@@ -1,4 +1,5 @@
 import argparse
+import csv
 import os
 import shutil
 import sys
@@ -32,7 +33,12 @@ def add(site):
     result["terms/index.html"] = B.edit_terms(current["terms/index.html"])
     if terms not in result["terms/index.html"]:
         raise ValueError("terms/index.html: Delaware section differs")
-    result["llms.txt"] = B.edit_llms(current["llms.txt"], 0, 0)
+    with open(os.path.join(ROOT, B.CSV_REL), encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(f))
+    if not rows:
+        raise ValueError(f"{B.CSV_REL}: no Delaware rows")
+    districts = {r["de_districtcode"] for r in rows}
+    result["llms.txt"] = B.edit_llms(current["llms.txt"], len(districts), len(rows))
     if llms_block not in result["llms.txt"]:
         raise ValueError("llms.txt: Delaware block differs")
     old_sm = current["sitemap.xml"]

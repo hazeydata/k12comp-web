@@ -306,7 +306,7 @@ def run(site, data_dir, repo=ROOT, log=print):
             host = re.sub(r"(?i)^https?://", "", u).split("/")[0].lower()
             if host in existing_hosts or host == "k12comp.com":
                 continue
-            if u in allowed_urls or u.rstrip("/") in {a.rstrip("/") for a in allowed_urls}:
+            if u in allowed_urls:
                 continue
             if host == "nces.ed.gov" and u == C.CCD_URL:
                 continue

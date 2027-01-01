@@ -1,9 +1,7 @@
 import re
-import hashlib
 import os
 import sys
 import tempfile
-import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
@@ -11,28 +9,27 @@ from tools.de_site import build as B  # noqa: E402
 from tools.de_site import data as D  # noqa: E402
 
 
+_downloads = None
+
+
 def ensure_inputs():
+    global _downloads
     d = os.environ.get("K12_DE_DATA_DIR")
     if d:
         if not all(os.path.isfile(os.path.join(d, n)) for n in D.INPUTS):
             raise RuntimeError("no DE inputs in K12_DE_DATA_DIR; the DE tests do not skip")
         return d
-    pin = D.load_pin()
-    dest = os.path.join(tempfile.gettempdir(), "k12-de-inputs")
-    os.makedirs(dest, mode=0o700, exist_ok=True)
-    for name in D.INPUTS:
-        path = os.path.join(dest, name)
-        if os.path.isfile(path):
-            with open(path, "rb") as f:
-                if hashlib.sha256(f.read()).hexdigest() == pin["files"][name]:
-                    continue
-        urllib.request.urlretrieve(pin["sources"][name], path)
-        with open(path, "rb") as f:
-            got = hashlib.sha256(f.read()).hexdigest()
-        if got != pin["files"][name]:
-            raise RuntimeError(f"downloaded {name} does not match the pinned sha256")
+    _downloads = tempfile.TemporaryDirectory(prefix="k12-de-inputs-")
+    dest = _downloads.name
+    try:
+        D.download(dest)
+    except BaseException:
+        _downloads.cleanup()
+        _downloads = None
+        raise
     os.environ["K12_DE_DATA_DIR"] = dest
     return dest
+
 
 DE_PATH = re.compile(r"de/index\.html|de/de\.css|de/[a-z0-9-]+-(?:\d{7}|\d+-unmatched)/index\.html"
                      r"|api/v1/de/(?:\d{7}|index)\.json|api/v1/de/unmatched/[a-z0-9-]+-\d+\.json|api/v1/de/index\.html"

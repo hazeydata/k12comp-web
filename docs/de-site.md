@@ -15,7 +15,7 @@ Both inputs stay outside the repository, in a private directory. The build hashe
 
 Pins, `build_date` and `retrieved_at` are in `tools/de_site/pin.json`. The inputs are never committed or uploaded as artifacts.
 
-Before downloading, the release workflow reads the dataset metadata at https://data.delaware.gov/api/views/rv4m-vy79.json and calls `tools.de_site.data.check_metadata`. It stops if the field names, field types or the `PUBLIC_DOMAIN` license differ.
+The release workflow and the CI and local tests download inputs through `tools.de_site.data.download`. Before downloading either input, it reads the live dataset metadata at https://data.delaware.gov/api/views/rv4m-vy79.json and calls `check_metadata`. It downloads nothing if the metadata cannot be read or is invalid, or if the field names, field types or the `PUBLIC_DOMAIN` license differ. It then checks both input files against their pinned hashes before saving either one.
 
 ## Commands
 
@@ -23,11 +23,12 @@ Before downloading, the release workflow reads the dataset metadata at https://d
 python3 -m tools.de_site.build --data-dir <dir holding the two pinned files>
 python3 -m tools.de_site.build --data-dir <dir> --check
 python3 tools/de_release_guard.py --data-dir <dir>
+python3 -m tools.de_site.data --download <dir>
 ```
 
 `--data-dir` defaults to `K12_DE_DATA_DIR`. `--check` writes nothing and exits 1 if a Delaware output is missing or stale. The guard exits 0 on PASS, 1 on hits, and 2 if it cannot run. It never deploys.
 
-Tests read `K12_DE_DATA_DIR`. If it is unset, they download the public pinned inputs into the temp directory and check both hashes. They fail, and never skip, when an input is missing or differs.
+Tests read `K12_DE_DATA_DIR`. If it is unset, they download the public pinned inputs into a private temp directory through `tools.de_site.data.download`. That directory is removed when the test process exits. Local builds and guards reading a supplied directory do not download anything.
 
 ## Data contract
 
@@ -48,7 +49,7 @@ CCD rows with `ST` = `DE` and `LEAID` starting with `10` are joined on `ST_LEAID
 ## Outputs
 
 - `/de/` hub, sorted by district name, one link per district or agency.
-- `/de/de.css`, the Delaware-only stylesheet. At widths up to 640 px the hub, district and API tables stack as labelled cards.
+- `/de/de.css`, the Delaware-only stylesheet. At widths up to 640 px the hub, district and API tables stack as labelled cards. Each API card labels its three cells "JSON file", "District or agency" and "Page". Each hub or district table that contains a published zero has one zero note below the table.
 - Matched district page `/de/<slug>-<leaid>/` and JSON `/api/v1/de/<leaid>.json`.
 - Unmatched district page `/de/<slug>-<de_districtcode>-unmatched/` and JSON `/api/v1/de/unmatched/<slug>-<de_districtcode>.json`.
 - `/api/v1/de/index.json` and `/api/v1/de/index.html`.
@@ -61,8 +62,8 @@ Human-facing copy that the spec does not fix is a flagged slot, `[COPY SLOT: wri
 
 ## Guards and release
 
-`tools/de_release_guard.py` allows only the Delaware paths above, compares every Delaware output with a fresh build, checks base files against `a2629b65` after removing the Delaware additions from the shared files, checks values against the source, and scans for the notice, attribution, prohibited claims, dropped fields, box paths and unlisted external URLs.
+`tools/de_release_guard.py` allows only the Delaware paths above, compares every Delaware output with a fresh build, checks base files against `a2629b65` after removing the Delaware additions from the shared files, checks values against the source, and scans for the notice, attribution, prohibited claims, dropped fields, box paths and unlisted external URLs. Delaware-only source URLs must match the allowed URLs exactly, including any trailing slash.
 
 The Illinois guard and the Washington guard allow the exact Delaware paths. Both remove the Delaware additions from the shared files before comparing them with their base. The Illinois guard also allows only the exact Delaware steps added to `.github/workflows/release-build.yml`.
 
-`.github/workflows/release-build.yml` fetches and hash-checks the Delaware inputs, runs the Delaware guard, and adds the committed Delaware files to the artifact with `python3 -m tools.de_site.release --site <artifact>` after the Washington files.
+`.github/workflows/release-build.yml` checks live metadata and license, then fetches and hash-checks the Delaware inputs through `python3 -m tools.de_site.data --download`. It runs the Delaware guard and adds the committed Delaware files to the artifact with `python3 -m tools.de_site.release --site <artifact>` after the Washington files. The release step counts the districts and rows in the committed Delaware CSV to generate the `llms.txt` block, and stops if that block differs from the committed one.

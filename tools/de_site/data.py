@@ -1,10 +1,14 @@
+import argparse
 import csv
 import hashlib
+import http.client
 import io
 import json
 import os
 import re
+import sys
 import unicodedata
+import urllib.request
 import zipfile
 from decimal import Decimal, InvalidOperation
 
@@ -92,6 +96,30 @@ def check_metadata(meta):
     if meta.get("licenseId") != "PUBLIC_DOMAIN":
         raise BuildError("dataset license is no longer PUBLIC_DOMAIN")
     return True
+
+
+def download(dest):
+    pin = load_pin()
+    try:
+        with urllib.request.urlopen(pin["metadata_url"], timeout=60) as resp:
+            meta = json.loads(resp.read().decode("utf-8"))
+    except (OSError, ValueError, KeyError, http.client.HTTPException):
+        raise BuildError("could not read live dataset metadata") from None
+    check_metadata(meta)
+    downloaded = {}
+    for name in INPUTS:
+        try:
+            with urllib.request.urlopen(pin["sources"][name], timeout=120) as resp:
+                raw = resp.read()
+        except (OSError, ValueError, http.client.HTTPException):
+            raise BuildError(f"could not download {name}") from None
+        if sha256_hex(raw) != pin["files"][name]:
+            raise BuildError(f"downloaded {name} does not match the pinned sha256")
+        downloaded[name] = raw
+    os.makedirs(dest, mode=0o700, exist_ok=True)
+    for name, raw in downloaded.items():
+        with open(os.path.join(dest, name), "wb") as f:
+            f.write(raw)
 
 
 def selected(r):
@@ -272,3 +300,20 @@ def load(data_dir, pin_path=None, expect_rows=EXPECTED_ROWS):
     pin = load_pin(pin_path)
     raw = read_inputs(pin, data_dir)
     return build_model(pin, raw, expect_rows), raw
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="Download pinned Delaware inputs after checking live metadata and license.")
+    ap.add_argument("--download", required=True, metavar="DIR")
+    a = ap.parse_args(argv)
+    try:
+        download(a.download)
+    except BuildError as e:
+        print(f"de_site download FAILED: {e}", file=sys.stderr)
+        return 2
+    print("Downloaded Delaware inputs after checking live metadata, license and input hashes.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
