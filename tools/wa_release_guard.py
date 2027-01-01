@@ -19,6 +19,9 @@ from tools.wa_site import data as D  # noqa: E402
 BASE = "a82910e2c0bbe55e13b349e886e64b451d4d0376"
 SHARED = B.SHARED
 JEKYLL_EXCLUDE = {"docs", "tests", "tools", "Gemfile", "Gemfile.lock", "node_modules", "vendor"}
+DE_PATHS = re.compile(r"de/index\.html|de/de\.css|de/[a-z0-9-]+-(?:\d{7}|\d+-unmatched)/index\.html"
+                      r"|api/v1/de/\d{7}\.json|api/v1/de/unmatched/[a-z0-9-]+-\d+\.json|api/v1/de/index\.json"
+                      r"|api/v1/de/index\.html|data/de/de-superintendent-average-salary-2024-25\.csv")
 WA_PATHS = re.compile(r"wa/index\.html|wa/wa\.css|wa/[a-z0-9-]+-(?:\d{7}|unmatched)/index\.html|api/v1/wa/\d{7}\.json"
                       r"|api/v1/wa/unmatched/[a-z0-9-]+\.json|api/v1/wa/index\.json|api/v1/wa/index\.html"
                       r"|data/wa/wa-superintendent-2025-26\.csv")
@@ -192,6 +195,8 @@ def run(site, data_dir, repo=ROOT, log=print, manual_path=None):
         if p.startswith(("wa/", "wa", "api/v1/wa", "data/wa")) and p not in base_pub:
             if not WA_PATHS.fullmatch(p):
                 hits.append(f"{p}: path not on the Washington allowlist")
+        elif DE_PATHS.fullmatch(p):
+            continue
         elif p not in base_pub:
             hits.append(f"{p}: unexpected published path (not in the base commit and not a Washington path)")
     wa_files = [p for p in pub if WA_PATHS.fullmatch(p)]
@@ -206,7 +211,8 @@ def run(site, data_dir, repo=ROOT, log=print, manual_path=None):
         now = read(site, p)
         if p in SHARED:
             t = now.decode("utf-8")
-            now = B.strip_shared(p, t).encode("utf-8")
+            from tools.de_site import build as DEB
+            now = B.strip_shared(p, DEB.strip_shared(p, t)).encode("utf-8")
         if p not in base_pub and p not in SHARED:
             continue
         if now != blobs[p]:

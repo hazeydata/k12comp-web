@@ -11,6 +11,7 @@ import sys
 import tempfile
 import unittest
 import k12_wa_helpers as WA
+import k12_de_helpers as DE  # noqa: E402  (K12-DE-SITE-001)
 import zipfile
 import xml.etree.ElementTree as ET
 
@@ -345,13 +346,13 @@ class Pages(unittest.TestCase):
         old = re.findall(r"<loc>([^<]+)</loc>", base)
         new = re.findall(r"<loc>([^<]+)</loc>", sm)
         self.assertEqual(len(old), 1581)
-        self.assertEqual([u for u in new if not u.startswith(C.SITE + "/wa/")], old)
+        self.assertEqual([u for u in new if not u.startswith((C.SITE + "/wa/", C.SITE + "/de/"))], old)  # K12-DE-SITE-001
         self.assertEqual({u for u in new if u.startswith(C.SITE + "/wa/")}, {C.SITE + "/wa/"} | {C.SITE + d.path for d in m.order})
         self.assertIn('<a href="/wa/">', rd("index.html"))
         self.assertTrue(rd("llms.txt").rstrip("\n").splitlines()[-1].startswith("Partial FTE:"))
         for rel in B.SHARED:
             b = subprocess.run(["git", "-C", ROOT, "show", f"{BASE}:{rel}"], capture_output=True, check=True).stdout.decode()
-            self.assertEqual(B.strip_shared(rel, rd(rel)), b, rel)
+            self.assertEqual(B.strip_shared(rel, DE.undo_de(rel, rd(rel))), b, rel)  # K12-DE-SITE-001: Delaware additions undone first
 
     def test_check_mode_and_determinism(self):
         rep, stale = B.run(ROOT, data_dir(), check=True)
@@ -367,11 +368,13 @@ class Pages(unittest.TestCase):
             B.run(site, data_dir())
             self.assertEqual(snapshot(site), first)
             for rel in first:
+                if DE.is_de_path(rel):
+                    continue
                 if not rel.startswith(("tools/", "tests/", "docs/", ".github/")) and os.path.isfile(os.path.join(ROOT, *rel.split("/"))):
                     with open(os.path.join(site, *rel.split("/")), "rb") as f:
                         a = f.read()
                     with open(os.path.join(ROOT, *rel.split("/")), "rb") as f:
-                        self.assertEqual(a, f.read(), rel)
+                        self.assertEqual(a, DE.undo_de(rel, f.read()), rel)  # K12-DE-SITE-001: Delaware additions undone
             p = os.path.join(site, "wa", "index.html")
             with open(p, "a", encoding="utf-8") as f:
                 f.write(" ")

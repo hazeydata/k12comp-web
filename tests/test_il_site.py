@@ -22,6 +22,7 @@ import xml.etree.ElementTree as ET
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import il_site_helpers as H  # noqa: E402
 import k12_wa_helpers as WA  # noqa: E402  (K12-WA-SITE-001: WA files and the WA additions to /, /terms/, llms.txt and sitemap.xml)
+import k12_de_helpers as DE  # noqa: E402  (K12-DE-SITE-001: DE files and the DE additions to /, /terms/, llms.txt and sitemap.xml)
 from tools.il_site import build as B  # noqa: E402
 from tools.il_site import copy as C  # noqa: E402
 from tools.il_site import data as D  # noqa: E402
@@ -133,7 +134,7 @@ class AC1Pinned(unittest.TestCase):
         self.assertEqual(rc, 0, out.getvalue())
         rep = json.loads(out.getvalue()[:out.getvalue().rindex("}") + 1])
         self.assertEqual((rep["districts"], rep["district_pages"], rep["api_files"], rep["sitemap_urls"], rep["stale"]),
-                         (969, 969, 969, 1853, 0))  # K12-WA-SITE-001: + /wa/ + 271
+                         (969, 969, 969, 1876, 0))  # K12-WA-SITE-001: + /wa/ + 271
         self.assertEqual(rep["inputs_sha256"], {D.SUP: SUP_SHA, D.TSS: TSS_SHA})
 
     def test_the_build_reads_only_the_two_pinned_files(self):
@@ -463,7 +464,7 @@ class AC11to14SiteWide(Fixture):
         changed = sorted(p for p in blobs if os.path.isfile(os.path.join(ROOT, *p.split("/"))) and H.rb(p) != blobs[p])
         allowed = set(G.SHARED) | {"tools/nj_history_release_guard.py"}  # + this ticket's test allowances (tests/)
         changed = [p for p in changed if not (p == G.WA_RELEASE and G.strip_wa_release(p, H.rb(p)) == blobs[p])]  # K12-WA-SITE-001: exact release workflow additions
-        self.assertEqual([p for p in changed if p not in allowed and not p.startswith("tests/") and not WA.is_wa_path(p)], [])  # K12-WA-SITE-001
+        self.assertEqual([p for p in changed if p not in allowed and not p.startswith("tests/") and not (WA.is_wa_path(p) or DE.is_de_path(p))], [])  # K12-WA-SITE-001
         for p in G.SHARED:
             self.assertIn(p, changed)
         for p in blobs:
@@ -476,8 +477,8 @@ class AC11to14SiteWide(Fixture):
             return [(u.find("s:loc", ns).text, u.find("s:lastmod", ns).text) for u in ET.fromstring(xml).findall("s:url", ns)]
         old, new = urls(H.at_base("sitemap.xml")), urls(H.rb("sitemap.xml"))
         self.assertEqual(len(old), 611)
-        self.assertEqual(len(new), 1853)  # K12-WA-SITE-001: + /wa/ + 271
-        self.assertEqual([e for e in new if not e[0].startswith((H.SITE + "/il/", H.SITE + "/wa/"))], old)
+        self.assertEqual(len(new), 1876)  # K12-WA-SITE-001: + /wa/ + 271; K12-DE-SITE-001: + /de/ + 22
+        self.assertEqual([e for e in new if not e[0].startswith((H.SITE + "/il/", H.SITE + "/wa/", H.SITE + "/de/"))], old)  # K12-DE-SITE-001
         il = {u for u, _ in new if u.startswith(H.SITE + "/il/")}
         self.assertEqual(il, {H.SITE + "/il/"} | {H.SITE + "/" + rel[:-len("index.html")] for rel in self.pages.values()})
         self.assertTrue(all(d == D.load_pin()["build_date"] for u, d in new if u in il))
@@ -492,7 +493,7 @@ class AC11to14SiteWide(Fixture):
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
             rc = NJI.main([ROOT, "--check"])
         self.assertEqual(rc, 0, out.getvalue())
-        self.assertIn("21 county hubs, 586 districts, 24 disambiguated titles, 1853 sitemap URLs; 0 files stale", out.getvalue())  # K12-WA-SITE-001
+        self.assertIn("21 county hubs, 586 districts, 24 disambiguated titles, 1876 sitemap URLs; 0 files stale", out.getvalue())  # K12-WA-SITE-001
         out = io.StringIO()
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
             rc = NJF.main(["--check"])
@@ -516,7 +517,7 @@ class AC11to14SiteWide(Fixture):
         self.assertEqual(home.count('<a href="/il/">'), 1)
         llms = H.rd("llms.txt")
         self.assertTrue(llms.startswith(C.LLMS_HEAD + "\n"))
-        self.assertEqual(B.strip_llms(WA.undo("llms.txt", llms)).encode(), H.at_base("llms.txt"))  # K12-WA-SITE-001
+        self.assertEqual(B.strip_llms(WA.undo("llms.txt", DE.undo_de("llms.txt", llms))).encode(), H.at_base("llms.txt"))  # K12-WA-SITE-001
         titles = collections.Counter(re.findall(r"<title>([^<]*)</title>", H.rd(rel))[0] for rel in self.pages.values())
         self.assertEqual(max(titles.values()), 1)
         for rel in self.pages.values():
@@ -526,7 +527,7 @@ class AC11to14SiteWide(Fixture):
 
     def test_shared_edits_are_idempotent_and_strippable(self):
         for rel, strip in (("index.html", B.strip_home), ("terms/index.html", B.strip_terms), ("llms.txt", B.strip_llms)):
-            self.assertEqual(strip(WA.undo(rel, H.rd(rel))).encode(), H.at_base(rel), rel)  # K12-WA-SITE-001
+            self.assertEqual(strip(WA.undo(rel, DE.undo_de(rel, H.rd(rel)))).encode(), H.at_base(rel), rel)  # K12-WA-SITE-001
         self.assertEqual(B.edit_home(H.rd("index.html"), 969), H.rd("index.html"))
         self.assertEqual(B.edit_terms(H.rd("terms/index.html")), H.rd("terms/index.html"))
         self.assertEqual(B.edit_llms(H.rd("llms.txt"), 969), H.rd("llms.txt"))
@@ -547,7 +548,7 @@ class AC11to14SiteWide(Fixture):
             self.assertFalse(os.path.exists(os.path.join(site, "il", "stray-1799999")))
             for rel in ["il/index.html", "api/v1/il/index.json", "data/il/il-teacher-salary-study.csv", *G.SHARED,
                         *list(self.pages.values())[:25]]:
-                self.assertEqual(WA.undo(rel, H.rb(rel, site)), WA.undo(rel, H.rb(rel)), rel)  # K12-WA-SITE-001: WA additions undone on both sides
+                self.assertEqual(WA.undo(rel, DE.undo_de(rel, H.rb(rel, site))), WA.undo(rel, DE.undo_de(rel, H.rb(rel))), rel)  # K12-WA-SITE-001: WA additions undone on both sides
 
 
 class AC16Layout(Fixture):

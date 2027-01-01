@@ -22,6 +22,7 @@ import k12_upkeep_helpers as upkeep  # noqa: E402  (K12-NJ-UPKEEP-001: chart3 mo
 import k12_indexing_helpers as X  # noqa: E402  (K12-INDEXING-001: breadcrumb, peers, titles, /nj/ h1 and county list)
 import k12_il_helpers as IL  # noqa: E402  (K12-IL-SITE-001: the IL block at the top of llms.txt)
 import k12_wa_helpers as WA  # noqa: E402  (K12-WA-SITE-001: WA files and the WA additions to /, /terms/, llms.txt and sitemap.xml)
+import k12_de_helpers as DE  # noqa: E402  (K12-DE-SITE-001: DE files and the DE additions to /, /terms/, llms.txt and sitemap.xml)
 import nj_fte_marks as N  # noqa: E402
 import nj_mobile_chart_fit as F  # noqa: E402
 import nj_chart_label_edge as E  # noqa: E402  (K12-CHART-LABEL-EDGE-001: header and axis rule)
@@ -135,7 +136,8 @@ class Recount(unittest.TestCase):
     def test_json_and_data_are_byte_identical_to_main(self):
         out = subprocess.run(["git", "-C", ROOT, "diff", "--name-only", BASE, "--", "api", "data", "nj/history"], capture_output=True, check=True, text=True)
         changed = [p for p in out.stdout.split() if not (p.startswith(("api/v1/il/", "data/il/")) and IL.is_il_path(p))
-                   and not (p.startswith(("api/v1/wa/", "data/wa/")) and WA.is_wa_path(p))]  # K12-WA-SITE-001  # K12-IL-SITE-001
+                   and not (p.startswith(("api/v1/wa/", "data/wa/")) and WA.is_wa_path(p))
+                   and not (p.startswith(("api/v1/de/", "data/de/")) and DE.is_de_path(p))]  # K12-WA-SITE-001  # K12-IL-SITE-001  # K12-DE-SITE-001
         self.assertEqual(changed, list(deadlink.API_HISTORY_FILES))  # K12-NJ-DEADLINK-001 + K12-UPKEEP-002: URL-only, pinned in those tests
         for rel in deadlink.API_HISTORY_FILES:
             self.assertEqual(deadlink.undo(rt(rel)), at_base(rel), rel)
@@ -208,7 +210,7 @@ class Strings(unittest.TestCase):
     @needs_git
     def test_about_and_llms_change_only_by_the_insert(self):
         self.assertEqual(rt("about/index.html").replace(N.ABOUT_BLOCK, ""), at_base("about/index.html"))
-        self.assertEqual(IL.undo("llms.txt", WA.undo("llms.txt", rt("llms.txt"))), at_base("llms.txt") + N.LLMS_LINE + "\n")  # K12-IL-SITE-001's block at the top undone
+        self.assertEqual(IL.undo("llms.txt", WA.undo("llms.txt", DE.undo_de("llms.txt", rt("llms.txt")))), at_base("llms.txt") + N.LLMS_LINE + "\n")  # K12-IL-SITE-001's block at the top undone
 
     def test_copy_packet_when_present(self):
         packet = os.environ.get("K12_FTE_COPY_PACKET", "")  # path to the approved writing copy-packet.md (sha256 abd37602...), if available
@@ -754,7 +756,7 @@ class Fixtures(unittest.TestCase):
                 got = rdf(os.path.join(tmp, rel))
                 if rel.endswith(".svg"):
                     got = E.convert(rel, got)  # K12-CHART-LABEL-EDGE-001: the chain's last step (headroom header, axis rule)
-                self.assertEqual(got, IL.undo(rel.replace(os.sep, "/"), WA.undo(rel.replace(os.sep, "/"), X.undo(rel.replace(os.sep, "/"), rt(rel.replace(os.sep, "/"))))), rel)  # K12-INDEXING-001 markup and K12-IL-SITE-001's llms.txt block undone
+                self.assertEqual(got, IL.undo(rel.replace(os.sep, "/"), WA.undo(rel.replace(os.sep, "/"), DE.undo_de(rel.replace(os.sep, "/"), X.undo(rel.replace(os.sep, "/"), rt(rel.replace(os.sep, "/")))))), rel)  # K12-INDEXING-001 markup and K12-IL-SITE-001's llms.txt block undone
 
 
 class Docs(unittest.TestCase):

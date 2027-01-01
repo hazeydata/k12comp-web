@@ -1,0 +1,15 @@
+{
+  "build_date": "2027-01-01",
+  "files": {
+    "de-superintendent-2025.json": "7ca6206152038578dc2ac78943fb7c189d5823332e1eb2595070c47de5f9c41b",
+    "ccd_lea_029_2526_w_0a_050626.zip": "376539484b400c0c6d72d100766dc7acacc8725f464556062e2920b3a9b6a64c"
+  },
+  "retrieved_at": "2027-01-01T17:35:00Z",
+  "school_year": "2024-25",
+  "sources": {
+    "ccd_lea_029_2526_w_0a_050626.zip": "https://nces.ed.gov/ccd/data/zip/ccd_lea_029_2526_w_0a_050626.zip",
+    "de-superintendent-2025.json": "https://data.delaware.gov/resource/rv4m-vy79.json?%24select=schoolyear%2Cdistrictcode%2Cdistrict%2Cschoolcode%2Corganization%2Cstaff_type%2Cstaff_category%2Cjob_classification%2Csubgroup%2Cexperience%2Ceducators_fte%2Caverage_total_salary%2Caverage_state_salary%2Caverage_local_salary%2Caverage_federal_salary&%24where=schoolyear%3D%272025%27+AND+job_classification%3D%27Superintendent%27+AND+districtcode%21%3D0+AND+schoolcode%3D0+AND+subgroup%3D%27All+Educators%27+AND+experience%3D%27ALL%27&%24order=districtcode&%24limit=50000"
+  },
+  "metadata_url": "https://data.delaware.gov/api/views/rv4m-vy79.json",
+  "spec_sha256": "b14e112dc62b54a20a733564669d945d3f3fefa954e41e3748da3f19d58adbe7"
+}

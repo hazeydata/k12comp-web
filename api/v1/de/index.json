@@ -1,0 +1,167 @@
+{
+ "count": 22,
+ "dataset_url": "https://data.delaware.gov/Education/Educator-Average-Salary/rv4m-vy79",
+ "de_attribution": "Source: Delaware Department of Education, Educator Average Salary, via the Delaware Open Data Portal (https://data.delaware.gov/Education/Educator-Average-Salary/rv4m-vy79). Dataset license: Public Domain. K12Comp Delaware 2024-25 average superintendent salaries: filtered to district-level overall Superintendent rows; demographic and unused fields removed; NCES CCD 2025-26 LEAIDs added. Data provided as is; no endorsement by the State of Delaware is implied.",
+ "files": [
+  {
+   "de_districtcode": "85",
+   "district": "Academy of Dover Charter School",
+   "nces_leaid": "1000017",
+   "page": "/de/academy-of-dover-charter-school-1000017/",
+   "url": "/api/v1/de/1000017.json"
+  },
+  {
+   "de_districtcode": "29",
+   "district": "Appoquinimink School District",
+   "nces_leaid": "1000080",
+   "page": "/de/appoquinimink-school-district-1000080/",
+   "url": "/api/v1/de/1000080.json"
+  },
+  {
+   "de_districtcode": "31",
+   "district": "Brandywine School District",
+   "nces_leaid": "1001240",
+   "page": "/de/brandywine-school-district-1001240/",
+   "url": "/api/v1/de/1001240.json"
+  },
+  {
+   "de_districtcode": "10",
+   "district": "Caesar Rodney School District",
+   "nces_leaid": "1000180",
+   "page": "/de/caesar-rodney-school-district-1000180/",
+   "url": "/api/v1/de/1000180.json"
+  },
+  {
+   "de_districtcode": "17",
+   "district": "Cape Henlopen School District",
+   "nces_leaid": "1000170",
+   "page": "/de/cape-henlopen-school-district-1000170/",
+   "url": "/api/v1/de/1000170.json"
+  },
+  {
+   "de_districtcode": "70",
+   "district": "Charter School of Wilmington",
+   "nces_leaid": "1000004",
+   "page": "/de/charter-school-of-wilmington-1000004/",
+   "url": "/api/v1/de/1000004.json"
+  },
+  {
+   "de_districtcode": "33",
+   "district": "Christina School District",
+   "nces_leaid": "1000200",
+   "page": "/de/christina-school-district-1000200/",
+   "url": "/api/v1/de/1000200.json"
+  },
+  {
+   "de_districtcode": "34",
+   "district": "Colonial School District",
+   "nces_leaid": "1000230",
+   "page": "/de/colonial-school-district-1000230/",
+   "url": "/api/v1/de/1000230.json"
+  },
+  {
+   "de_districtcode": "37",
+   "district": "Delmar School District",
+   "nces_leaid": "1000270",
+   "page": "/de/delmar-school-district-1000270/",
+   "url": "/api/v1/de/1000270.json"
+  },
+  {
+   "de_districtcode": "9606",
+   "district": "First State Montessori Academy",
+   "nces_leaid": "1000054",
+   "page": "/de/first-state-montessori-academy-1000054/",
+   "url": "/api/v1/de/1000054.json"
+  },
+  {
+   "de_districtcode": "36",
+   "district": "Indian River School District",
+   "nces_leaid": "1000680",
+   "page": "/de/indian-river-school-district-1000680/",
+   "url": "/api/v1/de/1000680.json"
+  },
+  {
+   "de_districtcode": "15",
+   "district": "Lake Forest School District",
+   "nces_leaid": "1000790",
+   "page": "/de/lake-forest-school-district-1000790/",
+   "url": "/api/v1/de/1000790.json"
+  },
+  {
+   "de_districtcode": "16",
+   "district": "Laurel School District",
+   "nces_leaid": "1000810",
+   "page": "/de/laurel-school-district-1000810/",
+   "url": "/api/v1/de/1000810.json"
+  },
+  {
+   "de_districtcode": "18",
+   "district": "Milford School District",
+   "nces_leaid": "1001080",
+   "page": "/de/milford-school-district-1001080/",
+   "url": "/api/v1/de/1001080.json"
+  },
+  {
+   "de_districtcode": "38",
+   "district": "New Castle County Vocational-Technical School District",
+   "nces_leaid": "1001280",
+   "page": "/de/new-castle-county-vocational-technical-school-district-1001280/",
+   "url": "/api/v1/de/1001280.json"
+  },
+  {
+   "de_districtcode": "39",
+   "district": "POLYTECH School District",
+   "nces_leaid": "1000750",
+   "page": "/de/polytech-school-district-1000750/",
+   "url": "/api/v1/de/1000750.json"
+  },
+  {
+   "de_districtcode": "32",
+   "district": "Red Clay Consolidated School District",
+   "nces_leaid": "1001300",
+   "page": "/de/red-clay-consolidated-school-district-1001300/",
+   "url": "/api/v1/de/1001300.json"
+  },
+  {
+   "de_districtcode": "23",
+   "district": "Seaford School District",
+   "nces_leaid": "1001530",
+   "page": "/de/seaford-school-district-1001530/",
+   "url": "/api/v1/de/1001530.json"
+  },
+  {
+   "de_districtcode": "24",
+   "district": "Smyrna School District",
+   "nces_leaid": "1001620",
+   "page": "/de/smyrna-school-district-1001620/",
+   "url": "/api/v1/de/1001620.json"
+  },
+  {
+   "de_districtcode": "77",
+   "district": "Sussex Academy",
+   "nces_leaid": "1000011",
+   "page": "/de/sussex-academy-1000011/",
+   "url": "/api/v1/de/1000011.json"
+  },
+  {
+   "de_districtcode": "40",
+   "district": "Sussex Technical School District",
+   "nces_leaid": "1001680",
+   "page": "/de/sussex-technical-school-district-1001680/",
+   "url": "/api/v1/de/1001680.json"
+  },
+  {
+   "de_districtcode": "35",
+   "district": "Woodbridge School District",
+   "nces_leaid": "1001850",
+   "page": "/de/woodbridge-school-district-1001850/",
+   "url": "/api/v1/de/1001850.json"
+  }
+ ],
+ "license": "https://opendatacouncil.delaware.gov/open-data-portal-terms-of-service/",
+ "measure_type": "average_salary",
+ "notice": "These figures are average salaries for educators classified as Superintendent, for the 2024-25 school year, as published by the Delaware Department of Education. They are not individual contracts or individual salaries. This is not current-year data.",
+ "portal_terms_url": "https://opendatacouncil.delaware.gov/open-data-portal-terms-of-service/",
+ "source_url": "https://data.delaware.gov/resource/rv4m-vy79.json?%24select=schoolyear%2Cdistrictcode%2Cdistrict%2Cschoolcode%2Corganization%2Cstaff_type%2Cstaff_category%2Cjob_classification%2Csubgroup%2Cexperience%2Ceducators_fte%2Caverage_total_salary%2Caverage_state_salary%2Caverage_local_salary%2Caverage_federal_salary&%24where=schoolyear%3D%272025%27+AND+job_classification%3D%27Superintendent%27+AND+districtcode%21%3D0+AND+schoolcode%3D0+AND+subgroup%3D%27All+Educators%27+AND+experience%3D%27ALL%27&%24order=districtcode&%24limit=50000",
+ "state": "DE"
+}

@@ -23,6 +23,7 @@ import nj_api_index as A  # noqa: E402
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import k12_il_helpers as IL  # noqa: E402  (K12-IL-SITE-001: the IL pages carry their own Dataset blocks, pinned in test_il_site)
 import k12_wa_helpers as WA  # noqa: E402  (K12-WA-SITE-001: WA files and the WA additions to /, /terms/, llms.txt and sitemap.xml)
+import k12_de_helpers as DE  # noqa: E402  (K12-DE-SITE-001: DE files and the DE additions to /, /terms/, llms.txt and sitemap.xml)
 
 HOST = "example.test"
 
@@ -58,7 +59,7 @@ class CommittedTree(NoNetwork):
     def test_every_jsonld_block_of_every_page_is_walked(self):
         pages = J.html_pages(ROOT, J.jekyll_excludes(ROOT))
         il = [p for p in pages if IL.is_il_path(p)]  # K12-IL-SITE-001: /il/, 969 district pages, /api/v1/il/
-        pages = [p for p in pages if not IL.is_il_path(p) and not WA.is_wa_path(p)]  # K12-WA-SITE-001 pages: tests/test_wa_site.py
+        pages = [p for p in pages if not IL.is_il_path(p) and not (WA.is_wa_path(p) or DE.is_de_path(p))]  # K12-WA-SITE-001 pages: tests/test_wa_site.py
         self.assertEqual((len(pages), len(il)), (615, 971))  # K12-INDEXING-001: 594 + the 21 county hubs
         n = n_il = 0
         for rel in pages:
@@ -70,13 +71,13 @@ class CommittedTree(NoNetwork):
         self.assertEqual(n_il, 1 + 2 * 969)  # K12-IL-SITE-001: the /il/ Dataset; a Dataset and a BreadcrumbList on each district page
         n_wa = 0
         for rel in J.html_pages(ROOT, J.jekyll_excludes(ROOT)):
-            if WA.is_wa_path(rel):
+            if (WA.is_wa_path(rel) or DE.is_de_path(rel)):
                 with open(os.path.join(ROOT, *rel.split("/")), encoding="utf-8") as f:
                     n_wa += f.read().count("application/ld+json")
         self.assertEqual((n, self.blocks - n_il - n_wa), (1780, 1780))  # K12-INDEXING-001: 1173 + one BreadcrumbList on each of 586 districts and 21 hubs
 
     def test_the_one_json_claim_is_the_nj_dataset_and_its_target_is_json(self):
-        js = [c for c in self.checked if c[2] == "application/json" and not IL.is_il_path(c[0]) and not WA.is_wa_path(c[0])]  # K12-WA-SITE-001  # K12-IL-SITE-001's 970 IL claims: below
+        js = [c for c in self.checked if c[2] == "application/json" and not IL.is_il_path(c[0]) and not (WA.is_wa_path(c[0]) or DE.is_de_path(c[0]))]  # K12-WA-SITE-001  # K12-IL-SITE-001's 970 IL claims: below
         self.assertEqual(js, [("nj/index.html", "/api/v1/nj/index.json", "application/json", "api/v1/nj/index.json")])
         il = [c for c in self.checked if c[2] == "application/json" and IL.is_il_path(c[0])]
         self.assertEqual(len(il), 970)
@@ -94,7 +95,7 @@ class CommittedTree(NoNetwork):
                 k = f.read().count('"encodingFormat": "application/json"')
             if IL.is_il_path(rel):
                 n_il += k
-            elif WA.is_wa_path(rel):
+            elif (WA.is_wa_path(rel) or DE.is_de_path(rel)):
                 n_wa += k
             else:
                 n += k
@@ -102,7 +103,7 @@ class CommittedTree(NoNetwork):
         self.assertEqual(sum(c[2] == "application/json" for c in self.checked), n + n_il + n_wa)
 
     def test_csv_claims_are_checked_too(self):
-        cs = [c for c in self.checked if c[2] == "text/csv" and not IL.is_il_path(c[0]) and not WA.is_wa_path(c[0])]  # K12-WA-SITE-001
+        cs = [c for c in self.checked if c[2] == "text/csv" and not IL.is_il_path(c[0]) and not (WA.is_wa_path(c[0]) or DE.is_de_path(c[0]))]  # K12-WA-SITE-001
         self.assertEqual(len(cs), 586)  # 585 district history files and the statewide file
         il = sorted(c[3] for c in self.checked if c[2] == "text/csv" and IL.is_il_path(c[0]))  # K12-IL-SITE-001: the two statewide IL CSVs on /il/
         self.assertEqual(il, ["data/il/il-superintendent-contract.csv", "data/il/il-teacher-salary-study.csv"])
@@ -119,7 +120,7 @@ class CommittedTree(NoNetwork):
     def test_cli_passes_on_the_committed_tree(self):
         rc, out = cli(ROOT)
         self.assertEqual(rc, 0)
-        self.assertIn("1243 application/json, 589 text/csv; 0 problems", out)  # K12-WA-SITE-001: + 272 JSON and 1 CSV claim on WA pages  # K12-IL-SITE-001: + 970 JSON and 2 CSV claims on IL pages
+        self.assertIn("1266 application/json, 590 text/csv; 0 problems", out)  # K12-DE-SITE-001: + 23 JSON and 1 CSV claim on DE pages  # K12-WA-SITE-001: + 272 JSON and 1 CSV claim on WA pages  # K12-IL-SITE-001: + 970 JSON and 2 CSV claims on IL pages
 
 
 class Fixture(NoNetwork):

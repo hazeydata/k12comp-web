@@ -37,6 +37,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
+      - name: Fetch pinned Delaware inputs (public DDOE and NCES files; hash-checked; kept outside the repo)
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/de-inputs"
+          python3 -m tools.de_site.data --download "$d"
+          echo "K12_DE_DATA_DIR=$d" >> "$GITHUB_ENV"
       - name: Fetch pinned Washington inputs (public OSPI and NCES files; hash-checked; kept outside the repo)
         run: |
           set -euo pipefail
@@ -55,6 +61,10 @@ jobs:
         run: python3 tools/wa_release_guard.py --data-dir "$K12_WA_DATA_DIR"
       - name: Add the committed Washington files to the artifact
         run: python3 -m tools.wa_site.release --site "$RUNNER_TEMP/site"
+      - name: Delaware release guard on the checked-out tree
+        run: python3 tools/de_release_guard.py --data-dir "$K12_DE_DATA_DIR"
+      - name: Add the committed Delaware files to the artifact
+        run: python3 -m tools.de_site.release --site "$RUNNER_TEMP/site"
       - uses: actions/upload-artifact@v4
         with:
           name: k12comp-site-release-${{ inputs.head_sha }}

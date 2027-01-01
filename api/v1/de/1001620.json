@@ -1,0 +1,42 @@
+{
+ "dataset_url": "https://data.delaware.gov/Education/Educator-Average-Salary/rv4m-vy79",
+ "de_attribution": "Source: Delaware Department of Education, Educator Average Salary, via the Delaware Open Data Portal (https://data.delaware.gov/Education/Educator-Average-Salary/rv4m-vy79). Dataset license: Public Domain. K12Comp Delaware 2024-25 average superintendent salaries: filtered to district-level overall Superintendent rows; demographic and unused fields removed; NCES CCD 2025-26 LEAIDs added. Data provided as is; no endorsement by the State of Delaware is implied.",
+ "de_districtcode": "24",
+ "district": "Smyrna School District",
+ "leaid_na_reason": null,
+ "license": "https://opendatacouncil.delaware.gov/open-data-portal-terms-of-service/",
+ "match_basis": "ccd_state_id",
+ "measure_type": "average_salary",
+ "nces_leaid": "1001620",
+ "notice": "These figures are average salaries for educators classified as Superintendent, for the 2024-25 school year, as published by the Delaware Department of Education. They are not individual contracts or individual salaries. This is not current-year data.",
+ "page": "/de/smyrna-school-district-1001620/",
+ "portal_terms_url": "https://opendatacouncil.delaware.gov/open-data-portal-terms-of-service/",
+ "rows": [
+  {
+   "de_average_federal_salary": null,
+   "de_average_local_salary": "91583.440000000002",
+   "de_average_state_salary": "111646.34",
+   "de_average_total_salary": "203229.78",
+   "de_districtcode": "24",
+   "de_educators_fte": "1",
+   "district": "Smyrna School District",
+   "leaid_na_reason": null,
+   "match_basis": "ccd_state_id",
+   "measure_type": "average_salary",
+   "nces_leaid": "1001620",
+   "page_ref": "schoolyear=2025;districtcode=24;schoolcode=0",
+   "retrieved_at": "2027-01-01T17:35:00Z",
+   "school_year": "2024-25",
+   "sha256": "sha256:7ca6206152038578dc2ac78943fb7c189d5823332e1eb2595070c47de5f9c41b",
+   "source_agency": "Delaware Department of Education",
+   "source_schoolyear": "2025",
+   "source_url": "https://data.delaware.gov/resource/rv4m-vy79.json?%24select=schoolyear%2Cdistrictcode%2Cdistrict%2Cschoolcode%2Corganization%2Cstaff_type%2Cstaff_category%2Cjob_classification%2Csubgroup%2Cexperience%2Ceducators_fte%2Caverage_total_salary%2Caverage_state_salary%2Caverage_local_salary%2Caverage_federal_salary&%24where=schoolyear%3D%272025%27+AND+job_classification%3D%27Superintendent%27+AND+districtcode%21%3D0+AND+schoolcode%3D0+AND+subgroup%3D%27All+Educators%27+AND+experience%3D%27ALL%27&%24order=districtcode&%24limit=50000",
+   "state": "DE",
+   "state_district_id": "DE-24",
+   "title": "Superintendent"
+  }
+ ],
+ "source_url": "https://data.delaware.gov/resource/rv4m-vy79.json?%24select=schoolyear%2Cdistrictcode%2Cdistrict%2Cschoolcode%2Corganization%2Cstaff_type%2Cstaff_category%2Cjob_classification%2Csubgroup%2Cexperience%2Ceducators_fte%2Caverage_total_salary%2Caverage_state_salary%2Caverage_local_salary%2Caverage_federal_salary&%24where=schoolyear%3D%272025%27+AND+job_classification%3D%27Superintendent%27+AND+districtcode%21%3D0+AND+schoolcode%3D0+AND+subgroup%3D%27All+Educators%27+AND+experience%3D%27ALL%27&%24order=districtcode&%24limit=50000",
+ "state": "DE",
+ "state_district_id": "DE-24"
+}

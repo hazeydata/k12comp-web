@@ -49,6 +49,9 @@ IL_ROOTS = ("il/", "api/v1/il/", "data/il/")
 WA_PATHS = re.compile(r"wa/index\.html|wa/[a-z0-9-]+-(?:\d{7}|unmatched)/index\.html|api/v1/wa/\d{7}\.json"
                       r"|api/v1/wa/unmatched/[a-z0-9-]+\.json|api/v1/wa/index\.json|api/v1/wa/index\.html"
                       r"|data/wa/wa-superintendent-2025-26\.csv|wa/wa\.css")
+DE_PATHS = re.compile(r"de/index\.html|de/de\.css|de/[a-z0-9-]+-(?:\d{7}|\d+-unmatched)/index\.html"
+                      r"|api/v1/de/\d{7}\.json|api/v1/de/unmatched/[a-z0-9-]+-\d+\.json|api/v1/de/index\.json"
+                      r"|api/v1/de/index\.html|data/de/de-superintendent-average-salary-2024-25\.csv")
 RAW_EXT = (".xlsx", ".xls", ".xlsm", ".xlsb")
 CC_BY = re.compile(r"creativecommons\.org/licenses/by|\bCC[\s -]*BY\b", re.I)
 NAME_COL_RE = re.compile(r"person_name|il_first_name|il_middle_name|il_last_name")
@@ -210,7 +213,7 @@ def check_paths(site, base_paths):
         if p.startswith(IL_ROOTS) or p.startswith("il"):
             if not IL_PATHS.fullmatch(p):
                 hits.append(f"{p}: path not on the IL allowlist")
-        elif WA_PATHS.fullmatch(p):
+        elif WA_PATHS.fullmatch(p) or DE_PATHS.fullmatch(p):
             continue
         elif p not in base_paths:
             hits.append(f"{p}: unexpected published path (not in the base commit and not an IL path)")
@@ -244,11 +247,32 @@ WA_RELEASE_ADDITIONS = (
 )
 
 
+
+DE_RELEASE_ADDITIONS = (
+    ('      - name: Fetch pinned Delaware inputs (public DDOE and NCES files; hash-checked; kept outside the repo)\n        run: |\n          set -euo pipefail\n          d="$RUNNER_TEMP/de-inputs"\n          python3 -m tools.de_site.data --download "$d"\n          echo "K12_DE_DATA_DIR=$d" >> "$GITHUB_ENV"\n',
+     '      - name: Fetch pinned Washington inputs'),
+    ('      - name: Delaware release guard on the checked-out tree\n        run: python3 tools/de_release_guard.py --data-dir "$K12_DE_DATA_DIR"\n      - name: Add the committed Delaware files to the artifact\n        run: python3 -m tools.de_site.release --site "$RUNNER_TEMP/site"\n',
+     '      - uses: actions/upload-artifact@v4\n'),
+)
+
+def strip_de_release(text):
+    present = [text.count(block + anchor) for block, anchor in DE_RELEASE_ADDITIONS]
+    if not any(block in text for block, _ in DE_RELEASE_ADDITIONS):
+        return text
+    if present != [1] * len(DE_RELEASE_ADDITIONS):
+        return text
+    for block, anchor in DE_RELEASE_ADDITIONS:
+        text = text.replace(block + anchor, anchor, 1)
+        if block in text:
+            return text
+    return text
+
+
 def strip_wa_release(p, raw):
     """Remove the exact Washington steps from the release workflow; leave every other byte for comparison."""
     if p != WA_RELEASE:
         return raw
-    text = raw.decode("utf-8")
+    text = strip_de_release(raw.decode("utf-8"))
     present = [text.count(block + anchor) for block, anchor in WA_RELEASE_ADDITIONS]
     if not any(block in text for block, _ in WA_RELEASE_ADDITIONS):
         return raw
@@ -281,7 +305,8 @@ def check_nj(site, blobs, base_paths):
             continue
         now = read_bytes(site, p)
         if p in SHARED:
-            now = WB.strip_shared(p, now.decode("utf-8")).encode("utf-8")
+            from tools.de_site import build as DEB
+            now = WB.strip_shared(p, DEB.strip_shared(p, now.decode("utf-8"))).encode("utf-8")
             t = now.decode("utf-8")
             if p == "index.html":
                 t = B.strip_home(t)

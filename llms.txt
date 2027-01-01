@@ -19,6 +19,17 @@ No names: superintendents appear by title only.
 This data covers pay and benefits only and does not include contract terms. OSPI omits a very limited number of protected personnel records. 2 districts or agencies have no federal district ID (LEAID) because they aren't in the current federal directory; their pay and benefits are still listed. Source: OSPI S-275, CC BY 4.0 (https://ospi.k12.wa.us).
 (End of Washington section.)
 
+# K12 Comp (Delaware)
+Delaware pages: /de/ (hub, 22 districts and agencies) and /de/<slug>-<nces_leaid>/ or /de/<slug>-<de_districtcode>-unmatched/.
+JSON per district: /api/v1/de/<nces_leaid>.json, or /api/v1/de/unmatched/<slug>-<de_districtcode>.json without an NCES LEAID. Index: /api/v1/de/index.json.
+CSV download: /data/de/de-superintendent-average-salary-2024-25.csv, all 22 rows of average superintendent salaries, with de_attribution on every row. measure_type is average_salary.
+Dataset license: Public Domain. Source: https://data.delaware.gov/Education/Educator-Average-Salary/rv4m-vy79
+Portal terms: https://opendatacouncil.delaware.gov/open-data-portal-terms-of-service/
+Attribution: Source: Delaware Department of Education, Educator Average Salary, via the Delaware Open Data Portal (https://data.delaware.gov/Education/Educator-Average-Salary/rv4m-vy79). Dataset license: Public Domain. K12Comp Delaware 2024-25 average superintendent salaries: filtered to district-level overall Superintendent rows; demographic and unused fields removed; NCES CCD 2025-26 LEAIDs added. Data provided as is; no endorsement by the State of Delaware is implied.
+No names: superintendents appear by title only.
+These figures are average salaries for educators classified as Superintendent, for the 2024-25 school year, as published by the Delaware Department of Education. They are not individual contracts or individual salaries. This is not current-year data.
+(End of Delaware section.)
+
 # K12 Comp (New Jersey)
 JSON per district: /api/v1/nj/<nces_leaid>.json = {district, nces_leaid, superintendent_contracts:[rows], salary_cells:[rows], contract_terms:[rows], sources:[{label, url|null, sha256, agency, retrieved_at|received_at}]}. Row fields are verbatim allowlisted source columns (no person names, no free text) plus display fields salary_not_reported, term_ends_before_year, null_label, grid_table and label.
 No estimates: values are as reported; nothing is imputed, rounded or computed.
