@@ -33,6 +33,15 @@ def add(site):
     result["terms/index.html"] = B.edit_terms(current["terms/index.html"])
     if terms not in result["terms/index.html"]:
         raise ValueError("terms/index.html: Delaware section differs")
+    committed_terms = B.read(os.path.join(ROOT, "terms", "index.html"))
+    release_terms = result["terms/index.html"]
+    if committed_terms.count(B.TERMS_PUBLISHED_NEW) != 1:
+        raise ValueError("terms/index.html: committed zero-value sentence differs")
+    if release_terms.count(B.TERMS_PUBLISHED_OLD) == 1 and B.TERMS_PUBLISHED_NEW not in release_terms:
+        release_terms = release_terms.replace(B.TERMS_PUBLISHED_OLD, B.TERMS_PUBLISHED_NEW, 1)
+    elif release_terms.count(B.TERMS_PUBLISHED_NEW) != 1 or B.TERMS_PUBLISHED_OLD in release_terms:
+        raise ValueError("terms/index.html: release zero-value sentence differs")
+    result["terms/index.html"] = release_terms
     with open(os.path.join(ROOT, B.CSV_REL), encoding="utf-8", newline="") as f:
         rows = list(csv.DictReader(f))
     if not rows:

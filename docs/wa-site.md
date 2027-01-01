@@ -83,4 +83,4 @@ All visible Washington wording, including field labels, record headings and the 
 
 ## Delaware additions (K12-DE-SITE-001)
 
-The Washington guard allows the exact Delaware paths listed in docs/de-site.md and removes the Delaware additions from the four shared files before comparing them with its base. Every other Washington check is unchanged.
+The Washington guard allows the exact Delaware paths listed in docs/de-site.md and removes the Delaware additions from the four shared files before comparing them with its base. It also reverses only the exact approved zero-value sentence in the "Shown as published" paragraph of `terms/index.html`, as described in docs/de-site.md. Every other Washington check is unchanged.

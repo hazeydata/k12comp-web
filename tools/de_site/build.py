@@ -119,11 +119,18 @@ def edit_sitemap(t, de_urls, lastmod):
     return render_sitemap(out)
 
 
+TERMS_PUBLISHED_OLD = '<h2>Shown as published</h2><p>We show each figure as it appears in the source document, linked so you can check it. Districts report these numbers themselves. We don\'t estimate, adjust or fill gaps. A $0 in the source shows as "Not reported."</p><h2>No guarantee</h2>'
+TERMS_PUBLISHED_NEW = '<h2>Shown as published</h2><p>We show each figure as it appears in the source document, linked so you can check it. Districts report these numbers themselves. We don\'t estimate, adjust or fill gaps. A $0 in the source shows as $0, with a note that it\'s as published. In New Jersey, a $0 base salary shows as "Not reported ($0 in source)."</p><h2>No guarantee</h2>'
+
+
 def strip_shared(rel, t):
     if rel == "index.html":
         return strip_home(t)
     if rel == "terms/index.html":
-        return strip_terms(t)
+        t = strip_terms(t)
+        if t.count(TERMS_PUBLISHED_NEW) == 1:
+            t = t.replace(TERMS_PUBLISHED_NEW, TERMS_PUBLISHED_OLD, 1)
+        return t
     if rel == "llms.txt":
         return strip_llms(t)
     if rel == "sitemap.xml":
